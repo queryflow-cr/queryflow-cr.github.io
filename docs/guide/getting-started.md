@@ -63,34 +63,31 @@ Create `app.cr`:
 require "queryflow-engine"
 require "queryflow-functions"
 
-pool = Arrow::MemoryPool.new
-session = QueryFlow::Session.new(QueryFlow::RuntimeEnv.new(memory_pool: pool))
-session.register_builtin_functions
+QueryFlow::Session.open do |session|
+  session.register_builtin_functions
 
-# Build an in-memory Arrow RecordBatch (schema and types are inferred automatically)
-batch = Arrow::RecordBatch.from(
-  region: ["east", "west", "east", "north"],
-  amount: [10.0, 25.0, 15.0, 40.0],
-  pool: pool,
-)
+  # Register an in-memory table directly from Crystal arrays (schema & types inferred)
+  session.register("sales",
+    region: ["east", "west", "east", "north"],
+    amount: [10.0, 25.0, 15.0, 40.0],
+  )
 
-session.register_batches("sales", batch.schema, [batch])
+  # Run SQL and decode into a compile-time typed Crystal struct
+  QueryFlow.define_schema RegionSummary, region: String, revenue: Float64, orders: Int64
 
-# Run SQL and decode into a compile-time typed Crystal struct
-QueryFlow.define_schema RegionSummary, region: String, revenue: Float64, orders: Int64
+  plan = session.sql(<<-SQL)
+    SELECT
+      UPPER(region) AS region,
+      SUM(amount) AS revenue,
+      COUNT(*) AS orders
+    FROM sales
+    GROUP BY region
+    ORDER BY revenue DESC
+  SQL
 
-plan = session.sql(<<-SQL)
-  SELECT
-    UPPER(region) AS region,
-    SUM(amount) AS revenue,
-    COUNT(*) AS orders
-  FROM sales
-  GROUP BY region
-  ORDER BY revenue DESC
-SQL
-
-session.stream_typed(RegionSummary, plan).each do |row|
-  puts "#{row.region}: $#{row.revenue} (#{row.orders} orders)"
+  session.stream_typed(RegionSummary, plan).each do |row|
+    puts "#{row.region}: $#{row.revenue} (#{row.orders} orders)"
+  end
 end
 ```
 
@@ -100,24 +97,45 @@ Run it:
 crystal run app.cr
 ```
 
-## Memory Pool Hygiene
+## Scoped Memory Lifetimes
 
-QueryFlow keeps columnar data in off-GC, reference-counted `Arrow::AlignedBuffer` allocations tracked by `Arrow::MemoryPool`. This avoids Boehm GC pauses on large datasets and lets you enforce strict memory budgets (`Arrow::MemoryPool.new(limit_bytes: ...)`).
+QueryFlow stores columnar data in off-GC, reference-counted `Arrow::AlignedBuffer` allocations tracked by `Arrow::MemoryPool`. This avoids Boehm GC pauses on large datasets and lets you enforce strict memory budgets (`Arrow::MemoryPool.open(limit_bytes: ...)`).
 
-When you call `session.collect(plan)` directly, **always release the returned `RecordBatch`es** once you are done reading them:
+Every user-facing API uses Crystal's block-scoped lifetime model so buffers recycle deterministically back into `MemoryPool`'s slab cache with **no manual `.release` calls**:
+
+- **Session-owned tables & pools:** `QueryFlow::Session.open` releases all tables registered via `session.register(...)` / `session.register_owned(...)` and trims cached slabs when the block exits.
+- **Auto-releasing lazy batch streams:** `session.each_batch` / `df.each_batch` (and `with_batches` for full `Iterator` composability) stream lazily through `Arrow::BatchCursor`, releasing each batch *before* pulling the next to keep peak RAM bounded to a single batch:
 
 ```crystal
-batches = session.collect(plan)
-begin
-  batches.each do |b|
-    puts "Batch with #{b.row_count} rows"
+QueryFlow::Session.open do |session|
+  session.register("sales", region: ["east", "west"], amount: [10.0, 25.0])
+
+  # Lazily stream one batch at a time (O(1) peak memory)
+  session.each_batch("SELECT region, SUM(amount) FROM sales GROUP BY region") do |batch|
+    puts "Batch with #{batch.row_count} rows"
   end
-ensure
-  batches.each(&.release)
+
+  # Or compose Crystal Iterator methods with guaranteed cleanup
+  total_rows = session.with_batches("SELECT * FROM sales") { |cursor| cursor.sum(&.row_count) }
+
+  # Or materialize all batches for a scope (auto-released on block exit)
+  session.collect("SELECT * FROM sales") do |batches|
+    puts "Collected #{batches.size} batch(es)"
+  end
 end
 ```
 
-When using `session.stream_typed(...)`, QueryFlow manages and releases each batch automatically as the stream advances.
+- **Composable Arrow expressions (`Arrow::Arena`):** When building or transforming multiple Arrow arrays/batches directly, `Arrow::Arena.open` releases every tracked handle in reverse order on block exit:
+
+```crystal
+Arrow::Arena.open do |arena|
+  prices = arena.array([10.0, 25.0, 15.0])
+  batch  = arena.batch(region: ["east", "west", "east"], price: prices.to_a)
+  puts batch.row_count
+end
+```
+
+- **Standalone tables & readers:** Long-lived resources outside a `Session` also provide `.open` blocks (`TieredTable.open`, `LsmTable.open`, `IndexedTableProvider.open`, `FlatGroupTable.open`) and streaming readers (`format.each_batch`, `live_stream.each_frame`, `QueryProfiler.profile { |r| ... }`).
 
 ## Enabling Multi-Core Parallelism
 

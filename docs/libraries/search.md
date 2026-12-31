@@ -49,8 +49,9 @@ session.register_table(
   QueryFlow::Search::FullTextSearchTable.new(index, "streaming query", limit: 10)
 )
 
-batches = session.collect(session.sql("SELECT doc_id, score FROM search_hits ORDER BY score DESC"))
-batches.each(&.release)
+session.each_batch("SELECT doc_id, score FROM search_hits ORDER BY score DESC") do |batch|
+  puts "Hits: #{batch.row_count}"
+end
 ```
 
 ## SQL FTS UDFs

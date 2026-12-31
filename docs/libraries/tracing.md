@@ -38,26 +38,20 @@ require "queryflow-tracing"
 ```crystal
 require "queryflow-tracing"
 
-session = QueryFlow::Session.new
-pool = session.memory_pool
+QueryFlow::Session.open do |session|
+  session.register("events",
+    event: ["login", "query", "logout"],
+    latency_ms: [12.4, 48.9, 5.1],
+  )
 
-batch = Arrow::RecordBatch.from(
-  event: ["login", "query", "logout"],
-  latency_ms: [12.4, 48.9, 5.1],
-  pool: pool,
-)
-table = session.register_batches("events", batch.schema, [batch])
-
-exporter = QueryFlow::Tracing::InMemorySpanExporter.new
-result = QueryFlow::Tracing::QueryProfiler.profile(
-  session,
-  "SELECT event, latency_ms FROM events ORDER BY latency_ms DESC",
-  exporter: exporter,
-)
-
-puts result.profile.explain_analyze
-puts result.profile.to_mermaid
-
-result.release
-table.release
+  exporter = QueryFlow::Tracing::InMemorySpanExporter.new
+  QueryFlow::Tracing::QueryProfiler.profile(
+    session,
+    "SELECT event, latency_ms FROM events ORDER BY latency_ms DESC",
+    exporter: exporter,
+  ) do |result|
+    puts result.profile.explain_analyze
+    puts result.profile.to_mermaid
+  end
+end
 ```

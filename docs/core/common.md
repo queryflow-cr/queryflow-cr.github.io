@@ -76,19 +76,17 @@ ref.to_s    # => "warehouse.analytics.events"
 `QueryFlow::ScalarValue` wraps a single Arrow-typed value (`RawValue`) with strict/lossless casting and Arrow array materialization:
 
 ```crystal
-pool = Arrow::MemoryPool.new
+Arrow::Arena.open do |arena|
+  # Construct scalars from Crystal primitives or temporal/decimal helpers
+  price = QueryFlow::ScalarValue.from(42_i64).cast_to(Arrow::DataType::Float64)
+  ts    = QueryFlow::ScalarValue.timestamp(1_700_000_000_i64, Arrow::TimeUnit::Second)
+  dec   = QueryFlow::ScalarValue.decimal128(12345_i128, precision: 10, scale: 2)
 
-# Construct scalars from Crystal primitives or temporal/decimal helpers
-price = QueryFlow::ScalarValue.from(42_i64).cast_to(Arrow::DataType::Float64)
-ts    = QueryFlow::ScalarValue.timestamp(1_700_000_000_i64, Arrow::TimeUnit::Second)
-dec   = QueryFlow::ScalarValue.decimal128(12345_i128, precision: 10, scale: 2)
-
-# Materialize an N-element Arrow array or an O(1)-memory ConstantArray
-arr = price.to_array(3, pool)
-const_arr = price.to_constant_array(10_000, pool)
-
-arr.release
-const_arr.release
+  # Materialize an N-element Arrow array or an O(1)-memory ConstantArray
+  arr = arena.track(price.to_array(3, arena.pool))
+  const_arr = arena.track(price.to_constant_array(10_000, arena.pool))
+  puts "#{arr.length} / #{const_arr.length}"
+end
 ```
 
 Available constructors include `ScalarValue.null`, `ScalarValue.from(...)`, `.date32`, `.timestamp`, `.duration`, `.decimal128`, and `.interval`.
@@ -104,14 +102,10 @@ Available constructors include `ScalarValue.null`, `ScalarValue.from(...)`, `.da
 - Batch decoding back into Arrow columns (`decode_keys`)
 
 ```crystal
-pool = Arrow::MemoryPool.new
-table = QueryFlow::FlatGroupTable.new(pool: pool, max_groups: 10_000_i64)
-begin
+QueryFlow::FlatGroupTable.open(max_groups: 10_000_i64) do |table|
   key = "us-east".to_slice
   hash = Arrow::RowEncoder.hash_bytes(key.to_unsafe, key.size)
   group_id, inserted = table.find_or_insert(key.to_unsafe, key.size, hash)
   puts "group_id=#{group_id}, inserted=#{inserted}, total=#{table.group_count}"
-ensure
-  table.release
 end
 ```

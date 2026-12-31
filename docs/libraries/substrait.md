@@ -41,9 +41,8 @@ wire_bytes = QueryFlow::Substrait.to_bytes(plan)
 # Restore on another node or session
 restored = QueryFlow::Substrait.from_bytes(wire_bytes, session)
 
-batches = session.collect(restored)
-puts "Restored plan returned #{batches.sum(&.row_count)} row(s)"
-batches.each(&.release)
+total = session.with_batches(restored) { |cursor| cursor.sum(&.row_count) }
+puts "Restored plan returned #{total} row(s)"
 ```
 
 Use `QueryFlow::Substrait.to_plan_message(plan)` when you need to inspect or transform the structured Substrait Protobuf object before encoding.

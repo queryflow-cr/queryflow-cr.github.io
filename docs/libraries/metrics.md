@@ -31,16 +31,17 @@ Registering the system schema exposes three live SQL tables backed by `QueryFlow
 ```crystal
 require "queryflow-metrics"
 
-session = QueryFlow::Session.new
-registry = session.register_system_schema
+QueryFlow::Session.open do |session|
+  registry = session.register_system_schema
 
-batches, tree, record = registry.execute_with_metrics(
-  session,
-  "SELECT table_name FROM system.tables ORDER BY table_name",
-)
-puts tree
-puts "Query #{record.query_id} returned #{record.output_rows} row(s)"
-batches.each(&.release)
+  registry.execute_with_metrics(
+    session,
+    "SELECT table_name FROM system.tables ORDER BY table_name",
+  ) do |_batches, tree, record|
+    puts tree
+    puts "Query #{record.query_id} returned #{record.output_rows} row(s)"
+  end
+end
 ```
 
 You can also call `session.explain_analyze("SELECT ...")` directly to get `{batches, formatted_tree}`.

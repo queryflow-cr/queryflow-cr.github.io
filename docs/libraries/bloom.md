@@ -64,10 +64,14 @@ batch = Arrow::RecordBatch.from(
   region: ["us-east", "eu-west", "us-east"],
 )
 
-indexed = QueryFlow::Bloom::IndexedTableProvider.new(batch.schema, [batch])
-indexed.add_zone_map_index("id")
-indexed.add_bloom_index("id", fpp: 0.01)
-indexed.add_bitmap_index("region")
+QueryFlow::Bloom::IndexedTableProvider.open(batch.schema, [batch]) do |indexed|
+  indexed.add_zone_map_index("id")
+  indexed.add_bloom_index("id", fpp: 0.01)
+  indexed.add_bitmap_index("region")
 
-session.register_table("events", indexed)
+  session.register_table("events", indexed)
+  session.each_batch("SELECT * FROM events WHERE region = 'us-east'") do |b|
+    puts "Matched #{b.row_count} row(s)"
+  end
+end
 ```

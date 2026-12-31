@@ -52,8 +52,9 @@ session.register_table(
   )
 )
 
-batches = session.collect(session.sql("SELECT COUNT(*), SUM(amount) FROM orders"))
-batches.each(&.release)
+session.each_batch("SELECT COUNT(*), SUM(amount) FROM orders") do |batch|
+  puts "Rows: #{batch.row_count}"
+end
 ```
 
 ## Writing Results Back to Kafka

@@ -59,8 +59,7 @@ stream = QueryFlow::LiveFlight::LiveStream.from_frames([
   QueryFlow::LiveFlight::LiveFrame.data(batch),
 ])
 
-while frame = stream.next_frame
+stream.each_frame do |frame|
   puts "Frame kind: #{frame.metadata.kind}"
-  frame.release
 end
 ```

@@ -32,14 +32,16 @@ require "queryflow-connectors"
 ```crystal
 require "queryflow-connectors"
 
-session = QueryFlow::Session.new
-store = QueryFlow::IOStore::InMemoryObjectStore.new
-store.put("events.ndjson", %({"id":1,"kind":"click"}\n{"id":2,"kind":"view"}\n).to_slice)
-session.register_object_store("mem://", store)
+QueryFlow::Session.open do |session|
+  store = QueryFlow::IOStore::InMemoryObjectStore.new
+  store.put("events.ndjson", %({"id":1,"kind":"click"}\n{"id":2,"kind":"view"}\n).to_slice)
+  session.register_object_store("mem://", store)
 
-session.register_ndjson("events", "mem://events.ndjson")
-batches = session.collect(session.sql("SELECT kind, COUNT(*) FROM events GROUP BY kind"))
-batches.each(&.release)
+  session.register_ndjson("events", "mem://events.ndjson")
+  session.each_batch("SELECT kind, COUNT(*) FROM events GROUP BY kind") do |batch|
+    puts "Rows: #{batch.row_count}"
+  end
+end
 ```
 
 ### 2. Hive-Partitioned Multi-File Tables (`register_listing`, `ListingTable`)

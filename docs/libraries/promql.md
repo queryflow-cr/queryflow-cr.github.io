@@ -37,30 +37,20 @@ base_sec = 1_700_000_000_i64
 base_ns = base_sec * 1_000_000_000_i64
 eval_time_sec = (base_sec + 60_i64).to_f64
 
-batch = Arrow::RecordBatch.from(
-  time_unix_nano: [base_ns, base_ns + 60_000_000_000_i64],
-  service_name: ["api", "api"],
-  name: ["http_requests_total", "http_requests_total"],
-  value: [100.0, 220.0],
-  attributes_json: [%({"env":"prod"}), %({"env":"prod"})],
-  tenant_id: ["acme", "acme"],
-)
+QueryFlow::Session.open do |session|
+  session.register("otel_metrics",
+    time_unix_nano: [base_ns, base_ns + 60_000_000_000_i64],
+    service_name: ["api", "api"],
+    name: ["http_requests_total", "http_requests_total"],
+    value: [100.0, 220.0],
+    attributes_json: [%({"env":"prod"}), %({"env":"prod"})],
+    tenant_id: ["acme", "acme"],
+  )
 
-session = QueryFlow::Session.new
-table = session.register_batches("otel_metrics", batch.schema, [batch])
-
-begin
   planner = QueryFlow::PromQL::LogicalPlanner.new(session)
   plan = planner.plan(%{sum by (service_name) (rate(http_requests_total[5m])) * 60}, eval_time_sec)
   puts plan.explain
 
-  batches = session.collect(plan)
-  begin
-    batches.each { |b| puts "rows=#{b.row_count}" }
-  ensure
-    batches.each(&.release)
-  end
-ensure
-  table.release
+  session.each_batch(plan) { |b| puts "rows=#{b.row_count}" }
 end
 ```

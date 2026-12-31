@@ -62,19 +62,19 @@ Prometheus- and OpenTelemetry-compatible time-series computations callable from 
 ```crystal
 require "queryflow-functions"
 
-session = QueryFlow::Session.new
-session.register_builtin_functions
+QueryFlow::Session.open do |session|
+  session.register_builtin_functions
 
-plan = session.sql(<<-SQL)
-  SELECT
-    UPPER('queryflow') AS name,
-    SHA256('hello') AS digest,
-    variant_get_int(to_variant('{"user":{"score":42}}'), '$.user.score') AS score
-SQL
+  plan = session.sql(<<-SQL)
+    SELECT
+      UPPER('queryflow') AS name,
+      SHA256('hello') AS digest,
+      variant_get_int(to_variant('{"user":{"score":42}}'), '$.user.score') AS score
+  SQL
 
-batches = session.collect(plan)
-puts "Computed #{batches.sum(&.row_count)} row(s)"
-batches.each(&.release)
+  total = session.with_batches(plan) { |cursor| cursor.sum(&.row_count) }
+  puts "Computed #{total} row(s)"
+end
 ```
 
 ## Streaming Approximate Sketches

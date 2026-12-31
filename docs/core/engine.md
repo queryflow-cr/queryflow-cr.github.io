@@ -82,8 +82,9 @@ df = session.dataframe("sales")
 puts df.explain
 puts df.show(20)
 
-batches = df.collect
-batches.each(&.release)
+df.each_batch do |batch|
+  puts "Batch rows: #{batch.row_count}"
+end
 ```
 
 `DataFrame` supports `filter`, `project`, `select_columns`, `with_column`, `with_column_renamed`, `drop_columns`, `sort`, `distinct`, `limit`, `aggregate`, `join`, `cross_join`, `union`, `union_distinct`, `intersect`, `except`, `window`, `cache` / `release_cache`, `count`, `show`, `explain`, `write_csv`, and `write_ipc`.

@@ -112,24 +112,24 @@ features:
 ```crystal
 require "queryflow"
 
-pool = Arrow::MemoryPool.new
-session = QueryFlow::Session.new(QueryFlow::RuntimeEnv.new(memory_pool: pool))
-session.register_builtin_functions
+QueryFlow::Session.open do |session|
+  session.register_builtin_functions
 
-# Query local files or S3/GCS/Azure via object-store
-session.register_parquet("sales", "file:///data/sales.parquet")
+  # Query local files or S3/GCS/Azure via object-store
+  session.register_parquet("sales", "file:///data/sales.parquet")
 
-plan = session.sql(<<-SQL)
-  SELECT region, SUM(amount) AS revenue, COUNT(*) AS orders
-  FROM sales
-  WHERE region IS NOT NULL
-  GROUP BY region
-  ORDER BY revenue DESC
-SQL
+  plan = session.sql(<<-SQL)
+    SELECT region, SUM(amount) AS revenue, COUNT(*) AS orders
+    FROM sales
+    WHERE region IS NOT NULL
+    GROUP BY region
+    ORDER BY revenue DESC
+  SQL
 
-batches = session.collect(plan)
-puts QueryFlow::CLI::TableFormatter.format(plan.schema, batches)
-batches.each(&.release)
+  session.collect(plan) do |batches|
+    puts QueryFlow::CLI::TableFormatter.format(plan.schema, batches)
+  end
+end
 ```
 </div>
 

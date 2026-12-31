@@ -53,25 +53,27 @@ config = QueryFlow::Tiered::TieredConfig.new(
   bloom_columns: ["service"],
 )
 
-table = QueryFlow::Tiered::TieredTable.new(schema, store, config)
+QueryFlow::Tiered::TieredTable.open(schema, store, config) do |table|
+  Arrow::RecordBatch.from(
+    ts: [1_700_000_000_000_000_000_i64],
+    service: ["api"],
+    pool: pool,
+    schema: schema,
+  ) do |batch|
+    table.append(batch)
+  end
 
-batch = Arrow::RecordBatch.from(
-  ts: [1_700_000_000_000_000_000_i64],
-  service: ["api"],
-  pool: pool,
-  schema: schema,
-)
+  flushed_rows = table.flush_to_cold(pool)
+  puts "Flushed #{flushed_rows} row(s) to cold storage"
 
-table.append(batch)
-flushed_rows = table.flush_to_cold(pool)
-puts "Flushed #{flushed_rows} row(s) to cold storage"
-
-# Register directly in QueryFlow::Session for unified hot + cold SQL queries
-session = QueryFlow::Session.new(QueryFlow::RuntimeEnv.new(memory_pool: pool))
-session.register_table("logs", table)
-batches = session.collect(session.sql("SELECT service, COUNT(*) FROM logs WHERE service = 'api' GROUP BY service"))
-batches.each(&.release)
-table.release
+  # Register directly in QueryFlow::Session for unified hot + cold SQL queries
+  QueryFlow::Session.open(runtime_env: QueryFlow::RuntimeEnv.new(memory_pool: pool)) do |session|
+    session.register_table("logs", table)
+    session.each_batch("SELECT service, COUNT(*) FROM logs WHERE service = 'api' GROUP BY service") do |batch|
+      puts "Rows: #{batch.row_count}"
+    end
+  end
+end
 ```
 
 ## Manifest Versioning & Point-in-Time Recovery

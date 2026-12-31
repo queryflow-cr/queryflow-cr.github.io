@@ -51,7 +51,7 @@ session = QueryFlow::Session.new
 session.register_builtin_functions
 
 plan = session.sql("SELECT 'queryflow' AS engine, 42 AS answer")
-batches = session.collect(plan)
-puts QueryFlow::CLI::TableFormatter.format(plan.schema, batches)
-batches.each(&.release)
+session.collect(plan) do |batches|
+  puts QueryFlow::CLI::TableFormatter.format(plan.schema, batches)
+end
 ```

@@ -42,10 +42,9 @@ puts "SF -> NYC: #{(meters / 1000.0).round(1)} km (geohash=#{hash})"
 session = QueryFlow::Session.new
 session.register_geo_functions
 
-batches = session.collect(
-  session.sql("SELECT st_distance_sphere(st_point(-122.4194, 37.7749), st_point(-74.0060, 40.7128)) AS meters")
-)
-batches.each(&.release)
+session.each_batch("SELECT st_distance_sphere(st_point(-122.4194, 37.7749), st_point(-74.0060, 40.7128)) AS meters") do |batch|
+  puts "Rows: #{batch.row_count}"
+end
 ```
 
 ## Vectorized SQL `ST_*` Functions

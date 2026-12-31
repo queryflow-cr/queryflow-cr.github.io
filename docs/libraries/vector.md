@@ -57,8 +57,9 @@ session.register_table(
   QueryFlow::Vector::VectorSearchTable.new(index, [1.0_f32, 0.0_f32, 0.0_f32], k: 2)
 )
 
-batches = session.collect(session.sql("SELECT doc_id, distance FROM nearest ORDER BY distance"))
-batches.each(&.release)
+session.each_batch("SELECT doc_id, distance FROM nearest ORDER BY distance") do |batch|
+  puts "Neighbors: #{batch.row_count}"
+end
 ```
 
 ## Vectorized SQL UDFs

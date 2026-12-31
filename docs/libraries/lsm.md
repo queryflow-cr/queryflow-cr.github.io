@@ -60,19 +60,18 @@ schema = Arrow::Schema.new([
   Arrow::Field.new("name", Arrow::DataType::Utf8View, nullable: false),
 ])
 
-table = QueryFlow::LSM::LsmTable.open("/tmp/queryflow-lsm-table", schema, primary_key: "id")
-begin
+QueryFlow::LSM::LsmTable.open("/tmp/queryflow-lsm-table", schema, primary_key: "id") do |table|
   table.upsert({1_i64, "alice"})
   table.upsert({2_i64, "bob"})
   table.flush
 
-  session = QueryFlow::Session.new
-  session.register_table("users", table)
+  QueryFlow::Session.open do |session|
+    session.register_table("users", table)
 
-  batches = session.collect(session.sql("SELECT id, name FROM users WHERE id = 1"))
-  batches.each(&.release)
-ensure
-  table.close
+    session.each_batch("SELECT id, name FROM users WHERE id = 1") do |batch|
+      puts "Matched #{batch.row_count} row(s)"
+    end
+  end
 end
 ```
 

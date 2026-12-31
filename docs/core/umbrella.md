@@ -32,24 +32,24 @@ When `queryflow` is required, `QueryFlow::Session` automatically wires `CREATE E
 ```crystal
 require "queryflow"
 
-pool = Arrow::MemoryPool.new
-session = QueryFlow::Session.new(QueryFlow::RuntimeEnv.new(memory_pool: pool))
-session.register_builtin_functions
+QueryFlow::Session.open do |session|
+  session.register_builtin_functions
 
-session.collect(session.sql(<<-SQL)).each(&.release)
-  CREATE EXTERNAL TABLE sales
-  STORED AS PARQUET
-  LOCATION 'file:///data/sales.parquet'
-SQL
+  session.each_batch(<<-SQL) { }
+    CREATE EXTERNAL TABLE sales
+    STORED AS PARQUET
+    LOCATION 'file:///data/sales.parquet'
+  SQL
 
-batches = session.collect(session.sql(<<-SQL))
-  SELECT region, SUM(amount) AS revenue
-  FROM sales
-  GROUP BY region
-  ORDER BY revenue DESC
-SQL
-puts QueryFlow::CLI::TableFormatter.format(batches.first.schema, batches) unless batches.empty?
-batches.each(&.release)
+  session.collect(<<-SQL) do |batches|
+    SELECT region, SUM(amount) AS revenue
+    FROM sales
+    GROUP BY region
+    ORDER BY revenue DESC
+  SQL
+    puts QueryFlow::CLI::TableFormatter.format(batches.first.schema, batches) unless batches.empty?
+  end
+end
 ```
 
 ## Embedded ADBC 1.1.0
@@ -66,9 +66,8 @@ conn = db.connect
 stmt = conn.new_statement
 stmt.sql_query = "SELECT 1 + 2 AS answer"
 result = stmt.execute_query
-result.each_batch do |batch|
+result.each_leased_batch do |batch|
   puts "Rows: #{batch.row_count}"
-  batch.release
 end
 
 stmt.close

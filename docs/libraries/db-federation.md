@@ -52,19 +52,19 @@ DB.open("sqlite3://%3Amemory%3A") do |db|
   db.exec("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, spend REAL)")
   db.exec("INSERT INTO users VALUES (1, 'alice', 42.5), (2, 'bob', 15.0)")
 
-  session = QueryFlow::Session.new
-  session.enable_federation_pushdown
-  session.register_sqlite("users", db, "users")
+  QueryFlow::Session.open do |session|
+    session.enable_federation_pushdown
+    session.register_sqlite("users", db, "users")
 
-  plan = session.sql(<<-SQL)
-    SELECT name, SUM(spend) AS total
-    FROM users
-    GROUP BY name
-    ORDER BY total DESC
-  SQL
+    plan = session.sql(<<-SQL)
+      SELECT name, SUM(spend) AS total
+      FROM users
+      GROUP BY name
+      ORDER BY total DESC
+    SQL
 
-  batches = session.collect(plan)
-  puts "Returned #{batches.sum(&.row_count)} federated row(s)"
-  batches.each(&.release)
+    total = session.with_batches(plan) { |cursor| cursor.sum(&.row_count) }
+    puts "Returned #{total} federated row(s)"
+  end
 end
 ```

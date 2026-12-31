@@ -46,9 +46,9 @@ worker.start
 # Execute distributed SQL through the coordinator
 coordinator = QueryFlow::Distributed::DistributedCoordinator.new([worker.endpoint])
 begin
-  batches = coordinator.execute_distributed_sql("SELECT 1 + 2 AS total")
-  puts "Received #{batches.sum(&.row_count)} distributed row(s)"
-  batches.each(&.release)
+  coordinator.execute_distributed_sql("SELECT 1 + 2 AS total") do |batches|
+    puts "Received #{batches.sum(&.row_count)} distributed row(s)"
+  end
 ensure
   coordinator.close
   worker.stop
