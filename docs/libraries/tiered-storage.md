@@ -42,8 +42,8 @@ pool = Arrow::MemoryPool.new
 store = ObjectStore::MemoryObjectStore.new
 
 schema = Arrow::Schema.new([
-  Arrow::Field.new("ts", Arrow::DataType.int64, nullable: false),
-  Arrow::Field.new("service", Arrow::DataType.utf8_view, nullable: false),
+  Arrow::Field.new("ts", Arrow::DataType::Int64, nullable: false),
+  Arrow::Field.new("service", Arrow::DataType::Utf8View, nullable: false),
 ])
 
 config = QueryFlow::Tiered::TieredConfig.new(

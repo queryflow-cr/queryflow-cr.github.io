@@ -79,7 +79,7 @@ ref.to_s    # => "warehouse.analytics.events"
 pool = Arrow::MemoryPool.new
 
 # Construct scalars from Crystal primitives or temporal/decimal helpers
-price = QueryFlow::ScalarValue.from(42_i64).cast_to(Arrow::DataType.float64)
+price = QueryFlow::ScalarValue.from(42_i64).cast_to(Arrow::DataType::Float64)
 ts    = QueryFlow::ScalarValue.timestamp(1_700_000_000_i64, Arrow::TimeUnit::Second)
 dec   = QueryFlow::ScalarValue.decimal128(12345_i128, precision: 10, scale: 2)
 

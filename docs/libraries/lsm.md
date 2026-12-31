@@ -56,8 +56,8 @@ end
 require "queryflow-lsm"
 
 schema = Arrow::Schema.new([
-  Arrow::Field.new("id", Arrow::DataType.int64, nullable: false),
-  Arrow::Field.new("name", Arrow::DataType.utf8_view, nullable: false),
+  Arrow::Field.new("id", Arrow::DataType::Int64, nullable: false),
+  Arrow::Field.new("name", Arrow::DataType::Utf8View, nullable: false),
 ])
 
 table = QueryFlow::LSM::LsmTable.open("/tmp/queryflow-lsm-table", schema, primary_key: "id")

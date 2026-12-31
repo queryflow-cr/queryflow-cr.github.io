@@ -37,8 +37,8 @@ require "queryflow-nats"
 nats = NATS::Client.new(URI.parse("nats://127.0.0.1:4222"))
 
 schema = Arrow::Schema.new([
-  Arrow::Field.new("id", Arrow::DataType.int64, nullable: false),
-  Arrow::Field.new("event", Arrow::DataType.utf8_view, nullable: false),
+  Arrow::Field.new("id", Arrow::DataType::Int64, nullable: false),
+  Arrow::Field.new("event", Arrow::DataType::Utf8View, nullable: false),
 ])
 
 session = QueryFlow::Session.new

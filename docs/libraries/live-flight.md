@@ -49,8 +49,8 @@ require "queryflow-live-flight"
 
 pool = Arrow::MemoryPool.new
 schema = Arrow::Schema.new([
-  Arrow::Field.new("metric", Arrow::DataType.utf8_view, nullable: false),
-  Arrow::Field.new("value", Arrow::DataType.float64, nullable: false),
+  Arrow::Field.new("metric", Arrow::DataType::Utf8View, nullable: false),
+  Arrow::Field.new("value", Arrow::DataType::Float64, nullable: false),
 ])
 batch = Arrow::RecordBatch.new(schema, [
   Arrow::Utf8ViewArray.from_values(["cpu"], pool: pool),

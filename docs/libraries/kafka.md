@@ -35,8 +35,8 @@ require "queryflow-kafka"
 require "queryflow-kafka"
 
 schema = Arrow::Schema.new([
-  Arrow::Field.new("order_id", Arrow::DataType.int64, nullable: false),
-  Arrow::Field.new("amount", Arrow::DataType.float64, nullable: false),
+  Arrow::Field.new("order_id", Arrow::DataType::Int64, nullable: false),
+  Arrow::Field.new("amount", Arrow::DataType::Float64, nullable: false),
 ])
 
 session = QueryFlow::Session.new

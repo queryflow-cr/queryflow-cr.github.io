@@ -60,8 +60,8 @@ Wrap Arrow batches in `IndexedTableProvider` and attach any combination of:
 
 ```crystal
 schema = Arrow::Schema.new([
-  Arrow::Field.new("id", Arrow::DataType.int64, nullable: false),
-  Arrow::Field.new("region", Arrow::DataType.utf8_view, nullable: false),
+  Arrow::Field.new("id", Arrow::DataType::Int64, nullable: false),
+  Arrow::Field.new("region", Arrow::DataType::Utf8View, nullable: false),
 ])
 batch = Arrow::RecordBatch.new(schema, [
   Arrow::Int64Array.from_values([1_i64, 2_i64, 3_i64]),

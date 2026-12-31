@@ -34,12 +34,12 @@ require "queryflow-promql"
 require "queryflow-promql"
 
 schema = Arrow::Schema.new([
-  Arrow::Field.new("time_unix_nano", Arrow::DataType.int64, nullable: false),
-  Arrow::Field.new("service_name", Arrow::DataType.utf8_view, nullable: false),
-  Arrow::Field.new("name", Arrow::DataType.utf8_view, nullable: false),
-  Arrow::Field.new("value", Arrow::DataType.float64, nullable: false),
-  Arrow::Field.new("attributes_json", Arrow::DataType.utf8_view, nullable: false),
-  Arrow::Field.new("tenant_id", Arrow::DataType.utf8_view, nullable: false),
+  Arrow::Field.new("time_unix_nano", Arrow::DataType::Int64, nullable: false),
+  Arrow::Field.new("service_name", Arrow::DataType::Utf8View, nullable: false),
+  Arrow::Field.new("name", Arrow::DataType::Utf8View, nullable: false),
+  Arrow::Field.new("value", Arrow::DataType::Float64, nullable: false),
+  Arrow::Field.new("attributes_json", Arrow::DataType::Utf8View, nullable: false),
+  Arrow::Field.new("tenant_id", Arrow::DataType::Utf8View, nullable: false),
 ])
 
 base_sec = 1_700_000_000_i64

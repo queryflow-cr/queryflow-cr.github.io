@@ -42,8 +42,8 @@ session = QueryFlow::Session.new
 pool = session.memory_pool
 
 schema = Arrow::Schema.new([
-  Arrow::Field.new("event", Arrow::DataType.utf8_view, nullable: false),
-  Arrow::Field.new("latency_ms", Arrow::DataType.float64, nullable: false),
+  Arrow::Field.new("event", Arrow::DataType::Utf8View, nullable: false),
+  Arrow::Field.new("latency_ms", Arrow::DataType::Float64, nullable: false),
 ])
 batch = Arrow::RecordBatch.new(schema, [
   Arrow::Utf8ViewArray.from_values(["login", "query", "logout"], pool: pool),

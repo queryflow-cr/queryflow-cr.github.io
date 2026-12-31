@@ -69,8 +69,8 @@ session.register_builtin_functions
 
 # Build an in-memory Arrow RecordBatch
 schema = Arrow::Schema.new([
-  Arrow::Field.new("region", Arrow::DataType.utf8_view, nullable: false),
-  Arrow::Field.new("amount", Arrow::DataType.float64, nullable: false),
+  Arrow::Field.new("region", Arrow::DataType::Utf8View, nullable: false),
+  Arrow::Field.new("amount", Arrow::DataType::Float64, nullable: false),
 ])
 
 batch = Arrow::RecordBatch.new(schema, [
