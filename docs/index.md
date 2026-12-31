@@ -140,35 +140,35 @@ batches.each(&.release)
   </p>
   <div class="qf-grid">
     <a class="qf-card" href="/core/umbrella">
-      <div class="qf-card-title">queryflow <span class="qf-card-badge">Core</span></div>
+      <div class="qf-card-title">queryflow</div>
       <p class="qf-card-desc">Batteries-included distribution, auto-registered formats, ADBC 1.1.0 driver, and Arrow Flight SQL service.</p>
     </a>
     <a class="qf-card" href="/core/common">
-      <div class="qf-card-title">queryflow-common <span class="qf-card-badge">Core</span></div>
+      <div class="qf-card-title">queryflow-common</div>
       <p class="qf-card-desc">Errors, ChangelogOp Z-set weights, ScalarValue, TableReference, and off-GC FlatGroupTable.</p>
     </a>
     <a class="qf-card" href="/core/engine">
-      <div class="qf-card-title">queryflow-engine <span class="qf-card-badge">Core</span></div>
+      <div class="qf-card-title">queryflow-engine</div>
       <p class="qf-card-desc">SQL planner, DataFrame API, optimizers, streaming EMIT CHANGES, MaterializedView, and lakehouse I/O.</p>
     </a>
     <a class="qf-card" href="/core/functions">
-      <div class="qf-card-title">queryflow-functions <span class="qf-card-badge">Core</span></div>
+      <div class="qf-card-title">queryflow-functions</div>
       <p class="qf-card-desc">Vectorized SQL UDFs (Variant, JSON, strings, time, crypto, observability) plus HyperLogLog &amp; T-Digest.</p>
     </a>
     <a class="qf-card" href="/libraries/lsm">
-      <div class="qf-card-title">Storage &amp; Indexing <span class="qf-card-badge">6 shards</span></div>
+      <div class="qf-card-title">Storage &amp; Indexing</div>
       <p class="qf-card-desc">Embedded WAL/LSM, hot/cold tiered Parquet storage, split-block Bloom filters, HNSW vectors, BM25 FTS, and R-Tree geo.</p>
     </a>
     <a class="qf-card" href="/libraries/connectors">
-      <div class="qf-card-title">Connectors &amp; Federation <span class="qf-card-badge">5 shards</span></div>
+      <div class="qf-card-title">Connectors &amp; Federation</div>
       <p class="qf-card-desc">NDJSON/Debezium CDC/SSE/WS, Kafka/Redpanda, NATS/JetStream, SQLite/Postgres pushdown, and OTLP ingestion.</p>
     </a>
     <a class="qf-card" href="/libraries/pg">
-      <div class="qf-card-title">Protocols &amp; Languages <span class="qf-card-badge">5 shards</span></div>
+      <div class="qf-card-title">Protocols &amp; Languages</div>
       <p class="qf-card-desc">PostgreSQL Wire v3 server &amp; client, HTTP/SSE/WS API, reactive LiveFrame Flight, PromQL, and Substrait.</p>
     </a>
     <a class="qf-card" href="/libraries/cluster">
-      <div class="qf-card-title">Clustering &amp; Observability <span class="qf-card-badge">5 shards</span></div>
+      <div class="qf-card-title">Clustering &amp; Observability</div>
       <p class="qf-card-desc">SWIM gossip cluster, distributed Arrow Flight execution, EXPLAIN ANALYZE metrics, plan tracing, and SQL REPL CLI.</p>
     </a>
   </div>
