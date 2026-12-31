@@ -45,7 +45,6 @@ features:
   <p class="qf-lead">
     Start with just the core engine or compose any combination of storage engines, specialized indexes, streaming connectors, and wire protocols.
   </p>
-
   <div class="qf-arch">
     <div class="qf-layer">
       <div class="qf-layer-label">Protocols &amp; Interfaces</div>
@@ -58,7 +57,6 @@ features:
         <a class="qf-chip" href="/libraries/cli">Interactive SQL CLI</a>
       </div>
     </div>
-
     <div class="qf-layer">
       <div class="qf-layer-label">Query Engine &amp; Languages</div>
       <div class="qf-chips">
@@ -70,7 +68,6 @@ features:
         <a class="qf-chip" href="/libraries/tracing">OTel Plan Tracing</a>
       </div>
     </div>
-
     <div class="qf-layer">
       <div class="qf-layer-label">Distribution &amp; Connectors</div>
       <div class="qf-chips">
@@ -83,7 +80,6 @@ features:
         <a class="qf-chip" href="/libraries/otel">OpenTelemetry OTLP</a>
       </div>
     </div>
-
     <div class="qf-layer">
       <div class="qf-layer-label">Storage &amp; Indexing</div>
       <div class="qf-chips">
@@ -95,7 +91,6 @@ features:
         <a class="qf-chip" href="/libraries/geo">Geospatial &amp; R-Tree</a>
       </div>
     </div>
-
     <div class="qf-layer">
       <div class="qf-layer-label">Columnar Foundation</div>
       <div class="qf-chips">
@@ -143,7 +138,6 @@ batches.each(&.release)
   <p class="qf-lead">
     Dive straight into the core runtime or jump to any specialized shard.
   </p>
-
   <div class="qf-grid">
     <a class="qf-card" href="/core/umbrella">
       <div class="qf-card-title">queryflow <span class="qf-card-badge">Core</span></div>
