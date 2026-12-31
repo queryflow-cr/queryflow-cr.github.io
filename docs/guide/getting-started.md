@@ -7,18 +7,18 @@ This guide walks through installing QueryFlow, running your first analytical and
 - **Crystal `>= 1.22.0`** (with `Fiber::ExecutionContext` support for multi-core parallelism)
 - **Native libraries** (depending on which shards you install):
   - `queryflow-common`: **no native dependencies**
-  - `queryflow-engine`: `libssl-dev`, `libzstd-dev`, `pkg-config`, and a Rust toolchain (`cargo`/`rustc`) for `arrow-vortex`'s static `pco_shim` (built automatically by `postinstall`)
+  - `queryflow-engine`: `libssl-dev`, `libzstd-dev`, and `pkg-config`
   - Full umbrella `queryflow`: adds `libsqlite3-dev` (for SQLite federation via `queryflow-db-federation`)
 
 ::: tip macOS (Homebrew)
 ```bash
-brew install zstd openssl@3 sqlite pkg-config rust
+brew install zstd openssl@3 sqlite pkg-config
 ```
 :::
 
 ::: tip Ubuntu / Debian
 ```bash
-sudo apt-get install -y libzstd-dev libssl-dev libsqlite3-dev pkg-config cargo
+sudo apt-get install -y libzstd-dev libssl-dev libsqlite3-dev pkg-config
 ```
 :::
 

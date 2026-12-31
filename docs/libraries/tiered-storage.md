@@ -3,7 +3,7 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-tiered-storage</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/tiered-storage">queryflow-cr/tiered-storage</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code>, Rust (for Vortex)</div>
+  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-bloom</code>, <code>queryflow-search</code>, <code>arrow-parquet</code>, <code>arrow-vortex</code>, <code>lru-cache</code></div>
 </div>
 

@@ -3,7 +3,7 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-engine</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/engine">queryflow-cr/engine</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libssl</code>, <code>libzstd</code>, <code>pkg-config</code>, Rust (for Vortex)</div>
+  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libssl</code>, <code>libzstd</code>, <code>pkg-config</code></div>
 </div>
 
 `queryflow-engine` is the heart of QueryFlow—the Crystal counterpart to Apache DataFusion's `datafusion-core`, `datafusion-expr`, `datafusion-optimizer`, and `datafusion-physical-plan` crates, extended with first-class streaming operators, event-time watermarks, and incremental `EMIT CHANGES` retractions.

@@ -3,7 +3,7 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-cli</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/cli">queryflow-cr/cli</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code>, Rust (for Vortex)</div>
+  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
   <div class="qf-meta-item"><strong>Binary target:</strong> <code>queryflow</code> (<code>src/queryflow_cli.cr</code>)</div>
 </div>
 

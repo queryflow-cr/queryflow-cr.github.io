@@ -3,7 +3,7 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/queryflow">queryflow-cr/queryflow</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code>, Rust (for Vortex)</div>
+  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code></div>
 </div>
 
 The `queryflow` umbrella shard is the batteries-included distribution of the entire QueryFlow ecosystem. A single `require "queryflow"` pulls in all 25 `queryflow-*` shards, the `arrow-cr/*` columnar/format/protocol libraries, `object-store-cr/*` cloud backends, and `sql-parser-cr/sql-parser`, plus provides:

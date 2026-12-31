@@ -3,7 +3,7 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-http-api</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/http-api">queryflow-cr/http-api</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code>, Rust (for Vortex)</div>
+  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
 </div>
 
 `queryflow-http-api` provides a production HTTP, Server-Sent Events (SSE), and WebSocket gateway over a `QueryFlow::Session`—supporting multi-format SQL responses, live `EMIT CHANGES` delta streaming, Prometheus `/metrics`, and PromQL / Remote-Write endpoints.
