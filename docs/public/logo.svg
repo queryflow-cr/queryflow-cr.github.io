@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="q-shard-top" x1="70" y1="60" x2="320" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9B6BFF"/>
+      <stop offset="100%" stop-color="#7E5BFF"/>
+    </linearGradient>
+    <linearGradient id="q-shard-left" x1="60" y1="160" x2="240" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B73FF"/>
+      <stop offset="100%" stop-color="#5A66F0"/>
+    </linearGradient>
+    <linearGradient id="q-shard-right" x1="270" y1="110" x2="430" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9562FF"/>
+      <stop offset="100%" stop-color="#7451F6"/>
+    </linearGradient>
+    <linearGradient id="q-shard-tail" x1="240" y1="290" x2="455" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48D1FF"/>
+      <stop offset="100%" stop-color="#1DB0F5"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M 86.08,151.4 L 253.75,54.6 L 331.69,99.6 L 164.02,196.4 Z" fill="url(#q-shard-top)"/>
+    <path d="M 77.08,166.99 L 155.02,211.99 L 155.02,315.6 L 244.75,367.4 L 244.75,457.4 L 77.08,360.6 Z" fill="url(#q-shard-left)"/>
+    <path d="M 349.69,109.99 L 430.42,156.6 L 430.42,378.62 L 352.48,333.62 L 352.48,201.6 L 271.75,154.99 Z" fill="url(#q-shard-right)"/>
+    <path d="M 262.75,302.6 L 434.92,402.0 L 364.94,442.4 L 326.84,420.4 L 262.75,457.4 Z" fill="url(#q-shard-tail)"/>
+  </g>
+</svg>

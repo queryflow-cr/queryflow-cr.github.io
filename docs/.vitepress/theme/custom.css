@@ -1,0 +1,177 @@
+:root {
+  --vp-c-brand-1: #6c47ff;
+  --vp-c-brand-2: #5b37eb;
+  --vp-c-brand-3: #4d2ad8;
+  --vp-c-brand-soft: rgba(126, 91, 255, 0.14);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(125deg, #9b6bff 15%, #5a66f0 55%, #1db0f5 100%);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, rgba(155, 107, 255, 0.28) 25%, rgba(29, 176, 245, 0.28) 100%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+.dark {
+  --vp-c-brand-1: #9b7bff;
+  --vp-c-brand-2: #8563ff;
+  --vp-c-brand-3: #714bff;
+  --vp-c-brand-soft: rgba(155, 123, 255, 0.16);
+}
+
+.VPHero .image-src {
+  max-width: 240px;
+  max-height: 240px;
+}
+
+/* Custom landing-page sections */
+.qf-section {
+  max-width: 1152px;
+  margin: 3.5rem auto;
+  padding: 0 1.5rem;
+}
+
+.qf-section h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+  border-top: none;
+  padding-top: 0;
+}
+
+.qf-section > p.qf-lead {
+  color: var(--vp-c-text-2);
+  font-size: 1.05rem;
+  max-width: 720px;
+  margin-bottom: 1.75rem;
+}
+
+/* Layered architecture diagram */
+.qf-arch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.qf-layer {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .qf-layer {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+.qf-layer-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vp-c-brand-1);
+}
+
+.qf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.qf-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  text-decoration: none !important;
+  transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+
+.qf-chip:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+
+/* Ecosystem card grid */
+.qf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.qf-card {
+  display: block;
+  padding: 1.1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  color: inherit;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.qf-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(108, 71, 255, 0.08);
+}
+
+.qf-card-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--vp-c-text-1);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.qf-card-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.qf-card-desc {
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+  margin: 0;
+}
+
+/* Shard metadata header box on library pages */
+.qf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 0.88rem;
+}
+
+.qf-meta-item strong {
+  color: var(--vp-c-text-2);
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
