@@ -20,6 +20,7 @@
 .VPHero .image-src {
   max-width: 240px;
   max-height: 240px;
+  filter: drop-shadow(1px 1px 4px #0006);
 }
 
 /* Custom landing-page sections */
