@@ -55,10 +55,12 @@ config = QueryFlow::Tiered::TieredConfig.new(
 
 table = QueryFlow::Tiered::TieredTable.new(schema, store, config)
 
-batch = Arrow::RecordBatch.new(schema, [
-  Arrow::Int64Array.from_values([1_700_000_000_000_000_000_i64], pool: pool),
-  Arrow::Utf8ViewArray.from_values(["api"], pool: pool),
-] of Arrow::ColumnArray)
+batch = Arrow::RecordBatch.from(
+  ts: [1_700_000_000_000_000_000_i64],
+  service: ["api"],
+  pool: pool,
+  schema: schema,
+)
 
 table.append(batch)
 flushed_rows = table.flush_to_cold(pool)

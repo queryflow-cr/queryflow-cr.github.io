@@ -67,18 +67,14 @@ pool = Arrow::MemoryPool.new
 session = QueryFlow::Session.new(QueryFlow::RuntimeEnv.new(memory_pool: pool))
 session.register_builtin_functions
 
-# Build an in-memory Arrow RecordBatch
-schema = Arrow::Schema.new([
-  Arrow::Field.new("region", Arrow::DataType::Utf8View, nullable: false),
-  Arrow::Field.new("amount", Arrow::DataType::Float64, nullable: false),
-])
+# Build an in-memory Arrow RecordBatch (schema and types are inferred automatically)
+batch = Arrow::RecordBatch.from(
+  region: ["east", "west", "east", "north"],
+  amount: [10.0, 25.0, 15.0, 40.0],
+  pool: pool,
+)
 
-batch = Arrow::RecordBatch.new(schema, [
-  Arrow::Utf8ViewArray.from_values(["east", "west", "east", "north"], pool: pool),
-  Arrow::Float64Array.from_values([10.0, 25.0, 15.0, 40.0], pool: pool),
-] of Arrow::ColumnArray)
-
-session.register_batches("sales", schema, [batch])
+session.register_batches("sales", batch.schema, [batch])
 
 # Run SQL and decode into a compile-time typed Crystal struct
 QueryFlow.define_schema RegionSummary, region: String, revenue: Float64, orders: Int64

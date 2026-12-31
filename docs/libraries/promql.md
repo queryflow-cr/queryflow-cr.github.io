@@ -33,30 +33,21 @@ require "queryflow-promql"
 ```crystal
 require "queryflow-promql"
 
-schema = Arrow::Schema.new([
-  Arrow::Field.new("time_unix_nano", Arrow::DataType::Int64, nullable: false),
-  Arrow::Field.new("service_name", Arrow::DataType::Utf8View, nullable: false),
-  Arrow::Field.new("name", Arrow::DataType::Utf8View, nullable: false),
-  Arrow::Field.new("value", Arrow::DataType::Float64, nullable: false),
-  Arrow::Field.new("attributes_json", Arrow::DataType::Utf8View, nullable: false),
-  Arrow::Field.new("tenant_id", Arrow::DataType::Utf8View, nullable: false),
-])
-
 base_sec = 1_700_000_000_i64
 base_ns = base_sec * 1_000_000_000_i64
 eval_time_sec = (base_sec + 60_i64).to_f64
 
-batch = Arrow::RecordBatch.new(schema, [
-  Arrow::Int64Array.from_values([base_ns, base_ns + 60_000_000_000_i64]),
-  Arrow::Utf8ViewArray.from_values(["api", "api"]),
-  Arrow::Utf8ViewArray.from_values(["http_requests_total", "http_requests_total"]),
-  Arrow::Float64Array.from_values([100.0, 220.0]),
-  Arrow::Utf8ViewArray.from_values([%({"env":"prod"}), %({"env":"prod"})]),
-  Arrow::Utf8ViewArray.from_values(["acme", "acme"]),
-] of Arrow::ColumnArray)
+batch = Arrow::RecordBatch.from(
+  time_unix_nano: [base_ns, base_ns + 60_000_000_000_i64],
+  service_name: ["api", "api"],
+  name: ["http_requests_total", "http_requests_total"],
+  value: [100.0, 220.0],
+  attributes_json: [%({"env":"prod"}), %({"env":"prod"})],
+  tenant_id: ["acme", "acme"],
+)
 
 session = QueryFlow::Session.new
-table = session.register_batches("otel_metrics", schema, [batch])
+table = session.register_batches("otel_metrics", batch.schema, [batch])
 
 begin
   planner = QueryFlow::PromQL::LogicalPlanner.new(session)

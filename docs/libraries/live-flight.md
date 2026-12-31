@@ -48,17 +48,14 @@ Each `LiveFrame` pairs an `Arrow::RecordBatch` payload with `FrameMetadata` (enc
 require "queryflow-live-flight"
 
 pool = Arrow::MemoryPool.new
-schema = Arrow::Schema.new([
-  Arrow::Field.new("metric", Arrow::DataType::Utf8View, nullable: false),
-  Arrow::Field.new("value", Arrow::DataType::Float64, nullable: false),
-])
-batch = Arrow::RecordBatch.new(schema, [
-  Arrow::Utf8ViewArray.from_values(["cpu"], pool: pool),
-  Arrow::Float64Array.from_values([0.42], pool: pool),
-] of Arrow::ColumnArray)
+batch = Arrow::RecordBatch.from(
+  metric: ["cpu"],
+  value: [0.42],
+  pool: pool,
+)
 
 stream = QueryFlow::LiveFlight::LiveStream.from_frames([
-  QueryFlow::LiveFlight::LiveFrame.schema(schema, shape: QueryFlow::LiveFlight::ResponseShape::TimeSeries),
+  QueryFlow::LiveFlight::LiveFrame.schema(batch.schema, shape: QueryFlow::LiveFlight::ResponseShape::TimeSeries),
   QueryFlow::LiveFlight::LiveFrame.data(batch),
 ])
 

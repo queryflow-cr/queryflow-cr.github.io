@@ -59,16 +59,12 @@ Wrap Arrow batches in `IndexedTableProvider` and attach any combination of:
 - **`BitmapIndex`** — compressed Roaring-style 16-bit `ChunkedBitmap` postings returning exact matching batch and row IDs
 
 ```crystal
-schema = Arrow::Schema.new([
-  Arrow::Field.new("id", Arrow::DataType::Int64, nullable: false),
-  Arrow::Field.new("region", Arrow::DataType::Utf8View, nullable: false),
-])
-batch = Arrow::RecordBatch.new(schema, [
-  Arrow::Int64Array.from_values([1_i64, 2_i64, 3_i64]),
-  Arrow::Utf8ViewArray.from_values(["us-east", "eu-west", "us-east"]),
-] of Arrow::ColumnArray)
+batch = Arrow::RecordBatch.from(
+  id: [1_i64, 2_i64, 3_i64],
+  region: ["us-east", "eu-west", "us-east"],
+)
 
-indexed = QueryFlow::Bloom::IndexedTableProvider.new(schema, [batch])
+indexed = QueryFlow::Bloom::IndexedTableProvider.new(batch.schema, [batch])
 indexed.add_zone_map_index("id")
 indexed.add_bloom_index("id", fpp: 0.01)
 indexed.add_bitmap_index("region")

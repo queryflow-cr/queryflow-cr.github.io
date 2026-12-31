@@ -41,15 +41,12 @@ require "queryflow-tracing"
 session = QueryFlow::Session.new
 pool = session.memory_pool
 
-schema = Arrow::Schema.new([
-  Arrow::Field.new("event", Arrow::DataType::Utf8View, nullable: false),
-  Arrow::Field.new("latency_ms", Arrow::DataType::Float64, nullable: false),
-])
-batch = Arrow::RecordBatch.new(schema, [
-  Arrow::Utf8ViewArray.from_values(["login", "query", "logout"], pool: pool),
-  Arrow::Float64Array.from_values([12.4, 48.9, 5.1], pool: pool),
-] of Arrow::ColumnArray)
-table = session.register_batches("events", schema, [batch])
+batch = Arrow::RecordBatch.from(
+  event: ["login", "query", "logout"],
+  latency_ms: [12.4, 48.9, 5.1],
+  pool: pool,
+)
+table = session.register_batches("events", batch.schema, [batch])
 
 exporter = QueryFlow::Tracing::InMemorySpanExporter.new
 result = QueryFlow::Tracing::QueryProfiler.profile(
