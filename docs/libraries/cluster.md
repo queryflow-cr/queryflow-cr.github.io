@@ -3,11 +3,13 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-cluster</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/cluster">queryflow-cr/cluster</a></div>
+  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-common</code>, <a href="https://github.com/Qard/swim.cr"><code>Qard/swim.cr</code></a>, <a href="https://github.com/algo-cr/consistent-hash"><code>algo-cr/consistent-hash</code></a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libssl</code> (HMAC-SHA256 gossip auth)</div>
-  <div class="qf-meta-item"><strong>Built on:</strong> <a href="https://github.com/Qard/swim.cr"><code>Qard/swim.cr</code></a>, <a href="https://github.com/algo-cr/consistent-hash"><code>algo-cr/consistent-hash</code></a></div>
 </div>
 
-`queryflow-cluster` provides pure-Crystal **SWIM/Scuttlebutt gossip membership**, failure detection, versioned peer KV metadata, virtual-node consistent hashing, pluggable seed discovery, and split-brain-safe distributed leases—similar to Quickwit's `chitchat` or HashiCorp Memberlist.
+**What this adds:** Pure-Crystal **SWIM/Scuttlebutt gossip membership**, virtual-node consistent-hash shard routing, pluggable seed discovery, and split-brain-safe distributed leases—without requiring the full SQL engine (`queryflow-cluster` depends only on `queryflow-common`).
+
+**When you don't need it:** Single-node QueryFlow applications and static worker pools in [`queryflow-distributed`](/libraries/distributed) do not need gossip membership.
 
 ## Installation
 
@@ -22,24 +24,14 @@ dependencies:
 require "queryflow-cluster"
 ```
 
-## Capabilities
+## First Working Example (Two-Node Cluster Join & Routing)
 
-- **SWIM/Scuttlebutt gossip over UDP (`GossipNode`):** Direct `Ping` and indirect `PingReq` health probes, `Syn`/`SynAck`/`Ack` delta state exchange, incarnation numbers, suspicion/dead-node detection, and optional HMAC-SHA256 packet authentication (`SignedEnvelope`).
-- **Roles & peer metadata (`ClusterMembership`, `NodeRole`):** Replicates monotonically versioned per-node metadata (`All`, `Ingester`, `QueryWorker`, `Compactor`), query endpoints, and shard assignments with epoch-cached topology lookups (`topology_epoch`, `ingester_peers`, `query_worker_peers`, `compactor_peers`) and graceful draining (`start_draining`, `leave`).
-- **Pluggable seed discovery (`SeedSource`):**
-  - `SeedSource.static(addrs)` — fixed list of seed addresses
-  - `SeedSource.env` — environment-variable seed list
-  - `SeedSource.dns(host_port)` — Kubernetes headless-service DNS discovery with periodic refresh
-  - `SeedSource.from_env` — automatic selection
-- **Consistent hashing (`ConsistentHashRing`):** Virtual-node MurmurHash64A ring for deterministic, low-churn routing (`route`, `route_replicas`, `route_ingesters`, `query_worker_for_split`).
-- **Split-brain-safe distributed leases (`DistributedLease`, `CasLeaseManager`):** Optimistic compare-and-swap leases with strictly monotonic `UInt64` fencing tokens, background heartbeat renewal, and pluggable storage (`InMemoryLeaseStore`, `CallbackLeaseBackend`).
-
-## Quick Example
+This example joins two local nodes over UDP gossip on ephemeral ports and routes a shard key deterministically across them:
 
 ```crystal
 require "queryflow-cluster"
 
-config = QueryFlow::Cluster::ClusterConfig.new(
+seed_cfg = QueryFlow::Cluster::ClusterConfig.new(
   node_id: "node-1",
   cluster_id: "analytics",
   gossip_listen_addr: "127.0.0.1:0",
@@ -48,13 +40,40 @@ config = QueryFlow::Cluster::ClusterConfig.new(
   seeds: QueryFlow::Cluster::SeedSource.static([] of String),
 )
 
-membership = QueryFlow::Cluster::ClusterMembership.join(config)
+node1 = QueryFlow::Cluster::ClusterMembership.join(seed_cfg)
+node2 = nil
 begin
-  puts "Joined cluster at #{membership.gossip_addr} (peers: #{membership.live_peers.size})"
-  owner = membership.route("tenant-a", "metrics", "shard-0")
+  peer_cfg = QueryFlow::Cluster::ClusterConfig.new(
+    node_id: "node-2",
+    cluster_id: "analytics",
+    gossip_listen_addr: "127.0.0.1:0",
+    query_addr: "127.0.0.1:4320",
+    role: QueryFlow::Cluster::NodeRole::All,
+    seeds: QueryFlow::Cluster::SeedSource.static([node1.gossip_addr]),
+  )
+  node2 = QueryFlow::Cluster::ClusterMembership.join(peer_cfg)
+  sleep 100.milliseconds
+
+  puts "node-1 addr=#{node1.gossip_addr} live_peers=#{node1.live_peers.size}"
+  owner = node1.route("tenant-a", "metrics", "shard-0")
   puts "Routed shard-0 to #{owner}"
 ensure
-  membership.leave
-  membership.shutdown
+  node2.try do |n|
+    n.leave
+    n.shutdown
+  end
+  node1.leave
+  node1.shutdown
 end
 ```
+
+## Three Distinct Capabilities
+
+1. **Membership & failure detection (`ClusterMembership`, `GossipNode`, `NodeRole`):** Direct `Ping` and indirect `PingReq` UDP probes, `Syn`/`SynAck`/`Ack` delta state exchange, suspicion/dead-node detection, optional HMAC-SHA256 signing (`SignedEnvelope`), role filtering (`All`, `Ingester`, `QueryWorker`, `Compactor`), graceful draining (`start_draining`, `leave`), and pluggable seeds (`SeedSource.static`, `.env`, `.dns`, `.from_env`).
+2. **Consistent-hash routing (`ConsistentHashRing`):** Virtual-node MurmurHash64A ring for deterministic, low-churn routing (`route`, `route_replicas`, `route_ingesters`, `query_worker_for_split`).
+3. **Distributed leases (`DistributedLease`, `CasLeaseManager`):** Optimistic compare-and-swap leases with strictly monotonic `UInt64` fencing tokens and background heartbeat renewal. *(Note: `InMemoryLeaseStore` is for single-process tests; multi-node split-brain protection requires a shared CAS backend via `CallbackLeaseBackend`—such as conditional object-store PUTs—and downstream writers must enforce the monotonic fencing token.)*
+
+## Related Documentation
+
+- [Distributed Execution (`queryflow-distributed`)](/libraries/distributed)
+- [Live Flight (`queryflow-live-flight`)](/libraries/live-flight)

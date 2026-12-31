@@ -7,9 +7,9 @@
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>arrow</code></div>
 </div>
 
-`queryflow-common` is the lightweight foundation shard shared by every other QueryFlow library. It defines the error hierarchy, streaming changelog enums, relational operator enums, structured table identifiers, typed scalar literals, and an off-GC open-addressed group hash table.
+`queryflow-common` is the lightweight shared foundation shard intended for **connector, index, and utility authors** who need QueryFlow's core domain types without pulling in the full SQL engine.
 
-Use `queryflow-common` directly if you are building a custom connector, index, or Arrow utility that needs QueryFlow's core domain types without pulling in the full SQL engine.
+*(Regular application developers using `queryflow-engine` receive `queryflow-common` transitively and rarely need to install it directly.)*
 
 ## Installation
 
@@ -24,38 +24,25 @@ dependencies:
 require "queryflow-common"
 ```
 
-## Error Hierarchy
+## Error Types
 
-`QueryFlow::Error` is the base exception for QueryFlow runtime and planning errors, and re-exports Arrow's core error classes under the `QueryFlow` namespace so callers can rescue uniformly:
+`QueryFlow::Error` is the base exception for QueryFlow planning and runtime errors. `queryflow-common` also re-exports Arrow's core error classes under the `QueryFlow` namespace for convenience:
 
-| Type | Meaning |
-|---|---|
-| `QueryFlow::Error` | Base QueryFlow exception |
-| `QueryFlow::CardinalityLimitError` | Raised by `FlatGroupTable` when distinct groups exceed `max_groups` (`#group_count`, `#max_groups`) |
-| `QueryFlow::MemoryLimitError` | Alias for `Arrow::MemoryLimitError` |
-| `QueryFlow::TypeError` | Alias for `Arrow::TypeError` |
-| `QueryFlow::SchemaError` | Alias for `Arrow::SchemaError` |
-| `QueryFlow::CastError` | Alias for `Arrow::CastError` |
-| `QueryFlow::ArithmeticError` | Alias for `Arrow::ArithmeticError` |
-| `QueryFlow::IndexOutOfBoundsError` | Alias for `Arrow::IndexOutOfBoundsError` |
-| `QueryFlow::UnsupportedError` | Alias for `Arrow::UnsupportedError` |
+| Type | Base Class | Meaning |
+|---|---|---|
+| `QueryFlow::Error` | `Exception` | Base QueryFlow exception |
+| `QueryFlow::CardinalityLimitError` | `QueryFlow::Error` | Raised by `FlatGroupTable` when distinct groups exceed `max_groups` (`#group_count`, `#max_groups`) |
+| `QueryFlow::MemoryLimitError` | `Arrow::Error` | Alias for `Arrow::MemoryLimitError` |
+| `QueryFlow::TypeError` | `Arrow::Error` | Alias for `Arrow::TypeError` |
+| `QueryFlow::SchemaError` | `Arrow::Error` | Alias for `Arrow::SchemaError` |
+| `QueryFlow::CastError` | `Arrow::Error` | Alias for `Arrow::CastError` |
+| `QueryFlow::ArithmeticError` | `Arrow::Error` | Alias for `Arrow::ArithmeticError` |
+| `QueryFlow::IndexOutOfBoundsError` | `Arrow::Error` | Alias for `Arrow::IndexOutOfBoundsError` |
+| `QueryFlow::UnsupportedError` | `Arrow::Error` | Alias for `Arrow::UnsupportedError` |
 
-## Streaming Changelog & Emission Modes
-
-Continuous streaming queries represent updates and deletions as signed Z-set rows using `QueryFlow::ChangelogOp` (`Int8` enum):
-
-- `ChangelogOp::Insert` — tag `"+I"`, `sign == +1`, `positive? == true`
-- `ChangelogOp::UpdateAfter` — tag `"+U"`, `sign == +1`, `positive? == true`
-- `ChangelogOp::UpdateBefore` — tag `"-U"`, `sign == -1`, `retract? == true`
-- `ChangelogOp::Delete` — tag `"-D"`, `sign == -1`, `retract? == true`
-
-```crystal
-op = QueryFlow::ChangelogOp::UpdateBefore
-puts "#{op.tag} (sign=#{op.sign}, retract?=#{op.retract?})"
-# => -U (sign=-1, retract?=true)
-```
-
-`QueryFlow::EmitMode` controls when stateful operators emit results: `Final`, `OnWatermark`, or `Changes` (for SQL `EMIT CHANGES`).
+::: warning Arrow aliases keep `Arrow::Error` inheritance
+Because aliases like `QueryFlow::MemoryLimitError` inherit from `Arrow::Error` (not `QueryFlow::Error`), rescuing `QueryFlow::Error` alone does not catch them. See [Errors & Troubleshooting](/guide/errors) for rescuing all four error roots (`QueryFlow::Error | SqlParser::Error | Arrow::Error | ObjectStore::Error`).
+:::
 
 ## Operators & Table References
 
@@ -64,25 +51,34 @@ puts "#{op.tag} (sign=#{op.sign}, retract?=#{op.retract?})"
 - **`QueryFlow::TableReference`** — structured 1-, 2-, or 3-part SQL identifier (`table`, `schema.table`, or `catalog.schema.table`):
 
 ```crystal
+require "queryflow-common"
+
 ref = QueryFlow::TableReference.parse("warehouse.analytics.events")
-ref.catalog # => "warehouse"
-ref.schema  # => "analytics"
-ref.table   # => "events"
-ref.to_s    # => "warehouse.analytics.events"
+puts "#{ref.catalog} / #{ref.schema} / #{ref.table}"
+# => warehouse / analytics / events
+```
+
+## Streaming Changelog Enums
+
+Continuous `EMIT CHANGES` queries encode row updates and retractions with `QueryFlow::ChangelogOp` (`Int8` enum) and `QueryFlow::EmitMode` (`Final`, `OnWatermark`, `Changes`). For the conceptual introduction, see [Changes, Retractions & Views](/streaming/changes-and-views).
+
+```crystal
+require "queryflow-common"
+
+op = QueryFlow::ChangelogOp::UpdateBefore
+puts "#{op.tag} (sign=#{op.sign}, retract?=#{op.retract?})"
+# => -U (sign=-1, retract?=true)
 ```
 
 ## Typed Scalar Values (`ScalarValue`)
 
-`QueryFlow::ScalarValue` wraps a single Arrow-typed value (`RawValue`) with strict/lossless casting and Arrow array materialization:
+`QueryFlow::ScalarValue` wraps a single Arrow-typed literal value with lossless casting and Arrow array materialization:
 
 ```crystal
-Arrow::Arena.open do |arena|
-  # Construct scalars from Crystal primitives or temporal/decimal helpers
-  price = QueryFlow::ScalarValue.from(42_i64).cast_to(Arrow::DataType::Float64)
-  ts    = QueryFlow::ScalarValue.timestamp(1_700_000_000_i64, Arrow::TimeUnit::Second)
-  dec   = QueryFlow::ScalarValue.decimal128(12345_i128, precision: 10, scale: 2)
+require "queryflow-common"
 
-  # Materialize an N-element Arrow array or an O(1)-memory ConstantArray
+Arrow::Arena.open do |arena|
+  price = QueryFlow::ScalarValue.from(42_i64).cast_to(Arrow::DataType::Float64)
   arr = arena.track(price.to_array(3, arena.pool))
   const_arr = arena.track(price.to_constant_array(10_000, arena.pool))
   puts "#{arr.length} / #{const_arr.length}"
@@ -91,17 +87,17 @@ end
 
 Available constructors include `ScalarValue.null`, `ScalarValue.from(...)`, `.date32`, `.timestamp`, `.duration`, `.decimal128`, and `.interval`.
 
-## Off-GC Group Hash Table (`FlatGroupTable`)
+## Internals: Off-GC Group Hash Table (`FlatGroupTable`)
 
-`QueryFlow::FlatGroupTable` is a SwissTable-inspired open-addressed hash table backed by off-GC `Arrow::MemoryPool` arenas:
+`QueryFlow::FlatGroupTable` is an internal open-addressed hash table backed by off-GC `Arrow::MemoryPool` arenas, used by QueryFlow's hash aggregation operators:
 
-- 1-byte H2 control tags for fast SIMD-friendly probing
-- Zero Boehm GC objects allocated per distinct group key
-- Strict cardinality limits via `max_groups:` (raises `CardinalityLimitError` without leaking partial allocations)
-- Dedicated zero-copy UTF-8 fast path (`find_or_insert_utf8`)
-- Batch decoding back into Arrow columns (`decode_keys`)
+- 1-byte H2 control tags for fast probing without Boehm GC allocations per group key
+- Strict cardinality limits via `max_groups:` (raises `CardinalityLimitError`)
+- Dedicated UTF-8 fast path (`find_or_insert_utf8`) and batch key decoding (`decode_keys`)
 
 ```crystal
+require "queryflow-common"
+
 QueryFlow::FlatGroupTable.open(max_groups: 10_000_i64) do |table|
   key = "us-east".to_slice
   hash = Arrow::RowEncoder.hash_bytes(key.to_unsafe, key.size)

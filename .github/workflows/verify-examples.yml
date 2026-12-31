@@ -1,0 +1,51 @@
+name: Verify Crystal Doc Examples
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/verify-examples.py'
+      - '.github/workflows/verify-examples.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/verify-examples.py'
+  workflow_dispatch:
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs
+        uses: actions/checkout@v4
+
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libzstd-dev libssl-dev libsqlite3-dev pkg-config
+
+      - name: Install Crystal 1.22.3
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: "1.22.3"
+
+      - name: Install QueryFlow dependencies
+        run: |
+          mkdir -p /tmp/qf-check
+          cat <<'YAML' > /tmp/qf-check/shard.yml
+          name: docs-verify
+          version: 0.1.0
+          dependencies:
+            queryflow:
+              github: queryflow-cr/queryflow
+              branch: main
+          YAML
+          cd /tmp/qf-check && shards install
+
+      - name: Type-check all standalone Crystal doc examples
+        env:
+          DOCS_CHECK_WORKERS: "4"
+        run: |
+          export CRYSTAL_PATH="/tmp/qf-check/lib:$(crystal env CRYSTAL_PATH)"
+          python3 scripts/verify-examples.py

@@ -1,43 +1,29 @@
 # Getting Started
 
-This guide walks through installing QueryFlow, running your first analytical and typed SQL queries, managing off-GC Arrow memory cleanly, and enabling multi-core execution.
+This guide takes you from zero to a working Crystal program that queries in-memory data, reads a CSV file with the exact same SQL, and decodes results into typed Crystal structs.
 
 ## Prerequisites
 
-- **Crystal `>= 1.22.0`** (with `Fiber::ExecutionContext` support for multi-core parallelism)
-- **Native libraries** (depending on which shards you install):
-  - `queryflow-common`: **no native dependencies**
-  - `queryflow-engine`: `libssl-dev`, `libzstd-dev`, and `pkg-config`
-  - Full umbrella `queryflow`: adds `libsqlite3-dev` (for SQLite federation via `queryflow-db-federation`)
+- **Crystal `>= 1.22.0`**
+- **Native libraries for `queryflow-engine`:** `libzstd`, `libssl` (OpenSSL), and `pkg-config`
 
 ::: tip macOS (Homebrew)
 ```bash
-brew install zstd openssl@3 sqlite pkg-config
+brew install zstd openssl@3 pkg-config
 ```
 :::
 
 ::: tip Ubuntu / Debian
 ```bash
-sudo apt-get install -y libzstd-dev libssl-dev libsqlite3-dev pkg-config
+sudo apt-get install -y libzstd-dev libssl-dev pkg-config
 ```
 :::
 
+*(Optional extension shards may have additional native requirements—for example, SQLite federation requires `libsqlite3`. Those are listed on each extension's own page.)*
+
 ## Installation
 
-### Option A: Batteries-included umbrella shard
-
-Add `queryflow` to your `shard.yml` to pull in all 25 QueryFlow shards plus Arrow formats, cloud object stores, ADBC, and Flight SQL under a single `require "queryflow"`:
-
-```yaml
-dependencies:
-  queryflow:
-    github: queryflow-cr/queryflow
-    branch: main
-```
-
-### Option B: Minimal core engine only
-
-If you only need SQL, DataFrames, and built-in functions without extra connectors or wire servers:
+Add `queryflow-engine` and `queryflow-functions` to your `shard.yml`:
 
 ```yaml
 dependencies:
@@ -49,13 +35,17 @@ dependencies:
     branch: main
 ```
 
-Then run:
+Then install dependencies:
 
 ```bash
 shards install
 ```
 
-## Your First Query
+::: info Why these two shards?
+`queryflow-engine` provides SQL, DataFrames, file readers, and streaming execution. `queryflow-functions` adds standard SQL scalar functions such as `UPPER`, `LOWER`, `DATE_TRUNC`, `SHA256`, and JSON helpers. If you want to explore the entire ecosystem in one install instead, see [Choosing Shards](/guide/choosing-shards).
+:::
+
+## Step 1: Your First Query
 
 Create `app.cr`:
 
@@ -66,28 +56,21 @@ require "queryflow-functions"
 QueryFlow::Session.open do |session|
   session.register_builtin_functions
 
-  # Register an in-memory table directly from Crystal arrays (schema & types inferred)
+  # Register Crystal arrays as a SQL table (types are inferred automatically)
   session.register("sales",
     region: ["east", "west", "east", "north"],
     amount: [10.0, 25.0, 15.0, 40.0],
   )
 
-  # Run SQL and decode into a compile-time typed Crystal struct
-  QueryFlow.define_schema RegionSummary, region: String, revenue: Float64, orders: Int64
-
-  plan = session.sql(<<-SQL)
+  puts session.sql_df(<<-SQL).show
     SELECT
       UPPER(region) AS region,
       SUM(amount) AS revenue,
       COUNT(*) AS orders
     FROM sales
     GROUP BY region
-    ORDER BY revenue DESC
+    ORDER BY revenue DESC, region
   SQL
-
-  session.stream_typed(RegionSummary, plan).each do |row|
-    puts "#{row.region}: $#{row.revenue} (#{row.orders} orders)"
-  end
 end
 ```
 
@@ -97,71 +80,119 @@ Run it:
 crystal run app.cr
 ```
 
-## Scoped Memory Lifetimes
+Expected output:
 
-QueryFlow stores columnar data in off-GC, reference-counted `Arrow::AlignedBuffer` allocations tracked by `Arrow::MemoryPool`. This avoids Boehm GC pauses on large datasets and lets you enforce strict memory budgets (`Arrow::MemoryPool.open(limit_bytes: ...)`).
+```text
++--------+---------+--------+
+| region | revenue | orders |
++--------+---------+--------+
+| NORTH  | 40.0    | 1      |
+| EAST   | 25.0    | 2      |
+| WEST   | 25.0    | 1      |
++--------+---------+--------+
+```
 
-Every user-facing API uses Crystal's block-scoped lifetime model so buffers recycle deterministically back into `MemoryPool`'s slab cache with **no manual `.release` calls**:
+What just happened:
+1. **`Session.open`** creates a scoped query session and automatically releases its tables and buffers when the block exits.
+2. **`register_builtin_functions`** loads standard SQL scalar functions like `UPPER` from `queryflow-functions`.
+3. **`session.register`** turns named Crystal arrays into a columnar table named `"sales"`.
+4. **`sql_df(...).show`** plans, optimizes, and executes the SQL query, then formats the result as an ASCII table.
 
-- **Session-owned tables & pools:** `QueryFlow::Session.open` releases all tables registered via `session.register(...)` / `session.register_owned(...)` and trims cached slabs when the block exits.
-- **Auto-releasing lazy batch streams:** `session.each_batch` / `df.each_batch` (and `with_batches` for full `Iterator` composability) stream lazily through `Arrow::BatchCursor`, releasing each batch *before* pulling the next to keep peak RAM bounded to a single batch:
+::: tip Column names `name` or `schema`
+Because `session.register` itself takes `name` and optional `schema` parameters, pass columns as an explicit `NamedTuple` whenever your table has a column named `name` or `schema`:
 
 ```crystal
-QueryFlow::Session.open do |session|
-  session.register("sales", region: ["east", "west"], amount: [10.0, 25.0])
-
-  # Lazily stream one batch at a time (O(1) peak memory)
-  session.each_batch("SELECT region, SUM(amount) FROM sales GROUP BY region") do |batch|
-    puts "Batch with #{batch.row_count} rows"
-  end
-
-  # Or compose Crystal Iterator methods with guaranteed cleanup
-  total_rows = session.with_batches("SELECT * FROM sales") { |cursor| cursor.sum(&.row_count) }
-
-  # Or materialize all batches for a scope (auto-released on block exit)
-  session.collect("SELECT * FROM sales") do |batches|
-    puts "Collected #{batches.size} batch(es)"
-  end
-end
+session.register("users", {name: ["Alice", "Bob"], score: [95, 88]})
 ```
-
-- **Composable Arrow expressions (`Arrow::Arena`):** When building or transforming multiple Arrow arrays/batches directly, `Arrow::Arena.open` releases every tracked handle in reverse order on block exit:
-
-```crystal
-Arrow::Arena.open do |arena|
-  prices = arena.array([10.0, 25.0, 15.0])
-  batch  = arena.batch(region: ["east", "west", "east"], price: prices.to_a)
-  puts batch.row_count
-end
-```
-
-- **Standalone tables & readers:** Long-lived resources outside a `Session` also provide `.open` blocks (`TieredTable.open`, `LsmTable.open`, `IndexedTableProvider.open`, `FlatGroupTable.open`) and streaming readers (`format.each_batch`, `live_stream.each_frame`, `QueryProfiler.profile { |r| ... }`).
-
-## Enabling Multi-Core Parallelism
-
-Compile or run with `-Dexecution_context` to enable parallel execution across CPU cores via Crystal's `Fiber::ExecutionContext`:
-
-```bash
-crystal run --release -Dexecution_context app.cr
-```
-
-With `-Dexecution_context` and `target_partitions > 1`, scans, hash aggregates, joins, partitioned windows, `DISTINCT` aggregates, and set operations execute in parallel across hash-partitioned channels.
-
-::: info Ordering in parallel mode
-Just like standard SQL, row order is unspecified unless your query includes an explicit `ORDER BY`.
 :::
 
-## Querying External Files & Lakehouses
+## Step 2: Query a Local CSV File with the Same SQL
 
-With `queryflow-engine` (or the umbrella `queryflow`), registering external datasets is one call:
+Now create a small `sales.csv` file in the same directory:
 
-```crystal
-session.register_parquet("events", "file:///data/events.parquet")
-session.register_vortex("metrics", "file:///data/metrics.vortex")
-session.register_csv("users", "file:///data/users.csv")
-session.register_ndjson("logs", "file:///data/logs.ndjson")
-session.register_delta("orders", "file:///data/delta_orders")
-session.register_iceberg("warehouse", "file:///data/iceberg_table")
+```csv
+region,amount
+east,10.0
+west,25.0
+east,15.0
+north,40.0
 ```
 
-To query files on S3, GCS, or Azure, register the matching `object-store-*` backend on `session.register_object_store("s3", store)` — see [Foundation Shards](/libraries/foundation).
+Replace the `session.register(...)` call with `session.register_csv(...)` and keep the SQL completely unchanged:
+
+```crystal
+require "queryflow-engine"
+require "queryflow-functions"
+
+QueryFlow::Session.open do |session|
+  session.register_builtin_functions
+  session.register_csv("sales", "sales.csv")
+
+  puts session.sql_df(<<-SQL).show
+    SELECT
+      UPPER(region) AS region,
+      SUM(amount) AS revenue,
+      COUNT(*) AS orders
+    FROM sales
+    GROUP BY region
+    ORDER BY revenue DESC, region
+  SQL
+end
+```
+
+It produces the exact same output table. Swapping `register_csv` for `register_parquet("sales", "sales.parquet")` or `register_ndjson("sales", "sales.ndjson")` works the same way—your query stays identical regardless of where the data lives.
+
+## Step 3: Decode into Typed Crystal Structs
+
+Instead of printing a table, most applications want typed Crystal objects. Declare a row schema at **top-level (file) scope** with `QueryFlow.define_schema`, then iterate with `session.stream_typed`:
+
+```crystal
+require "queryflow-engine"
+require "queryflow-functions"
+
+# Must be declared at top level (Crystal forbids declaring types inside a block/method)
+QueryFlow.define_schema RegionSummary, region: String, revenue: Float64, orders: Int64
+
+QueryFlow::Session.open do |session|
+  session.register_builtin_functions
+  session.register("sales",
+    region: ["east", "west", "east", "north"],
+    amount: [10.0, 25.0, 15.0, 40.0],
+  )
+
+  plan = session.sql(<<-SQL)
+    SELECT
+      UPPER(region) AS region,
+      SUM(amount) AS revenue,
+      COUNT(*) AS orders
+    FROM sales
+    GROUP BY region
+    ORDER BY revenue DESC, region
+  SQL
+
+  session.stream_typed(RegionSummary, plan).each do |row|
+    puts "#{row.region}: $#{row.revenue} (#{row.orders} orders)"
+  end
+end
+```
+
+Expected output:
+
+```text
+NORTH: $40.0 (1 orders)
+EAST: $25.0 (2 orders)
+WEST: $25.0 (1 orders)
+```
+
+## A Quick Note on Memory Cleanup
+
+QueryFlow stores table data in off-GC columnar buffers so large datasets don't trigger Boehm GC pauses. Stick to `Session.open` and scoped result methods (`show`, `stream_typed`, `each_batch`, or block-form `collect { |batches| ... }`), and QueryFlow cleans up those buffers automatically when each block exits.
+
+If you stream batches with `each_batch`, a yielded batch is valid only for the current iteration—copy any values you need to keep past the block. See [Memory & Resource Lifetimes](/guide/memory-and-lifetimes) when you need fine-grained memory limits or lower-level batch APIs.
+
+## Next Steps
+
+- Learn the full lifecycle of a query in [How Queries Work](/guide/how-it-works).
+- Read Parquet, globs, and cloud storage in [Querying Files & Cloud Storage](/guide/querying-files).
+- Compare SQL and the fluent DataFrame API in [SQL & DataFrames](/guide/sql-and-dataframes).
+- Ready to process live events? Jump to [Your First Live Query](/streaming/).

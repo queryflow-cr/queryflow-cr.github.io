@@ -1,32 +1,73 @@
 # What is QueryFlow?
 
-**QueryFlow** is a streaming-first, extensible columnar SQL query engine and modular database framework written in Crystal.
+**QueryFlow** is an embedded SQL and streaming query engine written in Crystal. It lets your Crystal application query in-memory collections, local or cloud files, and continuously arriving event streams—all inside your own process, with no external database daemon to deploy or manage.
 
-If you are familiar with the Rust data ecosystem, think of QueryFlow as Crystal's counterpart to **[Apache DataFusion](https://datafusion.apache.org/)** paired with a continuous streaming runtime (in the spirit of Arroyo, Materialize, and DuckDB)—built end-to-end on native off-GC Apache Arrow memory layouts (`arrow-cr/*`).
+## The Core Mental Model
 
-## What can you build with it?
+You only need six concepts to be productive with QueryFlow:
 
-QueryFlow is designed as **building blocks** rather than a single rigid database server. Depending on which shards you pull in, you can use it for:
+1. **In-process execution:** QueryFlow runs as a normal Crystal shard inside your application.
+2. **Sessions:** A `QueryFlow::Session` holds named tables, functions, and configuration.
+3. **Tables from anywhere:** Register Crystal arrays, CSV/Parquet files, or live event streams under a table name.
+4. **Lazy queries:** Write standard SQL (`session.sql` / `session.sql_df`) or compose a fluent `DataFrame`—nothing runs until you request results.
+5. **Typed or batched results:** Display formatted tables (`show`), iterate columnar batches (`each_batch`), or decode directly into typed Crystal structs (`stream_typed`).
+6. **Same engine for batch and streaming:** Finite files and continuous event streams run on the exact same query engine.
 
-- **Embedded analytics in Crystal applications:** Run vectorized SQL or DataFrame queries over Parquet, Vortex, ORC, Avro, CSV, NDJSON, Delta Lake, Apache Iceberg, or DuckLake datasets directly inside your process—with zero external database daemon.
-- **Real-time streaming & CDC pipelines:** Ingest live streams from Kafka, NATS/JetStream, Debezium CDC, SSE, WebSockets, or OpenTelemetry OTLP, compute tumbling/hopping event-time windows or retractable aggregations with `EMIT CHANGES`, and maintain live `MaterializedView`s.
-- **Custom database engines & vertical backends:** Combine `queryflow-engine` with `queryflow-lsm` or `queryflow-tiered-storage`, add domain-specific indexes (`queryflow-vector`, `queryflow-search`, `queryflow-geo`, `queryflow-bloom`), and expose your database over PostgreSQL Wire Protocol v3 (`queryflow-pg`), Arrow Flight SQL, ADBC, HTTP/SSE/WebSocket (`queryflow-http-api`), or PromQL (`queryflow-promql`).
-- **Multi-node distributed query systems:** Add SWIM gossip membership (`queryflow-cluster`), Substrait plan serialization (`queryflow-substrait`), and Arrow Flight stage shuffling (`queryflow-distributed`) to fan out queries across a cluster.
+```crystal
+require "queryflow-engine"
 
-## Core vs. Additional Libraries
+QueryFlow::Session.open do |session|
+  session.register("sales",
+    region: ["east", "west", "east", "north"],
+    amount: [10.0, 25.0, 15.0, 40.0],
+  )
 
-QueryFlow is split into **25 repositories** under [`queryflow-cr`](https://github.com/queryflow-cr) so you only pay compile time and native dependencies for the pieces you actually use:
+  puts session.sql_df(<<-SQL).show
+    SELECT region, SUM(amount) AS revenue
+    FROM sales
+    GROUP BY region
+    ORDER BY revenue DESC, region
+  SQL
+end
+```
 
-| Layer | Shards | Role |
-|---|---|---|
-| **Core** | [`queryflow`](/core/umbrella), [`queryflow-common`](/core/common), [`queryflow-engine`](/core/engine), [`queryflow-functions`](/core/functions) | Shared domain types, SQL/DataFrame/streaming query engine, vectorized UDFs, and the batteries-included umbrella distribution with ADBC & Flight SQL. |
-| **Storage & Indexing** | [`lsm`](/libraries/lsm), [`tiered-storage`](/libraries/tiered-storage), [`bloom`](/libraries/bloom), [`vector`](/libraries/vector), [`search`](/libraries/search), [`geo`](/libraries/geo) | Persistent storage engines and specialized indexes / search UDFs. |
-| **Connectors & Federation** | [`connectors`](/libraries/connectors), [`kafka`](/libraries/kafka), [`nats`](/libraries/nats), [`db-federation`](/libraries/db-federation), [`otel`](/libraries/otel) | Streaming ingestion/sinks, CDC, external DB federation, and OTLP telemetry. |
-| **Protocols & Languages** | [`pg`](/libraries/pg), [`http-api`](/libraries/http-api), [`live-flight`](/libraries/live-flight), [`promql`](/libraries/promql), [`substrait`](/libraries/substrait) | Wire servers/clients, reactive UI streaming, PromQL, and portable logical plans. |
-| **Clustering & Observability** | [`cluster`](/libraries/cluster), [`distributed`](/libraries/distributed), [`metrics`](/libraries/metrics), [`tracing`](/libraries/tracing), [`cli`](/libraries/cli) | Multi-node coordination, distributed execution, `EXPLAIN ANALYZE`, plan tracing, and the interactive REPL. |
+## Good Fit vs. Not a Fit
+
+### QueryFlow is a great fit when you want to…
+- **Run analytical SQL inside a Crystal app** over Crystal arrays, CSV, Parquet, NDJSON, or cloud object storage without standing up a separate server.
+- **Process live event streams** (running totals, windowed metrics, continuously updated views) alongside historical files.
+- **Embed a custom query layer** with your own Crystal functions (`ScalarUDF`) or data sources (`TableProvider`).
+- **Assemble a specialized database or observability backend** by opting into only the storage, index, or wire-protocol shards you need.
+
+### QueryFlow is probably *not* the right tool if you want…
+- **A traditional OLTP transactional database** with multi-row ACID row-level locking and foreign-key constraints—use PostgreSQL or SQLite instead (you can still federate queries against them later if needed).
+- **A turnkey hosted database cluster out of the box**—QueryFlow is a modular framework and library ecosystem you embed in Crystal programs.
+
+::: details Coming from other data engines?
+If you have used other analytical or streaming engines, QueryFlow sits in the same design space as **[Apache DataFusion](https://datafusion.apache.org/)** (extensible columnar SQL & DataFrame engine built on Apache Arrow), combined with continuous streaming queries (`EMIT CHANGES`, event-time windows, and live materialized views) inspired by **Arroyo** and **Materialize**.
+:::
+
+## Start Small, Extend Only If Needed
+
+Most applications only need **`queryflow-engine`** (and optionally **`queryflow-functions`** for the standard SQL string, date, JSON, and math function pack).
+
+When your project outgrows embedded queries, optional extension shards plug into the same `Session`:
+
+| I want to… | Start with |
+|---|---|
+| Query Crystal arrays, CSV, Parquet, or NDJSON | [`queryflow-engine`](/guide/getting-started) (core) |
+| Use SQL string, date, math, JSON, or Variant functions | [`queryflow-functions`](/core/functions) (core) |
+| Run continuous SQL over in-process event streams | [`queryflow-engine`](/streaming/) (core) |
+| Store tables persistently on disk or cloud object storage | [Storage extensions](/libraries/#storage-indexing) |
+| Ingest from Kafka, NATS, CDC, SQLite, or PostgreSQL | [Connectors & federation](/libraries/#connectors-federation) |
+| Let `psql`, HTTP clients, or BI tools query my app | [Servers & protocols](/libraries/#servers-protocols-languages) |
+
+## Stability Note
+
+QueryFlow is under active development and currently tracks `branch: main` across the `queryflow-cr` repositories. Public APIs are stabilizing around the block-scoped lifetime model shown throughout these guides.
 
 ## Next Steps
 
-- Ready to run your first query? Head to [Getting Started](/guide/getting-started).
-- Want to understand how off-GC memory pools, streaming watermarks, and multi-core pipelines work? Read [Architecture & Execution](/guide/architecture).
-- Looking for a specific shard? Browse [All Libraries](/libraries/).
+- Ready to run your first query? Continue to [Getting Started](/guide/getting-started).
+- Want to see how sessions, plans, and execution fit together? Read [How Queries Work](/guide/how-it-works).
+- Not sure which shards to install? See [Choosing Shards](/guide/choosing-shards).

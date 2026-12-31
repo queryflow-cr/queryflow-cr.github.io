@@ -1,4 +1,4 @@
-# Umbrella Distribution (`queryflow`)
+# Full Distribution (`queryflow`)
 
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow</code></div>
@@ -6,11 +6,16 @@
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code></div>
 </div>
 
-The `queryflow` umbrella shard is the batteries-included distribution of the entire QueryFlow ecosystem. A single `require "queryflow"` pulls in all 25 `queryflow-*` shards, the `arrow-cr/*` columnar/format/protocol libraries, `object-store-cr/*` cloud backends, and `sql-parser-cr/sql-parser`, plus provides:
+The `queryflow` umbrella shard bundles all 25 QueryFlow shards, Arrow formats, cloud object stores, and SQL parser behind a single `require "queryflow"`.
 
-1. **Automatic external format & `COPY TO` registration** on every `QueryFlow::Session` (`PARQUET`, `VORTEX`, `AVRO`, `ORC`)
-2. **Embedded ADBC 1.1.0 driver & federated ADBC catalog/table providers** (`QueryFlow::ADBC::*`)
-3. **Session-backed Arrow Flight & Arrow Flight SQL services** (`QueryFlow::Flight::*`)
+## When to Use the Umbrella vs. Individual Shards
+
+- **Start with [`queryflow-engine`](/guide/getting-started) (+ `queryflow-functions`)** for most applications—it compiles ~40% faster, produces a smaller binary, and avoids pulling in `libsqlite3` and unused protocol/connector shards.
+- **Choose the `queryflow` umbrella** when you want:
+  1. **Automatic SQL external format & `COPY TO` registration** (`CREATE EXTERNAL TABLE ... STORED AS PARQUET|VORTEX|AVRO|ORC` and `COPY ... TO ... STORED AS ...`) on every `Session`.
+  2. **Embedded [ADBC 1.1.0 driver & federation](/core/adbc)** (`QueryFlow::ADBC::*`).
+  3. **Session-backed [Arrow Flight & Flight SQL](/core/flight-sql)** (`QueryFlow::Flight::*`).
+  4. **All-in-one prototyping** with every ecosystem shard available immediately.
 
 ## Installation
 
@@ -25,9 +30,9 @@ dependencies:
 require "queryflow"
 ```
 
-## Auto-Registered Formats & `COPY TO`
+## Auto-Registered SQL Formats & `COPY TO`
 
-When `queryflow` is required, `QueryFlow::Session` automatically wires `CREATE EXTERNAL TABLE ... STORED AS ...` and `COPY ... TO` writers for Parquet, Vortex, Avro, and ORC alongside CSV, NDJSON, and Arrow IPC:
+In core `queryflow-engine`, you register Parquet/Vortex/ORC/Avro files from Crystal (`session.register_parquet(...)`). When `require "queryflow"` is loaded, those formats are also wired automatically into SQL `CREATE EXTERNAL TABLE ... STORED AS ...` and `COPY ... TO ...`:
 
 ```crystal
 require "queryflow"
@@ -35,78 +40,34 @@ require "queryflow"
 QueryFlow::Session.open do |session|
   session.register_builtin_functions
 
+  # Create a sample dataset and export it to Parquet via SQL COPY TO
+  session.register("seed_sales",
+    region: ["east", "west", "east", "north"],
+    amount: [10.0, 25.0, 15.0, 40.0],
+  )
+  session.each_batch(<<-SQL) { }
+    COPY (SELECT * FROM seed_sales)
+    TO 'file:///tmp/queryflow_umbrella_sales.parquet'
+    STORED AS PARQUET
+  SQL
+
+  # Register it back via SQL DDL
   session.each_batch(<<-SQL) { }
     CREATE EXTERNAL TABLE sales
     STORED AS PARQUET
-    LOCATION 'file:///data/sales.parquet'
+    LOCATION 'file:///tmp/queryflow_umbrella_sales.parquet'
   SQL
 
-  session.collect(<<-SQL) do |batches|
+  puts session.sql_df(<<-SQL).show
     SELECT region, SUM(amount) AS revenue
     FROM sales
     GROUP BY region
-    ORDER BY revenue DESC
+    ORDER BY revenue DESC, region
   SQL
-    puts QueryFlow::CLI::TableFormatter.format(batches.first.schema, batches) unless batches.empty?
-  end
 end
 ```
 
-## Embedded ADBC 1.1.0
+## Connectivity Shipped in the Umbrella
 
-`QueryFlow::ADBC::LocalDriver` exposes a `QueryFlow::Session` through the standard **Arrow Database Connectivity (ADBC) 1.1.0** interface (`Arrow::ADBC::Driver`, `Database`, `Connection`, `Statement`). Under `-Dexecution_context`, queries executed through `LocalDriver` automatically use all CPU cores.
-
-```crystal
-require "queryflow"
-
-driver = QueryFlow::ADBC::LocalDriver.new
-db = driver.open
-conn = db.connect
-
-stmt = conn.new_statement
-stmt.sql_query = "SELECT 1 + 2 AS answer"
-result = stmt.execute_query
-result.each_leased_batch do |batch|
-  puts "Rows: #{batch.row_count}"
-end
-
-stmt.close
-conn.close
-db.close
-```
-
-You can also bind an existing configured session to a URI using `LocalDriver.register_session("queryflow://main", session)` so callers opening that URI share the same catalogs and tables.
-
-### Federating External ADBC Sources
-
-In the opposite direction, `QueryFlow::ADBC::AdbcTableProvider`, `AdbcSchemaProvider`, and `AdbcCatalog` mount **any external ADBC driver** inside a `QueryFlow::Session` with SQL predicate pushdown (`AdbcSqlPushdown`):
-
-```crystal
-# Mount a single external ADBC table or an entire ADBC catalog into QueryFlow
-catalog = QueryFlow::ADBC::AdbcCatalog.new(external_conn)
-session.register_catalog("ext", catalog)
-
-# Join external ADBC tables with local Parquet files or live streams!
-plan = session.sql("SELECT * FROM ext.public.customers LIMIT 10")
-```
-
-## Arrow Flight & Flight SQL
-
-Expose any `QueryFlow::Session` over gRPC using Apache Arrow Flight or Arrow Flight SQL (zero-copy columnar streaming over the wire, compatible with Python `pyarrow.flight`, DuckDB, JDBC/ODBC Flight SQL drivers, and BI tools):
-
-- **`QueryFlow::Flight::QueryFlowFlightService`** — general Arrow Flight service (`get_flight_info`, `list_flights`, `do_get`, `do_put`, `do_action`, custom `register_action`).
-- **`QueryFlow::Flight::FlightSqlService`** — full Flight SQL server supporting ad-hoc SQL queries, prepared statements (with parameter binding & expiration), catalog/schema/table metadata commands, and `CommandGetSqlInfo` with Flight SQL dense-union types.
-
-```crystal
-require "queryflow"
-
-session = QueryFlow::Session.new
-session.register_builtin_functions
-
-flight_sql = QueryFlow::Flight::FlightSqlService.new(
-  session,
-  location_uri: "grpc://127.0.0.1:8815"
-)
-```
-
-For reactive UI/streaming delta subscriptions over Flight, see [`queryflow-live-flight`](/libraries/live-flight).
+- **[ADBC 1.1.0 Driver & Federation](/core/adbc)** — expose a `QueryFlow::Session` over ADBC 1.1.0 or mount external ADBC catalogs with SQL predicate pushdown.
+- **[Arrow Flight & Flight SQL](/core/flight-sql)** — serve zero-copy columnar gRPC queries for `pyarrow.flight`, JDBC/ODBC Flight SQL drivers, and BI tools.

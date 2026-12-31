@@ -3,10 +3,12 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-engine</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/engine">queryflow-cr/engine</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libssl</code>, <code>libzstd</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
 </div>
 
-`queryflow-engine` is the heart of QueryFlow—the Crystal counterpart to Apache DataFusion's `datafusion-core`, `datafusion-expr`, `datafusion-optimizer`, and `datafusion-physical-plan` crates, extended with first-class streaming operators, event-time watermarks, and incremental `EMIT CHANGES` retractions.
+`queryflow-engine` is the core shard of QueryFlow. It provides `QueryFlow::Session`, the SQL planner and optimizer, the fluent `DataFrame` API, native file and lakehouse readers, typed row decoding, and unified batch + streaming execution.
+
+*(New to QueryFlow? Start with [Getting Started](/guide/getting-started) and the step-by-step guides before using this reference.)*
 
 ## Installation
 
@@ -21,37 +23,59 @@ dependencies:
 require "queryflow-engine"
 ```
 
-## Session & RuntimeEnv
+## Quick Reference: Session
 
-`QueryFlow::Session` is the main entry point for registering catalogs, tables, object stores, UDFs, and running SQL or DataFrame queries. Pass a `QueryFlow::RuntimeEnv` to share a custom `Arrow::MemoryPool` (with optional byte limits) or disk spill manager:
+`QueryFlow::Session` manages registered catalogs, tables, object stores, UDFs, and query execution. Use `Session.open` for automatic resource cleanup:
 
 ```crystal
-pool = Arrow::MemoryPool.new(limit_bytes: 512_i64 * 1024 * 1024)
-env = QueryFlow::RuntimeEnv.new(memory_pool: pool)
-session = QueryFlow::Session.new(env)
+require "queryflow-engine"
+
+QueryFlow::Session.open do |session|
+  session.register("sales",
+    region: ["east", "west", "east", "north"],
+    amount: [10.0, 25.0, 15.0, 40.0],
+  )
+
+  puts session.sql_df(<<-SQL).show
+    SELECT region, SUM(amount) AS revenue
+    FROM sales
+    GROUP BY region
+    ORDER BY revenue DESC, region
+  SQL
+end
 ```
 
 Key `Session` capabilities:
-- **Catalogs & schemas:** `register_catalog`, `register_schema`, `register_table`, `deregister_table`, plus built-in `information_schema` (`tables`, `columns`, `schemata`).
-- **SQL dialects:** `session.dialect = ...` (supports `sql-parser`'s multi-dialect SQL parsing) and parameterized SQL plan caching (`clear_sql_plan_cache`, `param_plan_cache_hits`).
-- **Execution methods:** `session.sql(query)`, `session.sql_df(query)`, `session.collect(plan)`, `session.execute_sql_stream(...)`, and compile-time typed `session.stream_typed(RowType, plan)`.
+- **Configuration & parallelism:** Pass a `RuntimeEnv` (such as `QueryFlow::RuntimeEnv.default_parallel` under `-Dexecution_context`) and/or `SessionConfig` to `Session.open` / `Session.new`. See [Configuration & Parallelism](/guide/configuration).
+- **Catalogs & `information_schema`:** `register_catalog`, `register_schema`, `register_table`, `deregister_table`. Enable `information_schema` (`tables`, `columns`, `schemata`) via `SessionConfig.new(information_schema: true)` or `session.ensure_information_schema!`.
+- **SQL parsing & plan cache:** `session.dialect = ...` (ANSI, PostgreSQL, or Streaming dialect) and parameterized SQL plan caching (`clear_sql_plan_cache`, `param_plan_cache_hits`).
+- **Execution methods:**
+  - `session.sql(query)` — parses and returns a lazy `LogicalPlan`
+  - `session.sql_df(query)` — parses and returns a lazy `DataFrame`
+  - `session.each_batch(plan) { |batch| ... }` / `session.with_batches(plan) { |cursor| ... }` — auto-releasing lazy streaming
+  - `session.collect(plan) { |batches| ... }` — scoped collection (auto-releases on block exit; non-block `session.collect(plan)` returns owned batches that the caller must `.release`)
+  - `session.stream_typed(RowType, plan)` — compile-time typed row decoding
+  - `session.execute_stream(plan)` — low-level `RecordBatchStream` for streaming views and custom sinks
 
 ## Registering Data Sources
 
-### In-Memory Batches & Live Streams
+### In-Memory Tables & Live Streams
 
 ```crystal
-# Bounded in-memory table
-session.register_batches("orders", schema, [batch1, batch2])
+# From Crystal arrays (types inferred automatically)
+session.register("orders", id: [1_i64, 2_i64], amount: [10.0, 25.0])
 
-# Unbounded streaming table backed by a Crystal Channel(StreamMessage)
+# From existing Arrow RecordBatches (transfers ownership to session)
+session.register_batches("orders_raw", schema, [batch1, batch2])
+
+# Unbounded streaming table backed by Channel(QueryFlow::StreamMessage)
 ch = Channel(QueryFlow::StreamMessage).new(16)
 session.register_stream("events", schema, ch)
 ```
 
-### File Formats & Lakehouse Tables
+*(If your table has a column named `name` or `schema`, pass a positional `NamedTuple`: `session.register("users", {name: ["Alice"], age: [30]})`.)*
 
-`queryflow-engine` includes native Arrow-backed providers for columnar files and lakehouse tables:
+### File Formats & Lakehouse Tables
 
 | Method | Format / Catalog |
 |---|---|
@@ -59,80 +83,107 @@ session.register_stream("events", schema, ch)
 | `register_vortex(name, uri)` | Vortex `.vortex` (projection + zone-map pruning + limit pushdown) |
 | `register_orc(name, uri)` | Apache ORC (stripe statistics pruning) |
 | `register_avro(name, uri)` | Apache Avro |
-| `register_arrow_ipc(name, uri)` / `register_ipc(name, uri)` | Arrow IPC / Feather v2 / QIPC |
+| `register_arrow_ipc(name, uri)` | Apache Arrow IPC / Feather v2 |
+| `register_ipc(name, uri)` | QueryFlow QIPC format |
 | `register_csv(name, uri, ...)` | Delimited CSV |
-| `register_ndjson(name, uri, ...)` | Newline-delimited JSON |
+| `register_ndjson(name, uri, ...)` | Single-file newline-delimited JSON |
 | `register_delta(name, uri, ...)` | Delta Lake table |
 | `register_iceberg(name, uri, ...)` | Apache Iceberg v2 & REST Catalog |
 | `register_ducklake(name, uri, ...)` | DuckLake catalog |
 
-Register cloud backends with `session.register_object_store("s3", store)` (or `"gs"`, `"az"`) to read any of these formats directly from cloud object storage. You can also write query results back with `write_csv`, `write_ipc`, `write_ndjson`, or SQL `COPY ... TO`.
+Register cloud stores with `session.register_object_store("s3", store)` (bare scheme name, without `://`). Export results with `write_csv`, `write_ipc`, `write_ndjson`, or SQL `COPY ... TO`. See [Querying Files & Cloud Storage](/guide/querying-files).
 
 ## DataFrame API
 
-Prefer a fluent Crystal API over raw SQL strings? Use `session.dataframe("sales")` or `session.sql_df(...)`:
+Use `session.dataframe("sales")` or `session.sql_df(...)` with `QueryFlow.col` and `QueryFlow.lit`:
 
 ```crystal
-df = session.dataframe("sales")
-  .filter(QueryFlow::Expr.col("amount") > QueryFlow::Expr.lit(10.0))
-  .select_columns(:region, :amount)
-  .sort("amount")
-  .limit(50)
+require "queryflow-engine"
 
-puts df.explain
-puts df.show(20)
+QueryFlow::Session.open do |session|
+  session.register("sales",
+    region: ["east", "west", "east", "north"],
+    amount: [10.0, 25.0, 15.0, 40.0],
+  )
 
-df.each_batch do |batch|
-  puts "Batch rows: #{batch.row_count}"
+  df = session.dataframe("sales")
+    .filter(QueryFlow.col("amount") > QueryFlow.lit(10.0))
+    .select_columns(:region, :amount)
+    .sort("amount")
+    .limit(50)
+
+  puts df.show(20)
 end
 ```
 
-`DataFrame` supports `filter`, `project`, `select_columns`, `with_column`, `with_column_renamed`, `drop_columns`, `sort`, `distinct`, `limit`, `aggregate`, `join`, `cross_join`, `union`, `union_distinct`, `intersect`, `except`, `window`, `cache` / `release_cache`, `count`, `show`, `explain`, `write_csv`, and `write_ipc`.
+Supported `DataFrame` operations: `filter`, `project`, `select_columns`, `with_column`, `with_column_renamed`, `drop_columns`, `sort`, `distinct`, `limit`, `aggregate`, `join`, `cross_join`, `union`, `union_distinct`, `intersect`, `except`, `window`, `cache` / `release_cache`, `count`, `show`, `explain`, `each_batch`, `with_batches`, `collect`, `write_csv`, and `write_ipc`. See [SQL & DataFrames](/guide/sql-and-dataframes).
 
-## Streaming SQL, Windows & `MaterializedView`
+## Streaming SQL & `MaterializedView`
 
-QueryFlow executes both bounded and unbounded queries over the same operator pipeline:
-
-- **Event-time windows:** `TUMBLE` and `HOP` windowing with automatic state eviction as `QueryFlow::Watermark` advances.
-- **Streaming joins:** `SymmetricHashJoinExec` maintains dual state across two live streams.
-- **Incremental `EMIT CHANGES`:** Continuous aggregations emit changelog retractions (`+I`, `-U`, `+U`, `-D`) as keys update.
-- **`MaterializedView`:** Consumes a changelog `RecordBatchStream` and maintains the live Z-set result table in memory:
+QueryFlow runs bounded and unbounded queries over the same pipeline, supporting `TUMBLE` / `HOP` event-time windows, `SymmetricHashJoinExec`, and `EMIT CHANGES` retractions.
 
 ```crystal
-plan = session.sql(<<-SQL)
-  SELECT region, SUM(amount) AS total
-  FROM live_sales
-  GROUP BY region
-  EMIT CHANGES
-SQL
+require "queryflow-engine"
 
-exec = session.create_physical_plan(plan)
-stream = exec.execute(0, QueryFlow::TaskContext.new(session.runtime_env))
+QueryFlow::Session.open do |session|
+  schema = Arrow::Schema.new([
+    Arrow::Field.new("region", Arrow::DataType::Utf8View, nullable: false),
+    Arrow::Field.new("amount", Arrow::DataType::Float64, nullable: false),
+  ])
 
-view = QueryFlow::MaterializedView.new(exec.schema)
-view.consume(stream)
-puts "Active groups: #{view.row_count}"
-puts view.rows
+  ch = Channel(QueryFlow::StreamMessage).new(8)
+  session.register_stream("live_sales", schema, ch)
+
+  spawn do
+    pool = session.memory_pool
+    batch = Arrow::RecordBatch.new(schema, [
+      Arrow::Utf8ViewArray.from_values(["east", "east"], pool: pool),
+      Arrow::Float64Array.from_values([10.0, 25.0], pool: pool),
+    ] of Arrow::ColumnArray)
+    ch.send(batch)
+    ch.send(QueryFlow::EndOfStream.new)
+  end
+
+  plan = session.sql(<<-SQL)
+    SELECT region, SUM(amount) AS total
+    FROM live_sales
+    GROUP BY region
+    EMIT CHANGES
+  SQL
+
+  stream = session.execute_stream(plan)
+  view = QueryFlow::MaterializedView.new(stream.schema)
+  view.consume(stream)
+  puts "Active groups: #{view.row_count}"
+end
 ```
+
+See the dedicated [Streaming & Live Queries](/streaming/) guide for step-by-step walkthroughs of retractions, unbounded streams, windows, and checkpointing.
 
 ## Compile-Time Typed Row Decoding
 
-Use `QueryFlow.define_schema` to decode columnar batches directly into typed Crystal structs without manual column downcasting:
+Declare row schemas at top-level (file/module) scope with `QueryFlow.define_schema`:
 
 ```crystal
+require "queryflow-engine"
+
 QueryFlow.define_schema SalesRow, region: String, total: Float64
 
-plan = session.sql("SELECT region, SUM(amount) AS total FROM sales GROUP BY region")
-session.stream_typed(SalesRow, plan).each do |row|
-  puts "#{row.region} => #{row.total}"
+QueryFlow::Session.open do |session|
+  session.register("sales", region: ["east", "west", "east"], amount: [10.0, 25.0, 15.0])
+
+  plan = session.sql("SELECT region, SUM(amount) AS total FROM sales GROUP BY region ORDER BY region")
+  session.stream_typed(SalesRow, plan).each do |row|
+    puts "#{row.region} => #{row.total}"
+  end
 end
 ```
 
-## Extending the Engine
+## Extension Points
 
-Every major extension point is a standard Crystal `module`:
+- **Custom data sources:** Include `QueryFlow::TableProvider` (implement `#schema` and `#scan`; `#boundedness` defaults to bounded; optionally implement `#supports_filter_pushdown`, `#statistics`, `#insert_batches`) and register via `session.register_table`.
+- **Custom catalogs & schemas:** Include `QueryFlow::CatalogProvider` or `QueryFlow::SchemaProvider`.
+- **Custom functions:** Register `ScalarUDF`, `AggregateUDF`, `WindowUDF`, or `TableFunction` via `register_udf`, `register_udaf`, `register_udwf`, and `register_udtf`.
+- **Custom formats & `COPY TO` writers:** Register via `session.register_external_format` and `session.register_copy_writer`.
 
-- **Custom data sources:** Include `QueryFlow::TableProvider` (implement `#schema`, `#boundedness`, `#scan`, and optionally `#supports_filter_pushdown`, `#statistics`, `#insert_batches`) and register via `session.register_table("my_table", provider)`.
-- **Custom catalogs & schemas:** Include `QueryFlow::CatalogProvider` or `QueryFlow::SchemaProvider` and register via `session.register_catalog` / `session.register_schema`.
-- **Custom functions:** Register vectorized `ScalarUDF`, `AggregateUDF`, `WindowUDF`, or `TableFunction` via `session.register_udf`, `register_udaf`, `register_udwf`, and `register_udtf`.
-- **Custom formats & `COPY TO` writers:** Hook into `CREATE EXTERNAL TABLE ... STORED AS ...` and `COPY ... TO` via `session.register_external_format` and `session.register_copy_writer`.
+See [Extending QueryFlow](/guide/extending) for complete recipes.

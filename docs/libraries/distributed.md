@@ -3,11 +3,13 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-distributed</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/distributed">queryflow-cr/distributed</a></div>
+  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>arrow-flight</code>, <code>queryflow-substrait</code>, <code>queryflow-cluster</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>Built on:</strong> <code>arrow-flight</code>, <code>queryflow-substrait</code>, <code>queryflow-cluster</code></div>
 </div>
 
-`queryflow-distributed` scales QueryFlow SQL execution horizontally across multiple worker nodes—Crystal's counterpart to Apache DataFusion **Ballista**—using Arrow Flight for high-throughput columnar shuffles, Substrait Protobuf for stage plan shipping, and SWIM gossip for dynamic worker discovery.
+**What this adds:** Multi-node horizontal SQL execution across worker processes—shipping query stages via Substrait Protobuf, shuffling columnar batches over Arrow Flight, and discovering workers statically or through SWIM gossip.
+
+**When you don't need it:** Before adding network distribution, enable single-node multi-core parallelism with `-Dexecution_context` and `QueryFlow::RuntimeEnv.default_parallel` (see [Configuration & Parallelism](/guide/configuration)). Most single-machine analytical workloads run fastest in-process without network serialization.
 
 ## Installation
 
@@ -22,35 +24,59 @@ dependencies:
 require "queryflow-distributed"
 ```
 
-## Components
+## First Working Example
 
-- **Worker nodes (`FlightWorkerNode`, `FlightWorkerService`):** Wraps a `QueryFlow::Session` behind an Arrow Flight gRPC service with multi-stage execution, broadcast tables, hash-partitioned shuffle buffers, TTL-based stage reaping, disk spilling, and optional TLS/authentication.
-- **Automatic multi-stage planning (`DistributedPlanner`, `DistributedPlan`, `PartialAggregateBuilder`):** Decomposes `LogicalPlan` trees into partial/final aggregates, local/global Top-N, broadcast & hash-partitioned joins, streaming k-way merge-sort (`KWayMergeSortExec`), distributed windows, set operations, and distinct stages.
-- **Cluster-aware coordinator (`DistributedCoordinator`, `FlightExchangeExec`):** Ships SQL or Substrait Protobuf stages to static `WorkerEndpoint`s or live `queryflow-cluster` SWIM peers (`DistributedCoordinator.from_cluster`), shards cold storage splits (`assign_cold_splits`, `SplitFilterableTable`, `ShardedColdTable`), and handles health checks, retries, and `DistributedWarning` partial results.
-- **Query frontend & result caching (`QueryFrontend`, `QueryResultCache`, `TimeRangeSplitter`):** Splits large time-range queries into interval-aligned `TimeWindow` subqueries, runs sub-windows in parallel, and caches immutable historical buckets in a byte-bounded LRU cache.
-
-## Quick Example
+This starts a local Arrow Flight worker node on an ephemeral port, sends a distributed SQL query through `DistributedCoordinator`, reads the result, and shuts down cleanly:
 
 ```crystal
 require "queryflow-distributed"
 
-# Start a local Flight worker node
-worker = QueryFlow::Distributed::FlightWorkerNode.new(
-  "worker-1",
-  QueryFlow::Session.new,
-  host: "127.0.0.1",
-  port: 0,
-)
-worker.start
+QueryFlow::Session.open do |worker_session|
+  worker_session.register("sales", region: ["east", "west"], amount: [10.0, 25.0])
 
-# Execute distributed SQL through the coordinator
-coordinator = QueryFlow::Distributed::DistributedCoordinator.new([worker.endpoint])
-begin
-  coordinator.execute_distributed_sql("SELECT 1 + 2 AS total") do |batches|
-    puts "Received #{batches.sum(&.row_count)} distributed row(s)"
+  worker = QueryFlow::Distributed::FlightWorkerNode.new(
+    "worker-1",
+    worker_session,
+    host: "127.0.0.1",
+    port: 0,
+  )
+  worker.start
+
+  coordinator = QueryFlow::Distributed::DistributedCoordinator.new([worker.endpoint])
+  begin
+    coordinator.execute_distributed_sql("SELECT SUM(amount) AS total FROM sales") do |batches|
+      batches.each do |batch|
+        col = batch["total"].as(Arrow::Float64Array)
+        puts "Distributed total: #{col[0]}"
+      end
+    end
+  ensure
+    coordinator.close
+    worker.stop
   end
-ensure
-  coordinator.close
-  worker.stop
 end
 ```
+
+Expected output:
+
+```text
+Distributed total: 35.0
+```
+
+## Static Workers vs. Cluster Discovery
+
+- **Static worker list:** Pass an explicit `Array(WorkerEndpoint)` to `DistributedCoordinator.new([...])` when your worker addresses are fixed (no SWIM cluster required).
+- **Dynamic SWIM discovery:** Use `DistributedCoordinator.from_cluster(membership)` when workers join and leave dynamically via [`queryflow-cluster`](/libraries/cluster).
+
+## Components
+
+- **Worker nodes (`FlightWorkerNode`, `FlightWorkerService`):** Wraps a `QueryFlow::Session` behind an Arrow Flight gRPC service with multi-stage execution, broadcast tables, hash-partitioned shuffle buffers, stage reaping, disk spilling, and optional TLS/auth.
+- **Multi-stage planner (`DistributedPlanner`, `PartialAggregateBuilder`):** Decomposes `LogicalPlan` trees into partial/final aggregates, local/global Top-N, broadcast & hash-partitioned joins, streaming k-way merge-sort (`KWayMergeSortExec`), distributed windows, set ops, and distinct stages.
+- **Coordinator & cold split assignment (`DistributedCoordinator`, `FlightExchangeExec`):** Ships SQL or Substrait stages, shards cold storage splits (`assign_cold_splits`, `SplitFilterableTable`, `ShardedColdTable`), and handles health checks, retries, and partial-failure warnings (`DistributedWarning`).
+- **Query frontend & result caching (`QueryFrontend`, `QueryResultCache`, `TimeRangeSplitter`):** Splits large time-range queries into interval-aligned `TimeWindow` subqueries and caches historical buckets in a byte-bounded LRU cache.
+
+## Related Documentation
+
+- [SWIM Cluster (`queryflow-cluster`)](/libraries/cluster)
+- [Substrait Plan Interchange (`queryflow-substrait`)](/libraries/substrait)
+- [Arrow Flight & Flight SQL](/core/flight-sql)

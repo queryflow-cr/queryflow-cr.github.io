@@ -3,10 +3,13 @@
 <div class="qf-meta">
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-search</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/search">queryflow-cr/search</a></div>
-  <div class="qf-meta-item"><strong>Built on:</strong> <a href="https://github.com/algo-cr/fulltext"><code>algo-cr/fulltext</code></a></div>
+  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <a href="https://github.com/algo-cr/fulltext"><code>algo-cr/fulltext</code></a></div>
+  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
 </div>
 
-`queryflow-search` integrates a pure-Crystal full-text search engine (inverted index, WAND/Block-Max BM25 ranking, Lucene query parser, phrase/prefix/wildcard/fuzzy search, highlighting, and immutable segments) with QueryFlow SQL.
+**What this adds:** Pure-Crystal inverted-index full-text search with BM25 ranking, Lucene-style queries (`+required -excluded "exact phrase" prefix*`), highlighting, and four vectorized SQL full-text UDFs.
+
+**When you don't need it:** If simple substring matching (`LIKE '%term%'`) or regex (`regexp_match`) is sufficient, core `queryflow-engine` + `queryflow-functions` already handles that without maintaining an inverted index.
 
 ## Installation
 
@@ -21,14 +24,12 @@ dependencies:
 require "queryflow-search"
 ```
 
-## Core Features
+## Two Ways to Use It
 
-- **Text analysis (`Analyzer`):** Tokenization, lowercasing, stop-word filtering, and stemming.
-- **Inverted index & BM25 (`InvertedIndex`):** Term-frequency and positional postings with Block-Max/WAND pruning, `search`, `search_phrase`, `search_prefix`, `delete_document`, `TrigramIndex`, and immutable `InvertedIndexSegment`s.
-- **Lucene-style queries (`QueryParser`):** `TermQuery`, `PhraseQuery`, `PrefixQuery`, `WildcardQuery`, `FuzzyQuery`, and `BooleanQuery` (`Occur::Must`, `Should`, `MustNot`), plus `QueryFlow::Search.highlight` and `damerau_levenshtein`.
-- **SQL integration:** `FullTextSearchTable` (`QueryMode::Standard`, `MatchAll`, `Phrase`, `Prefix`, `Lucene`) yielding Arrow `(doc_id: Int64, score: Float64)` batches with projection and limit pushdown.
+1. **Indexed collection search (`InvertedIndex` + `FullTextSearchTable`):** Index documents once and query ranked `(doc_id, score)` results in SQL—fast across large corpora.
+2. **Per-row SQL predicates (`fts_match`, `fts_query`, `bm25_score`):** Filter or rank arbitrary text columns on the fly without pre-building an index.
 
-## Quick Example
+## First Working Example
 
 ```crystal
 require "queryflow-search"
@@ -36,29 +37,35 @@ require "queryflow-search"
 index = QueryFlow::Search::InvertedIndex.new
 index.add_document(1_i64, "QueryFlow streaming SQL query engine in Crystal")
 index.add_document(2_i64, "Apache Parquet columnar storage format")
+index.add_document(3_i64, "Streaming SQL windows and materialized views")
 
-# Direct BM25 search
-hits = index.search("streaming query engine", limit: 5)
-puts hits # => [{1_i64, ...}]
+QueryFlow::Session.open do |session|
+  session.register_search_functions
+  session.register_table(
+    "search_hits",
+    QueryFlow::Search::FullTextSearchTable.new(index, "streaming query", limit: 10),
+  )
 
-# Expose search results as a SQL TableProvider (joinable with any other table)
-session = QueryFlow::Session.new
-session.register_search_functions
-session.register_table(
-  "search_hits",
-  QueryFlow::Search::FullTextSearchTable.new(index, "streaming query", limit: 10)
-)
-
-session.each_batch("SELECT doc_id, score FROM search_hits ORDER BY score DESC") do |batch|
-  puts "Hits: #{batch.row_count}"
+  puts session.sql_df("SELECT doc_id, score FROM search_hits ORDER BY score DESC").show
 end
 ```
 
 ## SQL FTS UDFs
 
-Calling `session.register_search_functions` (with optional global `CorpusStats`) adds four vectorized SQL functions:
-
+Call `session.register_search_functions` (with optional global `CorpusStats`) to register four vectorized SQL functions:
 - `fts_match(text, query)` — boolean match against analyzed text
 - `fts_match_any(text, query)` — matches if any analyzed query term occurs
 - `fts_query(text, lucene_query)` — evaluates Lucene boolean/phrase/prefix syntax
 - `bm25_score(text, query)` — computes BM25 relevance score per row
+
+## Advanced Capabilities
+
+- **Text analysis (`Analyzer`):** Tokenization, lowercasing, stop-word filtering, and stemming.
+- **Inverted index & BM25 (`InvertedIndex`):** Term-frequency and positional postings with Block-Max/WAND pruning, `search`, `search_phrase`, `search_prefix`, `delete_document`, `TrigramIndex`, and immutable `InvertedIndexSegment`s.
+- **Lucene query parser (`QueryParser`):** `TermQuery`, `PhraseQuery`, `PrefixQuery`, `WildcardQuery`, `FuzzyQuery`, and `BooleanQuery` (`Occur::Must`, `Should`, `MustNot`), plus `QueryFlow::Search.highlight` and `damerau_levenshtein`.
+- **`FullTextSearchTable` modes:** `QueryMode::Standard`, `MatchAll`, `Phrase`, `Prefix`, and `Lucene`, with projection and limit pushdown.
+
+## Related Documentation
+
+- [Vector Search & HNSW (`queryflow-vector`)](/libraries/vector)
+- [Tiered Storage (`queryflow-tiered-storage`)](/libraries/tiered-storage)
