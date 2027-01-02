@@ -82,7 +82,7 @@ jobs:
           path: dist
 
   examples:
-    name: Examples (${{ matrix.part }}/4)
+    name: Examples (${{ matrix.part }}/8)
     needs: versions
     if: needs.versions.outputs.build == 'true'
     runs-on: ubuntu-latest
@@ -90,7 +90,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -113,7 +113,15 @@ jobs:
           sudo apt-get install -y --no-install-recommends libzstd-dev libssl-dev libsqlite3-dev pkg-config
       - run: shards install --frozen
       - name: Run the programs in the guides
-        run: crystal run site.cr -- check --part=${{ matrix.part }}/4
+        run: |
+          # Compiling one of them takes up to 11 GB, so only one is compiled at a time.
+          cat > "$RUNNER_TEMP/crystal" <<'EOF'
+          #!/bin/sh
+          if [ "$1" = build ]; then exec flock "$0" crystal "$@"; fi
+          exec crystal "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/crystal"
+          CRYSTAL="$RUNNER_TEMP/crystal" crystal run site.cr -- check --part=${{ matrix.part }}/8
 
   deploy:
     name: Deploy
