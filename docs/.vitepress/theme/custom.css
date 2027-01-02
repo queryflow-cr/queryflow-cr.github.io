@@ -740,28 +740,24 @@
 }
 
 .qf-api-member {
-  padding: 0.75rem 0.95rem;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
+  padding: 0.9rem 0;
 }
 
-.qf-api-member.highlighted {
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 0 0 2px var(--vp-c-brand-soft);
+.qf-api-member + .qf-api-member {
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .qf-api-sig-row {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: baseline;
   gap: 0.75rem;
 }
 
 .qf-api-sig {
   font-family: var(--vp-font-family-mono);
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.55;
   overflow-x: auto;
   word-break: break-word;
 }
