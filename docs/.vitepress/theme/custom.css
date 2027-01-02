@@ -729,7 +729,7 @@
 }
 
 .qf-api-member {
-  margin: 1.5rem 0;
+  margin: 1.6rem 0;
 }
 
 .qf-api-member:first-of-type {
@@ -739,22 +739,45 @@
 .qf-api-sig-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 0.75rem;
 }
 
-.qf-api-sig {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.9rem;
-  line-height: 1.55;
-  overflow-x: auto;
-  word-break: break-word;
+.qf-api-sig-row > .qf-api-source-link {
+  margin-top: 0.45rem;
 }
 
-.qf-api-sig code {
-  background: transparent !important;
+.qf-api-sig {
+  flex: 1;
+  min-width: 0;
+}
+
+.qf-api-sig div[class*='language-'],
+.qf-api-alias-box div[class*='language-'] {
+  margin: 0 !important;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft) !important;
+}
+
+.qf-api-sig div[class*='language-'] .copy,
+.qf-api-sig div[class*='language-'] .lang,
+.qf-api-alias-box div[class*='language-'] .copy,
+.qf-api-alias-box div[class*='language-'] .lang {
+  display: none !important;
+}
+
+.qf-api-sig pre,
+.qf-api-alias-box pre {
+  padding: 0.55rem 0.85rem !important;
+  margin: 0 !important;
+  overflow-x: auto;
+}
+
+.qf-api-sig code,
+.qf-api-alias-box code {
   padding: 0 !important;
-  color: var(--vp-c-text-1) !important;
+  font-size: 0.875rem !important;
+  line-height: 1.55 !important;
 }
 
 .qf-kw {
