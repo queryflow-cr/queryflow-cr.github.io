@@ -1,0 +1,1332 @@
+{
+  "generated_at": "2027-01-02T04:23:04Z",
+  "ref": "main",
+  "totals": {
+    "shards": 56,
+    "types": 2360,
+    "methods": 15395,
+    "constants": 2270,
+    "bytes": 7695091
+  },
+  "shards": [
+    {
+      "shard": "queryflow-engine",
+      "repo": "queryflow-cr/engine",
+      "group": "QueryFlow Core",
+      "subgroup": "Core",
+      "guide": "/core/engine",
+      "summary": "SQL planner, DataFrame API, file/lakehouse I/O, and streaming engine.",
+      "stats": {
+        "types": 574,
+        "methods": 2577,
+        "constants": 173
+      },
+      "bytes": 1365874,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::AccumulatorFactory",
+        "QueryFlow::AggregateExpr",
+        "QueryFlow::AggregateFunc",
+        "QueryFlow::AggregateUDF",
+        "QueryFlow::AliasExpr",
+        "QueryFlow::ApproxCountDistinctGroupsAccumulator",
+        "QueryFlow::ApproxPercentileGroupsAccumulator(Src)"
+      ]
+    },
+    {
+      "shard": "queryflow-functions",
+      "repo": "queryflow-cr/functions",
+      "group": "QueryFlow Core",
+      "subgroup": "Core",
+      "guide": "/core/functions",
+      "summary": "170+ vectorized SQL functions, binary Variant, JSON, and streaming sketches.",
+      "stats": {
+        "types": 15,
+        "methods": 88,
+        "constants": 32
+      },
+      "bytes": 45534,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Functions",
+        "QueryFlow::Functions::Calendar",
+        "QueryFlow::Functions::DynamicScalarUDF",
+        "QueryFlow::Functions::GapfillSeries",
+        "QueryFlow::Functions::GapfillStrategy",
+        "QueryFlow::Functions::HyperLogLog",
+        "QueryFlow::Functions::ParsedArgument(T)"
+      ]
+    },
+    {
+      "shard": "queryflow-common",
+      "repo": "queryflow-cr/common",
+      "group": "QueryFlow Core",
+      "subgroup": "Core",
+      "guide": "/core/common",
+      "summary": "Shared errors, ChangelogOp, ScalarValue, TableReference, and FlatGroupTable.",
+      "stats": {
+        "types": 18,
+        "methods": 89,
+        "constants": 28
+      },
+      "bytes": 41166,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::ArithmeticError",
+        "QueryFlow::BinaryOp",
+        "QueryFlow::CardinalityLimitError",
+        "QueryFlow::CastError",
+        "QueryFlow::ChangelogOp",
+        "QueryFlow::EmitMode",
+        "QueryFlow::Error"
+      ]
+    },
+    {
+      "shard": "queryflow",
+      "repo": "queryflow-cr/queryflow",
+      "group": "QueryFlow Core",
+      "subgroup": "Core",
+      "guide": "/core/umbrella",
+      "summary": "All-in-one umbrella distribution with ADBC 1.1.0 and Arrow Flight SQL.",
+      "stats": {
+        "types": 16,
+        "methods": 124,
+        "constants": 3
+      },
+      "bytes": 64101,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::ADBC",
+        "QueryFlow::Adbc",
+        "QueryFlow::ADBC::AdbcCatalog",
+        "QueryFlow::ADBC::AdbcScanExec",
+        "QueryFlow::ADBC::AdbcSchemaProvider",
+        "QueryFlow::ADBC::AdbcSqlPushdown",
+        "QueryFlow::ADBC::AdbcTableProvider"
+      ]
+    },
+    {
+      "shard": "queryflow-lsm",
+      "repo": "queryflow-cr/lsm",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Storage & Indexing",
+      "guide": "/libraries/lsm",
+      "summary": "Embedded WAL + LSM-Tree storage engine, LsmTable, and LsmStateStore.",
+      "stats": {
+        "types": 26,
+        "methods": 52,
+        "constants": 4
+      },
+      "bytes": 33405,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::LSM",
+        "QueryFlow::LSM::BlockCache",
+        "QueryFlow::LSM::BloomFilter",
+        "QueryFlow::LSM::Compression",
+        "QueryFlow::LSM::CorruptionError",
+        "QueryFlow::LSM::Engine",
+        "QueryFlow::LSM::Error"
+      ]
+    },
+    {
+      "shard": "queryflow-tiered-storage",
+      "repo": "queryflow-cr/tiered-storage",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Storage & Indexing",
+      "guide": "/libraries/tiered-storage",
+      "summary": "Hot/cold tiered columnar storage with ObjectWal and companion skip indexes.",
+      "stats": {
+        "types": 47,
+        "methods": 608,
+        "constants": 88
+      },
+      "bytes": 304901,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Tiered",
+        "QueryFlow::Tiered::BackupBundle",
+        "QueryFlow::Tiered::BatchChain",
+        "QueryFlow::Tiered::BatchChainScanExec",
+        "QueryFlow::Tiered::BloomFilter",
+        "QueryFlow::Tiered::ChainNode",
+        "QueryFlow::Tiered::ColdFormat"
+      ]
+    },
+    {
+      "shard": "queryflow-bloom",
+      "repo": "queryflow-cr/bloom",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Storage & Indexing",
+      "guide": "/libraries/bloom",
+      "summary": "Split-Block Bloom filters, dynamic join pushdown, and secondary indexes.",
+      "stats": {
+        "types": 21,
+        "methods": 171,
+        "constants": 7
+      },
+      "bytes": 78718,
+      "top_types": [
+        "Arrow",
+        "Arrow::Parquet",
+        "QueryFlow",
+        "QueryFlow::Bloom",
+        "QueryFlow::Bloom::BitmapIndex",
+        "QueryFlow::Bloom::BitmapIndex::KeyValue",
+        "QueryFlow::Bloom::BloomFilterBuildExec",
+        "QueryFlow::Bloom::BloomFilterProbeExec"
+      ]
+    },
+    {
+      "shard": "queryflow-vector",
+      "repo": "queryflow-cr/vector",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Storage & Indexing",
+      "guide": "/libraries/vector",
+      "summary": "Vector similarity kernels, HNSW/SQ8/IVF ANN indexes, and SQL UDFs.",
+      "stats": {
+        "types": 17,
+        "methods": 57,
+        "constants": 0
+      },
+      "bytes": 34069,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Session",
+        "QueryFlow::Vector",
+        "QueryFlow::Vector::Error",
+        "QueryFlow::Vector::FlatIndex",
+        "QueryFlow::Vector::HnswIndex",
+        "QueryFlow::Vector::IvfFlatIndex",
+        "QueryFlow::Vector::IvfPqIndex"
+      ]
+    },
+    {
+      "shard": "queryflow-search",
+      "repo": "queryflow-cr/search",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Storage & Indexing",
+      "guide": "/libraries/search",
+      "summary": "Inverted index, BM25 full-text search, Lucene query parser, and FTS UDFs.",
+      "stats": {
+        "types": 25,
+        "methods": 32,
+        "constants": 6
+      },
+      "bytes": 26849,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Search",
+        "QueryFlow::Search::Analyzer",
+        "QueryFlow::Search::BooleanClause",
+        "QueryFlow::Search::BooleanQuery",
+        "QueryFlow::Search::CorpusStats",
+        "QueryFlow::Search::Error",
+        "QueryFlow::Search::FullTextSearchExec"
+      ]
+    },
+    {
+      "shard": "queryflow-geo",
+      "repo": "queryflow-cr/geo",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Storage & Indexing",
+      "guide": "/libraries/geo",
+      "summary": "OGC geometries, WKT/WKB/GeoJSON, Geohash, R-Tree, and 33 ST_* UDFs.",
+      "stats": {
+        "types": 21,
+        "methods": 27,
+        "constants": 1
+      },
+      "bytes": 21706,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Geo",
+        "QueryFlow::Geo::BBox",
+        "QueryFlow::Geo::Error",
+        "QueryFlow::Geo::Geohash",
+        "QueryFlow::Geo::GeohashError",
+        "QueryFlow::Geo::GeoJSONError",
+        "QueryFlow::Geo::Geometry"
+      ]
+    },
+    {
+      "shard": "queryflow-connectors",
+      "repo": "queryflow-cr/connectors",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Connectors & Federation",
+      "guide": "/libraries/connectors",
+      "summary": "Compressed/tailing NDJSON, Hive ListingTable, Debezium CDC, SSE, and WebSockets.",
+      "stats": {
+        "types": 41,
+        "methods": 253,
+        "constants": 12
+      },
+      "bytes": 140323,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Connectors",
+        "QueryFlow::Connectors::CdcScanExec",
+        "QueryFlow::Connectors::CdcStreamTable",
+        "QueryFlow::Connectors::CompressionIO",
+        "QueryFlow::Connectors::DebeziumCdcDecoder",
+        "QueryFlow::Connectors::FastBooleanArrayBuilder",
+        "QueryFlow::Connectors::FastNdjsonBatchBuilder"
+      ]
+    },
+    {
+      "shard": "queryflow-kafka",
+      "repo": "queryflow-cr/kafka",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Connectors & Federation",
+      "guide": "/libraries/kafka",
+      "summary": "Pure-Crystal Kafka / Redpanda wire client, streaming source, and sink.",
+      "stats": {
+        "types": 17,
+        "methods": 53,
+        "constants": 0
+      },
+      "bytes": 30810,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Kafka",
+        "QueryFlow::Kafka::BrokerError",
+        "QueryFlow::Kafka::Client",
+        "QueryFlow::Kafka::Compression",
+        "QueryFlow::Kafka::CorruptBatchError",
+        "QueryFlow::Kafka::ErrorCode",
+        "QueryFlow::Kafka::FetchedRecord"
+      ]
+    },
+    {
+      "shard": "queryflow-nats",
+      "repo": "queryflow-cr/nats",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Connectors & Federation",
+      "guide": "/libraries/nats",
+      "summary": "Core NATS and JetStream streaming sources and sinks.",
+      "stats": {
+        "types": 7,
+        "methods": 40,
+        "constants": 0
+      },
+      "bytes": 22811,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Connectors",
+        "QueryFlow::Connectors::FastNatsJsonDecoder",
+        "QueryFlow::Connectors::NatsMessageAdapter",
+        "QueryFlow::Connectors::NatsScanExec",
+        "QueryFlow::Connectors::NatsSink",
+        "QueryFlow::Connectors::NatsSourceTable"
+      ]
+    },
+    {
+      "shard": "queryflow-db-federation",
+      "repo": "queryflow-cr/db-federation",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Connectors & Federation",
+      "guide": "/libraries/db-federation",
+      "summary": "SQLite and PostgreSQL federation with whole-subplan SQL pushdown.",
+      "stats": {
+        "types": 19,
+        "methods": 134,
+        "constants": 7
+      },
+      "bytes": 82389,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Federation",
+        "QueryFlow::Federation::DatabaseCatalogProvider",
+        "QueryFlow::Federation::DbResultStream",
+        "QueryFlow::Federation::DbScanExec",
+        "QueryFlow::Federation::DbTableProvider",
+        "QueryFlow::Federation::FederatedPlanExec",
+        "QueryFlow::Federation::FederatedQueryTable"
+      ]
+    },
+    {
+      "shard": "queryflow-otel",
+      "repo": "queryflow-cr/otel",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Connectors & Federation",
+      "guide": "/libraries/otel",
+      "summary": "OpenTelemetry OTLP receiver, PII redaction, tail sampling, and SQL tables.",
+      "stats": {
+        "types": 64,
+        "methods": 518,
+        "constants": 38
+      },
+      "bytes": 244488,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Otel",
+        "QueryFlow::Otel::BrokerBridgeStats",
+        "QueryFlow::Otel::BrokerEnvelope",
+        "QueryFlow::Otel::BrokerIngestBridge",
+        "QueryFlow::Otel::BrokerIngestBridge::BatchHandler",
+        "QueryFlow::Otel::BrokerIngestBridge::ErrorHandler",
+        "QueryFlow::Otel::Compression"
+      ]
+    },
+    {
+      "shard": "queryflow-pg",
+      "repo": "queryflow-cr/pg",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Servers, Protocols & Languages",
+      "guide": "/libraries/pg",
+      "summary": "PostgreSQL Wire Protocol v3 server, pg_catalog, and wire client.",
+      "stats": {
+        "types": 28,
+        "methods": 157,
+        "constants": 41
+      },
+      "bytes": 88663,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::PG",
+        "QueryFlow::Pg",
+        "QueryFlow::PG::FieldDescription",
+        "QueryFlow::PG::MetaResult",
+        "QueryFlow::PG::PgCatalog",
+        "QueryFlow::PG::PgCatalog::EmptyCatalogTable",
+        "QueryFlow::PG::PgCatalog::InformationSchemaColumnsTable"
+      ]
+    },
+    {
+      "shard": "queryflow-http-api",
+      "repo": "queryflow-cr/http-api",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Servers, Protocols & Languages",
+      "guide": "/libraries/http-api",
+      "summary": "HTTP, SSE, and WebSocket SQL & PromQL API server.",
+      "stats": {
+        "types": 4,
+        "methods": 27,
+        "constants": 7
+      },
+      "bytes": 14772,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::HttpApi",
+        "QueryFlow::HttpApi::OutputFormat",
+        "QueryFlow::HttpApi::Server"
+      ]
+    },
+    {
+      "shard": "queryflow-live-flight",
+      "repo": "queryflow-cr/live-flight",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Servers, Protocols & Languages",
+      "guide": "/libraries/live-flight",
+      "summary": "Reactive LiveFrame streaming protocol over Arrow Flight with replay cursors.",
+      "stats": {
+        "types": 31,
+        "methods": 231,
+        "constants": 70
+      },
+      "bytes": 127609,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::LiveFlight",
+        "QueryFlow::LiveFlight::BincodeCodec",
+        "QueryFlow::LiveFlight::ChangelogLiveAggregator",
+        "QueryFlow::LiveFlight::ClusterQueryCoordinator",
+        "QueryFlow::LiveFlight::ColumnDef",
+        "QueryFlow::LiveFlight::FrameKind",
+        "QueryFlow::LiveFlight::FrameMetadata"
+      ]
+    },
+    {
+      "shard": "queryflow-promql",
+      "repo": "queryflow-cr/promql",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Servers, Protocols & Languages",
+      "guide": "/libraries/promql",
+      "summary": "PromQL parser, relational planner, sliding-window evaluator, and HTTP API.",
+      "stats": {
+        "types": 36,
+        "methods": 115,
+        "constants": 4
+      },
+      "bytes": 70091,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::PhysicalPlanner",
+        "QueryFlow::PromQL",
+        "QueryFlow::PromQL::AggregateExpr",
+        "QueryFlow::PromQL::AtModifier",
+        "QueryFlow::PromQL::AtModifierKind",
+        "QueryFlow::PromQL::BinaryExpr",
+        "QueryFlow::PromQL::CallExpr"
+      ]
+    },
+    {
+      "shard": "queryflow-substrait",
+      "repo": "queryflow-cr/substrait",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Servers, Protocols & Languages",
+      "guide": "/libraries/substrait",
+      "summary": "Substrait Protobuf v0.63.0 LogicalPlan serializer and deserializer.",
+      "stats": {
+        "types": 55,
+        "methods": 341,
+        "constants": 115
+      },
+      "bytes": 171425,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Substrait",
+        "QueryFlow::Substrait::AdvancedExtension",
+        "QueryFlow::Substrait::AggregateFunction",
+        "QueryFlow::Substrait::AggregateGrouping",
+        "QueryFlow::Substrait::AggregateMeasure",
+        "QueryFlow::Substrait::AggregateRel",
+        "QueryFlow::Substrait::AggregationInvocation"
+      ]
+    },
+    {
+      "shard": "queryflow-cluster",
+      "repo": "queryflow-cr/cluster",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Clustering & Distribution",
+      "guide": "/libraries/cluster",
+      "summary": "SWIM gossip membership, consistent-hash routing, and fencing leases.",
+      "stats": {
+        "types": 37,
+        "methods": 158,
+        "constants": 9
+      },
+      "bytes": 89063,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Cluster",
+        "QueryFlow::Cluster::Ack",
+        "QueryFlow::Cluster::CallbackLeaseBackend",
+        "QueryFlow::Cluster::CasLeaseManager",
+        "QueryFlow::Cluster::ClusterConfig",
+        "QueryFlow::Cluster::ClusterError",
+        "QueryFlow::Cluster::ClusterMembership"
+      ]
+    },
+    {
+      "shard": "queryflow-distributed",
+      "repo": "queryflow-cr/distributed",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Clustering & Distribution",
+      "guide": "/libraries/distributed",
+      "summary": "Multi-node distributed SQL planning and Arrow Flight stage execution.",
+      "stats": {
+        "types": 31,
+        "methods": 274,
+        "constants": 27
+      },
+      "bytes": 149567,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Distributed",
+        "QueryFlow::Distributed::AssignedFilesContext",
+        "QueryFlow::Distributed::BoundExecutionTable",
+        "QueryFlow::Distributed::DistributedCoordinator",
+        "QueryFlow::Distributed::DistributedPlan",
+        "QueryFlow::Distributed::DistributedPlanner",
+        "QueryFlow::Distributed::DistributedQueryResult"
+      ]
+    },
+    {
+      "shard": "queryflow-metrics",
+      "repo": "queryflow-cr/metrics",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Observability & Tooling",
+      "guide": "/libraries/metrics",
+      "summary": "EXPLAIN ANALYZE, system.* catalog, auth/TLS/quotas, and alerting rules.",
+      "stats": {
+        "types": 67,
+        "methods": 518,
+        "constants": 29
+      },
+      "bytes": 249046,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Metrics",
+        "QueryFlow::Metrics::InstrumentedExec",
+        "QueryFlow::Metrics::InstrumentedStream",
+        "QueryFlow::Metrics::MetricsSnapshot",
+        "QueryFlow::Metrics::OperatorMetrics",
+        "QueryFlow::Metrics::QueryRecord",
+        "QueryFlow::Metrics::QueryRegistry"
+      ]
+    },
+    {
+      "shard": "queryflow-tracing",
+      "repo": "queryflow-cr/tracing",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Observability & Tooling",
+      "guide": "/libraries/tracing",
+      "summary": "Per-operator OpenTelemetry spans, Graphviz DOT, Mermaid, Perfetto, and flamegraphs.",
+      "stats": {
+        "types": 18,
+        "methods": 144,
+        "constants": 4
+      },
+      "bytes": 67612,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::Tracing",
+        "QueryFlow::Tracing::AttributeValue",
+        "QueryFlow::Tracing::CallbackSpanExporter",
+        "QueryFlow::Tracing::IdGenerator",
+        "QueryFlow::Tracing::InMemorySpanExporter",
+        "QueryFlow::Tracing::InstrumentedExec",
+        "QueryFlow::Tracing::JsonlSpanExporter"
+      ]
+    },
+    {
+      "shard": "queryflow-cli",
+      "repo": "queryflow-cr/cli",
+      "group": "QueryFlow Extensions",
+      "subgroup": "Observability & Tooling",
+      "guide": "/libraries/cli",
+      "summary": "Interactive multiline SQL REPL, TableFormatter, and standalone queryflow binary.",
+      "stats": {
+        "types": 12,
+        "methods": 94,
+        "constants": 19
+      },
+      "bytes": 48708,
+      "top_types": [
+        "QueryFlow",
+        "QueryFlow::CLI",
+        "QueryFlow::CLI::App",
+        "QueryFlow::CLI::AzureUriRouterStore",
+        "QueryFlow::CLI::GCSUriRouterStore",
+        "QueryFlow::CLI::OutputFormat",
+        "QueryFlow::CLI::S3UriRouterStore",
+        "QueryFlow::CLI::SqlLexer"
+      ]
+    },
+    {
+      "shard": "arrow",
+      "repo": "arrow-cr/arrow",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Core & Buffers",
+      "guide": "/libraries/foundation",
+      "summary": "Apache Arrow umbrella re-exporting core buffers, schemas, arrays, and compute kernels.",
+      "stats": {
+        "types": 1,
+        "methods": 0,
+        "constants": 1
+      },
+      "bytes": 1452,
+      "top_types": [
+        "Arrow"
+      ]
+    },
+    {
+      "shard": "arrow-buffer",
+      "repo": "arrow-cr/arrow-buffer",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Core & Buffers",
+      "guide": "/libraries/foundation",
+      "summary": "64-byte aligned off-GC buffers, MemoryPool, slab caches, and bitmaps.",
+      "stats": {
+        "types": 23,
+        "methods": 145,
+        "constants": 8
+      },
+      "bytes": 71902,
+      "top_types": [
+        "Arrow",
+        "Arrow::AlignedBuffer",
+        "Arrow::AlignedBufferIO",
+        "Arrow::ArithmeticError",
+        "Arrow::BufferBuilder",
+        "Arrow::BytesUtil",
+        "Arrow::CancellationToken",
+        "Arrow::CancelledError"
+      ]
+    },
+    {
+      "shard": "arrow-schema",
+      "repo": "arrow-cr/arrow-schema",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Core & Buffers",
+      "guide": "/libraries/foundation",
+      "summary": "Arrow DataType hierarchy, Field, Schema, and TimeUnit metadata.",
+      "stats": {
+        "types": 28,
+        "methods": 223,
+        "constants": 62
+      },
+      "bytes": 88117,
+      "top_types": [
+        "Arrow",
+        "Arrow::DataType",
+        "Arrow::DataType::Decimal",
+        "Arrow::DataType::Decimal128",
+        "Arrow::DataType::Decimal256",
+        "Arrow::DataType::Decimal32",
+        "Arrow::DataType::Decimal64",
+        "Arrow::DataType::Dictionary"
+      ]
+    },
+    {
+      "shard": "arrow-array",
+      "repo": "arrow-cr/arrow-array",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Core & Buffers",
+      "guide": "/libraries/foundation",
+      "summary": "Columnar arrays, Utf8View, RecordBatch, BatchCursor, Arena, and ColumnArray.from.",
+      "stats": {
+        "types": 63,
+        "methods": 667,
+        "constants": 11
+      },
+      "bytes": 303762,
+      "top_types": [
+        "Arrow",
+        "Arrow::Arena",
+        "Arrow::ArrayBatchStream",
+        "Arrow::ArrayElements(T)",
+        "Arrow::BatchCursor",
+        "Arrow::BatchStream",
+        "Arrow::BinaryViewArray",
+        "Arrow::BinaryViewArrayBuilder"
+      ]
+    },
+    {
+      "shard": "arrow-arith",
+      "repo": "arrow-cr/arrow-arith",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Compute Kernels",
+      "guide": "/libraries/foundation",
+      "summary": "Vectorized arithmetic compute kernels over Arrow primitive arrays.",
+      "stats": {
+        "types": 5,
+        "methods": 56,
+        "constants": 11
+      },
+      "bytes": 36333,
+      "top_types": [
+        "Arrow",
+        "Arrow::Kernels",
+        "Arrow::Kernels::AggregateOp",
+        "Arrow::Kernels::ArithmeticOp",
+        "Arrow::Kernels::DecimalRounding"
+      ]
+    },
+    {
+      "shard": "arrow-cast",
+      "repo": "arrow-cr/arrow-cast",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Compute Kernels",
+      "guide": "/libraries/foundation",
+      "summary": "Lossless and explicit type-casting kernels between Arrow DataTypes.",
+      "stats": {
+        "types": 8,
+        "methods": 53,
+        "constants": 3
+      },
+      "bytes": 22733,
+      "top_types": [
+        "Arrow",
+        "Arrow::CastDecimal",
+        "Arrow::Caster",
+        "Arrow::CastText",
+        "Arrow::CastText::NumberParts",
+        "Arrow::CastText::Scanner",
+        "Arrow::CastText::Zone",
+        "Arrow::Kernels"
+      ]
+    },
+    {
+      "shard": "arrow-ord",
+      "repo": "arrow-cr/arrow-ord",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Compute Kernels",
+      "guide": "/libraries/foundation",
+      "summary": "Comparison, sorting, rank, and TopK ordering kernels.",
+      "stats": {
+        "types": 3,
+        "methods": 35,
+        "constants": 6
+      },
+      "bytes": 19612,
+      "top_types": [
+        "Arrow",
+        "Arrow::Kernels",
+        "Arrow::Kernels::ComparisonOp"
+      ]
+    },
+    {
+      "shard": "arrow-select",
+      "repo": "arrow-cr/arrow-select",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Compute Kernels",
+      "guide": "/libraries/foundation",
+      "summary": "Take, filter, concat, zip, and SelectionVector materialization kernels.",
+      "stats": {
+        "types": 8,
+        "methods": 51,
+        "constants": 3
+      },
+      "bytes": 27053,
+      "top_types": [
+        "Arrow",
+        "Arrow::BitGatherer",
+        "Arrow::DictionaryUnifier",
+        "Arrow::Kernels",
+        "Arrow::ListArray",
+        "Arrow::RowRange",
+        "Arrow::RowRanges",
+        "Arrow::ViewSource"
+      ]
+    },
+    {
+      "shard": "arrow-predicate",
+      "repo": "arrow-cr/arrow-predicate",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Compute Kernels",
+      "guide": "/libraries/foundation",
+      "summary": "Predicate evaluation and null/boolean mask kernels.",
+      "stats": {
+        "types": 8,
+        "methods": 79,
+        "constants": 14
+      },
+      "bytes": 33778,
+      "top_types": [
+        "Arrow",
+        "Arrow::Predicate",
+        "Arrow::Predicate::ColumnPath",
+        "Arrow::Predicate::Kind",
+        "Arrow::Predicate::Literal",
+        "Arrow::Predicate::Moment",
+        "Arrow::PredicateOp",
+        "Arrow::PredicateValue"
+      ]
+    },
+    {
+      "shard": "arrow-row",
+      "repo": "arrow-cr/arrow-row",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Compute Kernels",
+      "guide": "/libraries/foundation",
+      "summary": "Order-preserving multi-column RowEncoder for fast hashing and sorting.",
+      "stats": {
+        "types": 3,
+        "methods": 25,
+        "constants": 3
+      },
+      "bytes": 18262,
+      "top_types": [
+        "Arrow",
+        "Arrow::EncodedRows",
+        "Arrow::RowEncoder"
+      ]
+    },
+    {
+      "shard": "arrow-stats",
+      "repo": "arrow-cr/arrow-stats",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Compute Kernels",
+      "guide": "/libraries/foundation",
+      "summary": "Vectorized aggregate and min/max/sum/statistics kernels.",
+      "stats": {
+        "types": 13,
+        "methods": 173,
+        "constants": 13
+      },
+      "bytes": 75062,
+      "top_types": [
+        "Arrow",
+        "Arrow::Stats",
+        "Arrow::Stats::BloomFilterCache",
+        "Arrow::Stats::Collector",
+        "Arrow::Stats::ColumnStats",
+        "Arrow::Stats::DistinctSketch",
+        "Arrow::Stats::FloatExtremes(T)",
+        "Arrow::Stats::Hasher"
+      ]
+    },
+    {
+      "shard": "arrow-ffi",
+      "repo": "arrow-cr/arrow-ffi",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Interchange & Wire",
+      "guide": "/libraries/foundation",
+      "summary": "Zero-copy Apache Arrow C Data Interface and C Stream FFI.",
+      "stats": {
+        "types": 10,
+        "methods": 61,
+        "constants": 6
+      },
+      "bytes": 34525,
+      "top_types": [
+        "Arrow",
+        "Arrow::CDataInterface",
+        "Arrow::CDataInterface::ForeignAllocation",
+        "Arrow::CDataInterface::ForeignCalls",
+        "Arrow::CDataInterface::ForeignCalls::Call",
+        "Arrow::CDataInterface::ForeignCalls::Kind",
+        "Arrow::CDataInterface::ForeignOwner",
+        "Arrow::CDataInterface::ImportSource"
+      ]
+    },
+    {
+      "shard": "arrow-ipc",
+      "repo": "arrow-cr/arrow-ipc",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "File Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Apache Arrow IPC File (Feather v2) and IPC Stream readers/writers.",
+      "stats": {
+        "types": 41,
+        "methods": 214,
+        "constants": 76
+      },
+      "bytes": 109294,
+      "top_types": [
+        "Arrow",
+        "Arrow::IPC",
+        "Arrow::IPC::Block",
+        "Arrow::IPC::Body",
+        "Arrow::IPC::BodyCompressor",
+        "Arrow::IPC::BodyDecompressor",
+        "Arrow::IPC::BufferMeta",
+        "Arrow::IPC::ByteOrder"
+      ]
+    },
+    {
+      "shard": "arrow-file",
+      "repo": "arrow-cr/arrow-file",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "File Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Shared file I/O, compression, and columnar reader abstractions.",
+      "stats": {
+        "types": 9,
+        "methods": 37,
+        "constants": 0
+      },
+      "bytes": 21904,
+      "top_types": [
+        "Arrow",
+        "Arrow::EmptyBatchStream",
+        "Arrow::File",
+        "Arrow::File::Format",
+        "Arrow::File::IOUtils",
+        "Arrow::File::LimitedBatchStream",
+        "Arrow::File::Metadata",
+        "Arrow::File::ReadOptions"
+      ]
+    },
+    {
+      "shard": "arrow-dataset",
+      "repo": "arrow-cr/arrow-dataset",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "File Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Multi-file dataset discovery and partitioned scanning primitives.",
+      "stats": {
+        "types": 45,
+        "methods": 241,
+        "constants": 20
+      },
+      "bytes": 156712,
+      "top_types": [
+        "Arrow",
+        "Arrow::Dataset",
+        "Arrow::Dataset::AlreadyExistsError",
+        "Arrow::Dataset::CachedParquetMeta",
+        "Arrow::Dataset::Catalog",
+        "Arrow::Dataset::ColumnAdapter",
+        "Arrow::Dataset::ConflictError",
+        "Arrow::Dataset::DeleteMode"
+      ]
+    },
+    {
+      "shard": "arrow-parquet",
+      "repo": "arrow-cr/arrow-parquet",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "File Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Native Apache Parquet reader/writer with Zstd/Snappy/Gzip/LZ4 and zone maps.",
+      "stats": {
+        "types": 89,
+        "methods": 680,
+        "constants": 159
+      },
+      "bytes": 297868,
+      "top_types": [
+        "Arrow",
+        "Arrow::Parquet",
+        "Arrow::Parquet::Alp",
+        "Arrow::Parquet::ArrowSchema",
+        "Arrow::Parquet::ArrowSchema::StoredField",
+        "Arrow::Parquet::ArrowSchema::StoredSchema",
+        "Arrow::Parquet::ArrowSchema::TypeId",
+        "Arrow::Parquet::BitReader"
+      ]
+    },
+    {
+      "shard": "arrow-vortex",
+      "repo": "arrow-cr/arrow-vortex",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "File Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Vortex (.vortex) columnar format reader/writer with zone-map pruning.",
+      "stats": {
+        "types": 63,
+        "methods": 510,
+        "constants": 153
+      },
+      "bytes": 248203,
+      "top_types": [
+        "Arrow",
+        "Arrow::Vortex",
+        "Arrow::Vortex::Alp",
+        "Arrow::Vortex::ArrayNode",
+        "Arrow::Vortex::ArraySegmentCodec",
+        "Arrow::Vortex::BasicTypes",
+        "Arrow::Vortex::BufferEntry",
+        "Arrow::Vortex::CachedZoneBound"
+      ]
+    },
+    {
+      "shard": "arrow-avro",
+      "repo": "arrow-cr/arrow-avro",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "File Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Apache Avro binary container reader and writer.",
+      "stats": {
+        "types": 30,
+        "methods": 239,
+        "constants": 40
+      },
+      "bytes": 115279,
+      "top_types": [
+        "Arrow",
+        "Arrow::Avro",
+        "Arrow::Avro::ArrowSchemaMapper",
+        "Arrow::Avro::AvroBatchReader",
+        "Arrow::Avro::AvroBatchStream",
+        "Arrow::Avro::AvroWriter",
+        "Arrow::Avro::BinaryDecoder",
+        "Arrow::Avro::BinaryEncoder"
+      ]
+    },
+    {
+      "shard": "arrow-orc",
+      "repo": "arrow-cr/arrow-orc",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "File Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Apache ORC stripe reader/writer with statistics pruning.",
+      "stats": {
+        "types": 71,
+        "methods": 479,
+        "constants": 82
+      },
+      "bytes": 209784,
+      "top_types": [
+        "Arrow",
+        "Arrow::ORC",
+        "Arrow::ORC::BinaryStatistics",
+        "Arrow::ORC::BloomFilter",
+        "Arrow::ORC::BloomFilterIndex",
+        "Arrow::ORC::BooleanRle",
+        "Arrow::ORC::BucketStatistics",
+        "Arrow::ORC::ByteRle"
+      ]
+    },
+    {
+      "shard": "arrow-variant",
+      "repo": "arrow-cr/arrow-variant",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "File Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Binary semi-structured Variant encoding and zero-copy JSONPath navigation.",
+      "stats": {
+        "types": 32,
+        "methods": 313,
+        "constants": 72
+      },
+      "bytes": 133521,
+      "top_types": [
+        "Arrow",
+        "Arrow::Variant",
+        "Arrow::Variant::BasicType",
+        "Arrow::Variant::FastJsonEncoder",
+        "Arrow::Variant::PrimitiveType",
+        "Arrow::Variant::SchemaInference",
+        "Arrow::Variant::ShreddedBuilder",
+        "Arrow::Variant::ShreddedFieldSpec"
+      ]
+    },
+    {
+      "shard": "arrow-delta",
+      "repo": "arrow-cr/arrow-delta",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Lakehouse Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Delta Lake transaction log reader, checkpoints, and snapshot resolution.",
+      "stats": {
+        "types": 47,
+        "methods": 329,
+        "constants": 14
+      },
+      "bytes": 182813,
+      "top_types": [
+        "Arrow",
+        "Arrow::Delta",
+        "Arrow::Delta::AddAction",
+        "Arrow::Delta::CachedParquetMeta",
+        "Arrow::Delta::CdcAction",
+        "Arrow::Delta::ChangeFeedStream",
+        "Arrow::Delta::CommitConflictError",
+        "Arrow::Delta::CommitInfo"
+      ]
+    },
+    {
+      "shard": "arrow-iceberg",
+      "repo": "arrow-cr/arrow-iceberg",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Lakehouse Formats",
+      "guide": "/libraries/foundation",
+      "summary": "Apache Iceberg v2 metadata, manifest lists, and REST Catalog client.",
+      "stats": {
+        "types": 79,
+        "methods": 661,
+        "constants": 36
+      },
+      "bytes": 327278,
+      "top_types": [
+        "Arrow",
+        "Arrow::Iceberg",
+        "Arrow::Iceberg::AlreadyExistsError",
+        "Arrow::Iceberg::AuthError",
+        "Arrow::Iceberg::BoundsCodec",
+        "Arrow::Iceberg::CachedParquetMeta",
+        "Arrow::Iceberg::CatalogConfig",
+        "Arrow::Iceberg::CatalogError"
+      ]
+    },
+    {
+      "shard": "arrow-ducklake",
+      "repo": "arrow-cr/arrow-ducklake",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Lakehouse Formats",
+      "guide": "/libraries/foundation",
+      "summary": "DuckLake catalog metadata and snapshot reader.",
+      "stats": {
+        "types": 87,
+        "methods": 766,
+        "constants": 39
+      },
+      "bytes": 351598,
+      "top_types": [
+        "Arrow",
+        "Arrow::DuckLake",
+        "Arrow::DuckLake::AlreadyExistsError",
+        "Arrow::DuckLake::Catalog",
+        "Arrow::DuckLake::ColumnRecord",
+        "Arrow::DuckLake::ColumnStatistics",
+        "Arrow::DuckLake::CommitUnknownError",
+        "Arrow::DuckLake::ConflictError"
+      ]
+    },
+    {
+      "shard": "arrow-flight",
+      "repo": "arrow-cr/arrow-flight",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Interchange & Wire",
+      "guide": "/libraries/foundation",
+      "summary": "Apache Arrow Flight gRPC streaming client and server.",
+      "stats": {
+        "types": 59,
+        "methods": 355,
+        "constants": 38
+      },
+      "bytes": 179493,
+      "top_types": [
+        "Arrow",
+        "Arrow::Flight",
+        "Arrow::Flight::Action",
+        "Arrow::Flight::ActionResult",
+        "Arrow::Flight::ActionType",
+        "Arrow::Flight::ArrayChunkStream",
+        "Arrow::Flight::AuthContext",
+        "Arrow::Flight::BasicAuth"
+      ]
+    },
+    {
+      "shard": "arrow-flight-sql",
+      "repo": "arrow-cr/arrow-flight-sql",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Interchange & Wire",
+      "guide": "/libraries/foundation",
+      "summary": "Arrow Flight SQL protocol commands, prepared statements, and metadata.",
+      "stats": {
+        "types": 50,
+        "methods": 394,
+        "constants": 99
+      },
+      "bytes": 192030,
+      "top_types": [
+        "Arrow",
+        "Arrow::FlightSql",
+        "Arrow::FlightSql::ActionBeginSavepointRequest",
+        "Arrow::FlightSql::ActionBeginSavepointResult",
+        "Arrow::FlightSql::ActionBeginTransactionResult",
+        "Arrow::FlightSql::ActionCancelQueryRequest",
+        "Arrow::FlightSql::ActionCancelQueryResult",
+        "Arrow::FlightSql::ActionClosePreparedStatementRequest"
+      ]
+    },
+    {
+      "shard": "arrow-adbc",
+      "repo": "arrow-cr/arrow-adbc",
+      "group": "Foundation: Apache Arrow",
+      "subgroup": "Interchange & Wire",
+      "guide": "/libraries/foundation",
+      "summary": "Arrow Database Connectivity (ADBC) 1.1.0 driver, connection, and statement interfaces.",
+      "stats": {
+        "types": 43,
+        "methods": 318,
+        "constants": 105
+      },
+      "bytes": 154864,
+      "top_types": [
+        "Arrow",
+        "Arrow::ADBC",
+        "Arrow::ADBC::AdbcDriverBridge",
+        "Arrow::ADBC::AdbcError",
+        "Arrow::ADBC::AdbcStatusCode",
+        "Arrow::ADBC::ArrowCStreamReader",
+        "Arrow::ADBC::ArrowCStreamReader::ErrorSource",
+        "Arrow::ADBC::BatchReader"
+      ]
+    },
+    {
+      "shard": "object-store",
+      "repo": "object-store-cr/object-store",
+      "group": "Foundation: Object Storage",
+      "subgroup": "Object Storage",
+      "guide": "/libraries/foundation",
+      "summary": "Core ObjectStore interface, Registry, local filesystem, in-memory, and HTTP stores.",
+      "stats": {
+        "types": 31,
+        "methods": 276,
+        "constants": 36
+      },
+      "bytes": 140902,
+      "top_types": [
+        "ObjectStore",
+        "ObjectStore::BufferedMultipartUpload",
+        "ObjectStore::Caching",
+        "ObjectStore::CachingObjectStore",
+        "ObjectStore::Error",
+        "ObjectStore::GetOptions",
+        "ObjectStore::Http",
+        "ObjectStore::HttpConnectionPool"
+      ]
+    },
+    {
+      "shard": "object-store-s3",
+      "repo": "object-store-cr/object-store-s3",
+      "group": "Foundation: Object Storage",
+      "subgroup": "Object Storage",
+      "guide": "/libraries/foundation",
+      "summary": "Amazon S3 and S3-compatible (MinIO, R2, Tigris) ObjectStore backend.",
+      "stats": {
+        "types": 16,
+        "methods": 105,
+        "constants": 18
+      },
+      "bytes": 70880,
+      "top_types": [
+        "ObjectStore",
+        "ObjectStore::CredentialsProvider",
+        "ObjectStore::CredentialsProviderChain",
+        "ObjectStore::EnvCredentialsProvider",
+        "ObjectStore::ImdsCredentialsProvider",
+        "ObjectStore::MultipartWriter",
+        "ObjectStore::ProcCredentialsProvider",
+        "ObjectStore::RefreshingCredentialsProvider"
+      ]
+    },
+    {
+      "shard": "object-store-gcs",
+      "repo": "object-store-cr/object-store-gcs",
+      "group": "Foundation: Object Storage",
+      "subgroup": "Object Storage",
+      "guide": "/libraries/foundation",
+      "summary": "Google Cloud Storage (GCS) ObjectStore backend.",
+      "stats": {
+        "types": 16,
+        "methods": 105,
+        "constants": 21
+      },
+      "bytes": 71709,
+      "top_types": [
+        "ObjectStore",
+        "ObjectStore::AnonymousGCSCredentialsProvider",
+        "ObjectStore::GCS",
+        "ObjectStore::GCSAccessToken",
+        "ObjectStore::GCSConnectionPool",
+        "ObjectStore::GCSCredentialsProvider",
+        "ObjectStore::GCSCredentialsProviderChain",
+        "ObjectStore::GCSJwt"
+      ]
+    },
+    {
+      "shard": "object-store-azure",
+      "repo": "object-store-cr/object-store-azure",
+      "group": "Foundation: Object Storage",
+      "subgroup": "Object Storage",
+      "guide": "/libraries/foundation",
+      "summary": "Azure Blob Storage ObjectStore backend.",
+      "stats": {
+        "types": 16,
+        "methods": 109,
+        "constants": 22
+      },
+      "bytes": 75140,
+      "top_types": [
+        "ObjectStore",
+        "ObjectStore::AnonymousAzureCredentialsProvider",
+        "ObjectStore::Azure",
+        "ObjectStore::AzureBlockBlobUpload",
+        "ObjectStore::AzureConnectionPool",
+        "ObjectStore::AzureCredentialsProvider",
+        "ObjectStore::AzureObjectStore",
+        "ObjectStore::AzureObjectStore::ListPage"
+      ]
+    },
+    {
+      "shard": "sql-parser",
+      "repo": "sql-parser-cr/sql-parser",
+      "group": "Foundation: SQL Parser",
+      "subgroup": "SQL Parser",
+      "guide": "/libraries/foundation",
+      "summary": "Extensible SQL lexer, AST, and ANSI/PostgreSQL/Streaming dialect parser.",
+      "stats": {
+        "types": 116,
+        "methods": 814,
+        "constants": 375
+      },
+      "bytes": 309528,
+      "top_types": [
+        "SqlParser",
+        "SqlParser::AddColumnAction",
+        "SqlParser::AlterTableAction",
+        "SqlParser::AlterTableStatement",
+        "SqlParser::AnsiDialect",
+        "SqlParser::Assignment",
+        "SqlParser::BinaryOp",
+        "SqlParser::ColumnDef"
+      ]
+    }
+  ]
+}

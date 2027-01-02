@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/substrait">queryflow-cr/substrait</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <a href="https://github.com/Qard/protobuf.cr"><code>Qard/protobuf.cr</code></a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-substrait">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Serializes and deserializes `QueryFlow::LogicalPlan` trees to and from the official **[Substrait](https://substrait.io) Protobuf binary format (v0.63.0)** for cross-engine plan exchange (DuckDB, DataFusion, Velox, Ibis) and distributed stage shipping.

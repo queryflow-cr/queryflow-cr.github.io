@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/distributed">queryflow-cr/distributed</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>arrow-flight</code>, <code>queryflow-substrait</code>, <code>queryflow-cluster</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-distributed">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Multi-node horizontal SQL execution across worker processes—shipping query stages via Substrait Protobuf, shuffling columnar batches over Arrow Flight, and discovering workers statically or through SWIM gossip.

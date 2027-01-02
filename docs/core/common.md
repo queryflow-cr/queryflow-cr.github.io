@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/common">queryflow-cr/common</a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> None</div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>arrow</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-common">Symbol Reference →</a></div>
 </div>
 
 `queryflow-common` is the lightweight shared foundation shard intended for **connector, index, and utility authors** who need QueryFlow's core domain types without pulling in the full SQL engine.

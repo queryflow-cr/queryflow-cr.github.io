@@ -1,0 +1,70 @@
+name: Refresh Generated API Reference
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly refresh every Monday at 06:00 UTC
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs
+        uses: actions/checkout@v4
+
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libzstd-dev libssl-dev libsqlite3-dev pkg-config
+
+      - name: Install Crystal 1.22.3
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: "1.22.3"
+
+      - name: Fetch all QueryFlow and foundation shards
+        run: |
+          mkdir -p /tmp/qf-api-src
+          cat <<'YAML' > /tmp/qf-api-src/shard.yml
+          name: api-docs-fetch
+          version: 0.1.0
+          dependencies:
+            queryflow:
+              github: queryflow-cr/queryflow
+              branch: main
+            arrow-file:
+              github: arrow-cr/arrow-file
+              branch: main
+            arrow-dataset:
+              github: arrow-cr/arrow-dataset
+              branch: main
+          YAML
+          cd /tmp/qf-api-src && shards install
+
+      - name: Generate compact per-shard API JSON
+        run: |
+          python3 scripts/generate-api-docs.py \
+            --roots /tmp/qf-api-src/lib \
+            --extra-lib /tmp/qf-api-src/lib \
+            --out docs/public/api-data \
+            --workers 4
+
+      - name: Verify VitePress build and internal links
+        run: |
+          npm ci
+          npm run docs:build
+          npm run docs:check-links
+
+      - name: Commit updated API data if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/public/api-data
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh generated Crystal API reference data"
+            git push
+          fi

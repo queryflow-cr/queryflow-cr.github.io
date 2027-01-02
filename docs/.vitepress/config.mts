@@ -1,10 +1,53 @@
-import { defineConfig } from 'vitepress'
+import fs from 'node:fs'
+import path from 'node:path'
+import { defineConfig, type DefaultTheme } from 'vitepress'
+
+function buildApiSidebar(): DefaultTheme.SidebarItem[] {
+  const manifestPath = path.resolve(__dirname, '../public/api-data/manifest.json')
+  if (!fs.existsSync(manifestPath)) {
+    return [{ text: 'API Reference', items: [{ text: 'All Shards', link: '/api/' }] }]
+  }
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as {
+    shards: { shard: string; group: string }[]
+  }
+  const groups = new Map<string, DefaultTheme.SidebarItem[]>()
+  for (const s of manifest.shards) {
+    const list = groups.get(s.group) ?? []
+    list.push({ text: s.shard, link: `/api/${s.shard}` })
+    groups.set(s.group, list)
+  }
+
+  const sidebar: DefaultTheme.SidebarItem[] = [
+    {
+      text: 'API Reference',
+      items: [{ text: 'All 56 Shards', link: '/api/' }],
+    },
+  ]
+
+  for (const [groupName, items] of groups.entries()) {
+    sidebar.push({
+      text: groupName,
+      collapsed: groupName !== 'QueryFlow Core',
+      items,
+    })
+  }
+  return sidebar
+}
 
 export default defineConfig({
   title: 'QueryFlow',
   description: 'Embed fast SQL, DataFrames, and live streaming queries directly inside your Crystal application.',
   cleanUrls: true,
   lastUpdated: true,
+
+  transformPageData(pageData) {
+    if (pageData.params?.title) {
+      pageData.title = pageData.params.title
+    }
+    if (pageData.params?.description) {
+      pageData.description = pageData.params.description
+    }
+  },
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
@@ -22,6 +65,7 @@ export default defineConfig({
       { text: 'Streaming', link: '/streaming/', activeMatch: '^/streaming/' },
       { text: 'Reference', link: '/core/engine', activeMatch: '^/core/' },
       { text: 'Extensions', link: '/libraries/', activeMatch: '^/libraries/' },
+      { text: 'API', link: '/api/', activeMatch: '^/api/' },
     ],
 
     sidebar: {
@@ -87,6 +131,12 @@ export default defineConfig({
           text: 'Internals',
           items: [
             { text: 'Architecture & Execution', link: '/core/architecture' },
+          ],
+        },
+        {
+          text: 'Generated Crystal API',
+          items: [
+            { text: 'Browse All 56 Shards →', link: '/api/' },
           ],
         },
       ],
@@ -157,6 +207,8 @@ export default defineConfig({
           ],
         },
       ],
+
+      '/api/': buildApiSidebar(),
     },
 
     socialLinks: [

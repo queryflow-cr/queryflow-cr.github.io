@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/http-api">queryflow-cr/http-api</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-metrics</code>, <code>queryflow-connectors</code>, <code>queryflow-otel</code>, <code>arrow-ipc</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-http-api">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Exposes a `QueryFlow::Session` over HTTP, Server-Sent Events (SSE), and WebSockets with content negotiation for JSON, NDJSON, CSV, and Arrow IPC—plus `/metrics` and PromQL endpoints.

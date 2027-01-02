@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/otel">queryflow-cr/otel</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-functions</code>, <code>queryflow-promql</code>, <code>queryflow-metrics</code>, <code>Qard/otlp.cr</code>, <code>Qard/protobuf.cr</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-otel">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Embeds an OpenTelemetry OTLP HTTP receiver, pre-storage PII redaction & tail-sampling pipeline, live SQL telemetry tables, and Prometheus/OTLP exporters directly inside your QueryFlow application.

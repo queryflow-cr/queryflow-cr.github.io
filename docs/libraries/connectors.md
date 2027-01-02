@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/connectors">queryflow-cr/connectors</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>compress-cr/zstd</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-connectors">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Compressed and tailing NDJSON ingestion, multi-file directory/glob scanning with Hive `key=value/` partition pruning (`ListingTable`), Debezium CDC changelog decoding, and HTTP SSE / WebSocket streaming sources.

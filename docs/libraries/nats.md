@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/nats">queryflow-cr/nats</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-connectors</code>, <a href="https://github.com/jgaskins/nats"><code>jgaskins/nats</code></a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-nats">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Connects QueryFlow to Core NATS subjects and durable NATS JetStream consumers as streaming SQL tables (`NatsSourceTable`) and streaming output publishers (`NatsSink`).

@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/live-flight">queryflow-cr/live-flight</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>arrow-flight</code>, <code>arrow-ipc</code>, <code>queryflow-cluster</code>, <code>queryflow-substrait</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-live-flight">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** A reactive **`LiveFrame` streaming protocol** over Apache Arrow Flight for real-time dashboards, live log/trace tails, and heatmaps—delivering typed incremental updates (`Append`, `Update`, `Expire`, `Replace`, `Heartbeat`) with replayable reconnect cursors.

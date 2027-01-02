@@ -5,6 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/pg">queryflow-cr/pg</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-metrics</code>, <a href="https://github.com/Qard/pgwire.cr"><code>Qard/pgwire.cr</code></a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-pg">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Exposes any `QueryFlow::Session` over **PostgreSQL Wire Protocol v3.0** so `psql`, `libpq`, JDBC, Python `psycopg`, Crystal `crystal-pg`, and BI tools can query your Crystal application directly.
