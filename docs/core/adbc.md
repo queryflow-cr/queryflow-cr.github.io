@@ -1,11 +1,9 @@
 # ADBC 1.1.0 Driver & Federation
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Provided by:</strong> <code>queryflow</code> (umbrella)</div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/queryflow">queryflow-cr/queryflow</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow/">Symbol Reference →</a></div>
-</div>
+- **Provided by:** `queryflow` (umbrella)
+- **Repo:** [queryflow-cr/queryflow](https://github.com/queryflow-cr/queryflow)
+- **Native deps:** `libzstd`, `libssl`, `libsqlite3`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow/)
 
 **What this adds:** Exposes any `QueryFlow::Session` through the standard **Arrow Database Connectivity (ADBC) 1.1.0** driver interface, and lets QueryFlow federate queries against external ADBC drivers with SQL predicate pushdown.
 
@@ -46,15 +44,13 @@ ensure
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 Answer: 3
 ```
 
 You can also bind an existing configured `QueryFlow::Session` to a URI so callers opening that URI share its registered tables and catalogs:
 
-```crystal
+```crystal skip
 QueryFlow::ADBC::LocalDriver.register_session("queryflow://main", session)
 ```
 
@@ -62,7 +58,7 @@ QueryFlow::ADBC::LocalDriver.register_session("queryflow://main", session)
 
 In the reverse direction, `QueryFlow::ADBC::AdbcTableProvider`, `AdbcSchemaProvider`, and `AdbcCatalog` mount an external ADBC connection inside a `QueryFlow::Session` with SQL predicate pushdown (`AdbcSqlPushdown`):
 
-```crystal
+```crystal skip
 # Mount an external ADBC connection's catalog into QueryFlow
 catalog = QueryFlow::ADBC::AdbcCatalog.new(external_conn)
 session.register_catalog("ext", catalog)

@@ -17,14 +17,14 @@ Registering a file inspects its schema and metadata without eagerly loading the 
 | `register_arrow_ipc(name, uri)` | Apache Arrow IPC / Feather v2 | Zero-copy columnar file format |
 | `register_ipc(name, uri)` | QueryFlow QIPC | Compact internal streaming/file IPC format |
 | `register_delta(name, uri, ...)` | Delta Lake | Reads Delta transaction logs |
-| `register_iceberg(name, uri, ...)` | Apache Iceberg | Iceberg v2 tables & REST Catalog |
+| `register_iceberg(name, uri, ...)` | Apache Iceberg | Iceberg tables & REST Catalog |
 | `register_ducklake(name, uri, ...)` | DuckLake | DuckLake catalog metadata |
 
 ## Reading a Local CSV File
 
 Create `sales.csv`:
 
-```csv
+```text title="sales.csv"
 region,amount
 east,10.0
 west,25.0
@@ -49,9 +49,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +--------+---------+--------+
 | region | revenue | orders |
 +--------+---------+--------+
@@ -65,7 +63,7 @@ Expected output:
 
 Swapping CSV for Parquet changes only one line:
 
-```crystal
+```crystal check
 require "queryflow-engine"
 
 QueryFlow::Session.open do |session|
@@ -83,7 +81,7 @@ end
 
 Because `register_parquet` pushes projections and `WHERE` predicates into the reader, QueryFlow only decodes the referenced columns and skips row groups whose min/max statistics cannot match `status >= 400`.
 
-::: info SQL `CREATE EXTERNAL TABLE ... STORED AS PARQUET`
+:::info[SQL `CREATE EXTERNAL TABLE ... STORED AS PARQUET`]
 Direct Crystal registration (`session.register_parquet`, `register_vortex`, `register_orc`, `register_avro`) works in `queryflow-engine` alone. Automatic SQL `CREATE EXTERNAL TABLE ... STORED AS PARQUET` / `COPY ... STORED AS PARQUET` handlers are wired up automatically by the [`queryflow` umbrella](/core/umbrella), or can be registered manually via `session.register_external_format`.
 :::
 
@@ -129,7 +127,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-engine"
 require "object-store-s3"
 
@@ -142,7 +140,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-::: warning Scheme registration & bucket paths
+:::warning[Scheme registration & bucket paths]
 - Always pass the scheme **without** `://`—for example `"s3"` or `"mem"`, not `"s3://"` or `"mem://"`.
 - A bucket-specific `ObjectStore::S3ObjectStore` already knows its bucket, so pass `"s3://events/2026.parquet"` (do not repeat the bucket name in the URI, or the store will request `/my-lakehouse/my-lakehouse/events/2026.parquet`).
 :::

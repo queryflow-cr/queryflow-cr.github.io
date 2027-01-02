@@ -1,12 +1,10 @@
 # Metrics, Catalog & Governance (`queryflow-metrics`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-metrics</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/metrics">queryflow-cr/metrics</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-metrics/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-metrics`
+- **Repo:** [queryflow-cr/metrics](https://github.com/queryflow-cr/metrics)
+- **Depends on:** `queryflow-engine`
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-metrics/)
 
 **What this adds:** Three production operations toolkits in one shard:
 1. **`EXPLAIN ANALYZE` & `system.*` introspection catalog** (`system.tables`, `system.queries`, `system.metrics`).
@@ -26,7 +24,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-metrics"
 ```
 
@@ -55,7 +53,7 @@ end
 
 For quick ad-hoc profiling, use the **scoped block form** of `session.explain_analyze` so result batches are released automatically:
 
-```crystal
+```crystal skip
 session.explain_analyze("SELECT COUNT(*) FROM system.tables") do |_batches, tree|
   puts tree
 end

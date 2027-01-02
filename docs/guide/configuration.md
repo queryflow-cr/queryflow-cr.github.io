@@ -36,7 +36,7 @@ crystal run --release -Dexecution_context app.cr
 
 With `-Dexecution_context` and `target_partitions > 1`, scans, hash aggregates, joins, partitioned windows, `DISTINCT` aggregates, and set operations execute in parallel across hash-partitioned channels.
 
-::: info Row ordering in parallel mode
+:::info[Row ordering in parallel mode]
 Just like standard SQL, row order is unspecified unless your query includes an explicit `ORDER BY`.
 :::
 
@@ -80,7 +80,7 @@ QueryFlow::Session.open(env) do |session|
 end
 ```
 
-::: note Memory pool limit vs. spill budget
+:::note[Memory pool limit vs. spill budget]
 `Arrow::MemoryPool.new(limit_bytes: ...)` enforces a hard ceiling that raises `MemoryLimitError` when reached. External spilling is triggered by `RuntimeEnv`'s `spill_memory_budget` together with a `DiskManager`.
 :::
 

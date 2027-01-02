@@ -6,7 +6,7 @@ QueryFlow gives you four ways to consume query results depending on whether you 
 
 For CLIs, notebooks, and debugging, `df.show` executes the query and formats up to 20 rows (configurable via `df.show(50)`) as an ASCII table:
 
-```crystal
+```crystal skip
 puts session.sql_df("SELECT region, SUM(amount) AS revenue FROM sales GROUP BY region").show
 ```
 
@@ -39,9 +39,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 north: $40.0 (1 orders)
 east: $25.0 (2 orders)
 west: $25.0 (1 orders)
@@ -49,7 +47,7 @@ west: $25.0 (1 orders)
 
 Use nilable Crystal types (such as `String?` or `Float64?`) for columns that can contain SQL `NULL` values.
 
-::: tip Why `define_schema` must be at top level
+:::tip[Why `define_schema` must be at top level]
 `QueryFlow.define_schema` expands into a Crystal `module` and `struct` declaration. Crystal only allows type definitions at file or module scope, never inside a method or `Session.open do ... end` block.
 :::
 
@@ -83,7 +81,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-::: warning Borrowed batch leases
+:::warning[Borrowed batch leases]
 Each batch yielded by `each_batch` (or pulled from `with_batches`) is valid only until the next iteration. Copy any values you need to keep after the loop, or call `batch.take` / `batch.retain` if you intentionally want an owned handle (see [Memory & Resource Lifetimes](/guide/memory-and-lifetimes)).
 :::
 
@@ -91,7 +89,7 @@ Each batch yielded by `each_batch` (or pulled from `with_batches`) is valid only
 
 If you need all result batches available simultaneously (for example, to count total batches or pass them to a formatter), use the **block form** of `session.collect`:
 
-```crystal
+```crystal skip
 session.collect("SELECT * FROM sales ORDER BY amount DESC") do |batches|
   puts "Materialized #{batches.size} batch(es), #{batches.sum(&.row_count)} rows"
 end

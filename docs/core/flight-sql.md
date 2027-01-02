@@ -1,11 +1,9 @@
 # Arrow Flight & Flight SQL
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Provided by:</strong> <code>queryflow</code> (umbrella)</div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/queryflow">queryflow-cr/queryflow</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow/">Symbol Reference →</a></div>
-</div>
+- **Provided by:** `queryflow` (umbrella)
+- **Repo:** [queryflow-cr/queryflow](https://github.com/queryflow-cr/queryflow)
+- **Native deps:** `libzstd`, `libssl`, `libsqlite3`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow/)
 
 **What this adds:** Exposes a `QueryFlow::Session` over gRPC using Apache Arrow Flight and Arrow Flight SQL for zero-copy columnar streaming to Python (`pyarrow.flight`), DuckDB, JDBC/ODBC Flight SQL drivers, and BI tools.
 
@@ -48,8 +46,8 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-::: note Service construction vs. network listener
-`FlightSqlService.new` constructs the Flight SQL request handler backed by `session`. Attach it to an `Arrow::Flight::Server` (from `arrow-flight`) and keep the server running in a long-lived process when accepting remote gRPC clients.
+:::note[Service construction vs. network listener]
+`FlightSqlService.new` constructs the Flight SQL request handler backed by `session`. Attach it to an `Arrow::Flight::FlightServer` (from `arrow-flight`) and keep the server running in a long-lived process when accepting remote gRPC clients.
 :::
 
 ## Related Documentation

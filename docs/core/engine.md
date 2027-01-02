@@ -1,11 +1,9 @@
 # SQL & Streaming Engine (`queryflow-engine`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-engine</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/engine">queryflow-cr/engine</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-engine/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-engine`
+- **Repo:** [queryflow-cr/engine](https://github.com/queryflow-cr/engine)
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-engine/)
 
 `queryflow-engine` is the core shard of QueryFlow. It provides `QueryFlow::Session`, the SQL planner and optimizer, the fluent `DataFrame` API, native file and lakehouse readers, typed row decoding, and unified batch + streaming execution.
 
@@ -20,7 +18,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-engine"
 ```
 
@@ -62,7 +60,7 @@ Key `Session` capabilities:
 
 ### In-Memory Tables & Live Streams
 
-```crystal
+```crystal skip
 # From Crystal arrays (types inferred automatically)
 session.register("orders", id: [1_i64, 2_i64], amount: [10.0, 25.0])
 
@@ -89,7 +87,7 @@ session.register_stream("events", schema, ch)
 | `register_csv(name, uri, ...)` | Delimited CSV |
 | `register_ndjson(name, uri, ...)` | Single-file newline-delimited JSON |
 | `register_delta(name, uri, ...)` | Delta Lake table |
-| `register_iceberg(name, uri, ...)` | Apache Iceberg v2 & REST Catalog |
+| `register_iceberg(name, uri, ...)` | Apache Iceberg & REST Catalog |
 | `register_ducklake(name, uri, ...)` | DuckLake catalog |
 
 Register cloud stores with `session.register_object_store("s3", store)` (bare scheme name, without `://`). Export results with `write_csv`, `write_ipc`, `write_ndjson`, or SQL `COPY ... TO`. See [Querying Files & Cloud Storage](/guide/querying-files).

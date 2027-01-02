@@ -46,7 +46,7 @@ Execution starts only when you call a consuming method:
 ### 5. Bounded vs. unbounded tables
 For files and in-memory arrays, the table is **bounded**: the query reads to the end and finishes. For live channels, Kafka, or CDC feeds, the table is **unbounded**: the exact same SQL engine keeps running as new events arrive and emits incremental updates or windowed summaries.
 
-::: info Want to go deeper?
+:::info[Want to go deeper?]
 If you are writing custom operators, tuning query plans, or contributing to QueryFlow, see the full [Architecture & Execution](/core/architecture) reference for logical/physical optimizer passes, Arrow `Utf8View` layouts, `SelectionVector`s, and `StreamMessage` protocols.
 :::
 

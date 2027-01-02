@@ -19,7 +19,7 @@ For everyday application code, stick to Crystal's block-scoped APIs (`Session.op
 | `stream.each_batch` *(raw `RecordBatchStream`)* | **Yields owned `Arrow::RecordBatch`** — caller must release each batch. |
 | `lease.take` / `lease.retain` | Converts a borrowed lease into an owned handle that the caller must release. |
 
-::: info Peak memory while streaming
+:::info[Peak memory while streaming]
 `each_batch` and `with_batches` bound the **consumer** to holding one batch at a time. Operators inside the query itself—such as `GROUP BY`, `ORDER BY`, `JOIN`, in-memory tables, or buffered parallel partitions—still allocate memory according to the work they perform. Configure a memory limit and disk spilling if queries can exceed RAM (see [Configuration & Parallelism](/guide/configuration)).
 :::
 
@@ -27,7 +27,7 @@ For everyday application code, stick to Crystal's block-scoped APIs (`Session.op
 
 For short-lived scripts or request-scoped queries, prefer `Session.open`:
 
-```crystal
+```crystal skip
 QueryFlow::Session.open do |session|
   session.register("sales", region: ["east", "west"], amount: [10.0, 25.0])
   puts session.sql_df("SELECT SUM(amount) AS total FROM sales").show

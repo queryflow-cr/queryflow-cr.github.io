@@ -1,12 +1,10 @@
 # OpenTelemetry OTLP Ingestion (`queryflow-otel`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-otel</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/otel">queryflow-cr/otel</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-functions</code>, <code>queryflow-promql</code>, <code>queryflow-metrics</code>, <code>Qard/otlp.cr</code>, <code>Qard/protobuf.cr</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-otel/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-otel`
+- **Repo:** [queryflow-cr/otel](https://github.com/queryflow-cr/otel)
+- **Depends on:** `queryflow-engine`, `queryflow-functions`, `queryflow-promql`, `queryflow-metrics`, `Qard/otlp.cr`, `Qard/protobuf.cr`
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-otel/)
 
 **What this adds:** Embeds an OpenTelemetry OTLP HTTP receiver, pre-storage PII redaction & tail-sampling pipeline, live SQL telemetry tables, and Prometheus/OTLP exporters directly inside your QueryFlow application.
 
@@ -23,7 +21,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-otel"
 ```
 

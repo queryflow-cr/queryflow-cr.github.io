@@ -1,12 +1,10 @@
 # Kafka & Redpanda (`queryflow-kafka`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-kafka</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/kafka">queryflow-cr/kafka</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-connectors</code>, <a href="https://github.com/Qard/kafka.cr"><code>Qard/kafka.cr</code></a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code> (no <code>librdkafka</code>)</div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-kafka/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-kafka`
+- **Repo:** [queryflow-cr/kafka](https://github.com/queryflow-cr/kafka)
+- **Depends on:** `queryflow-connectors`, [`Qard/kafka.cr`](https://github.com/Qard/kafka.cr)
+- **Native deps:** `libzstd`, `libssl`, `pkg-config` (no `librdkafka`)
+- **API:** [Symbol Reference →](/api/queryflow-kafka/)
 
 **What this adds:** Pure-Crystal Apache Kafka / Redpanda source tables (`KafkaSourceTable`) and streaming sinks (`KafkaSink`) with no `librdkafka` C library dependency.
 
@@ -25,7 +23,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-kafka"
 ```
 
@@ -33,7 +31,7 @@ require "queryflow-kafka"
 
 Set `bounded: true` to replay existing offsets and terminate cleanly; set `bounded: false` (with `EMIT CHANGES` or windows) to tail new messages continuously:
 
-```crystal
+```crystal check
 require "queryflow-kafka"
 
 schema = Arrow::Schema.new([
@@ -62,7 +60,7 @@ end
 
 `KafkaSink.new` takes a `QueryFlow::Kafka::Client`, a destination topic, and an optional `key_column` that must exist in the query output schema:
 
-```crystal
+```crystal check
 require "queryflow-kafka"
 
 schema = Arrow::Schema.new([

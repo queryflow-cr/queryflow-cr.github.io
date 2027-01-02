@@ -1,12 +1,10 @@
 # Domain Types (`queryflow-common`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-common</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/common">queryflow-cr/common</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> None</div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>arrow</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-common/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-common`
+- **Repo:** [queryflow-cr/common](https://github.com/queryflow-cr/common)
+- **Native deps:** None
+- **Depends on:** `arrow`
+- **API:** [Symbol Reference →](/api/queryflow-common/)
 
 `queryflow-common` is the lightweight shared foundation shard intended for **connector, index, and utility authors** who need QueryFlow's core domain types without pulling in the full SQL engine.
 
@@ -21,7 +19,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-common"
 ```
 
@@ -41,7 +39,7 @@ require "queryflow-common"
 | `QueryFlow::IndexOutOfBoundsError` | `Arrow::Error` | Alias for `Arrow::IndexOutOfBoundsError` |
 | `QueryFlow::UnsupportedError` | `Arrow::Error` | Alias for `Arrow::UnsupportedError` |
 
-::: warning Arrow aliases keep `Arrow::Error` inheritance
+:::warning[Arrow aliases keep `Arrow::Error` inheritance]
 Because aliases like `QueryFlow::MemoryLimitError` inherit from `Arrow::Error` (not `QueryFlow::Error`), rescuing `QueryFlow::Error` alone does not catch them. See [Errors & Troubleshooting](/guide/errors) for rescuing all four error roots (`QueryFlow::Error | SqlParser::Error | Arrow::Error | ObjectStore::Error`).
 :::
 

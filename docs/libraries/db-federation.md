@@ -1,12 +1,10 @@
 # SQLite & PostgreSQL Federation (`queryflow-db-federation`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-db-federation</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/db-federation">queryflow-cr/db-federation</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>crystal-db</code>, <code>crystal-sqlite3</code>, <code>will/crystal-pg</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libsqlite3</code>, <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-db-federation/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-db-federation`
+- **Repo:** [queryflow-cr/db-federation](https://github.com/queryflow-cr/db-federation)
+- **Depends on:** `queryflow-engine`, `crystal-db`, `crystal-sqlite3`, `will/crystal-pg`
+- **Native deps:** `libsqlite3`, `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-db-federation/)
 
 **What this adds:** Mounts existing SQLite and PostgreSQL databases as QueryFlow tables, schemas, or catalogs with **whole-subplan SQL pushdown**—so you can join OLTP tables directly with Parquet files or in-memory tables.
 
@@ -23,7 +21,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-db-federation"
 ```
 
@@ -52,9 +50,7 @@ DB.open("sqlite3://%3Amemory%3A?max_pool_size=1&initial_pool_size=1") do |db|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +-------+-------+
 | name  | total |
 +-------+-------+

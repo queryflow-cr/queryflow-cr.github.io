@@ -68,9 +68,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +I region=east total=10.0 orders=1
 -U region=east total=10.0 orders=1
 +U region=east total=35.0 orders=2

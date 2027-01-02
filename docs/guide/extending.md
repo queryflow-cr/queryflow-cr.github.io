@@ -1,7 +1,3 @@
----
-next: false
----
-
 # Extending QueryFlow
 
 You can extend `queryflow-engine` directly in Crystal without modifying the engine—most commonly by adding custom SQL functions (UDFs) or plugging in your own data source (`TableProvider`).
@@ -32,9 +28,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +------+-------+-------+
 | item | price | total |
 +------+-------+-------+
@@ -99,17 +93,6 @@ end
 
 You now know the core QueryFlow workflow. Pick the branch that matches your project:
 
-<div class="qf-grid">
-  <a class="qf-card" href="/streaming/">
-    <div class="qf-card-title">Streaming &amp; Live Queries</div>
-    <p class="qf-card-desc">Run continuous SQL over live event streams, incremental retractions, windows, and materialized views.</p>
-  </a>
-  <a class="qf-card" href="/core/engine">
-    <div class="qf-card-title">Core Reference</div>
-    <p class="qf-card-desc">Browse the Session, DataFrame, built-in functions, ADBC, Flight SQL, and engine architecture reference.</p>
-  </a>
-  <a class="qf-card" href="/libraries/">
-    <div class="qf-card-title">Extensions Catalogue</div>
-    <p class="qf-card-desc">Opt into persistent storage, vector/text/geo search, Kafka/NATS/CDC, Postgres wire, HTTP API, or clustering.</p>
-  </a>
-</div>
+- **[Streaming & Live Queries](/streaming/)**: Run continuous SQL over live event streams, incremental retractions, windows, and materialized views.
+- **[Core Reference](/core/engine)**: Browse the Session, DataFrame, built-in functions, ADBC, Flight SQL, and engine architecture reference.
+- **[Extensions Catalogue](/libraries/)**: Opt into persistent storage, vector/text/geo search, Kafka/NATS/CDC, Postgres wire, HTTP API, or clustering.

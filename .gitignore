@@ -1,4 +1,7 @@
-node_modules/
-docs/.vitepress/cache/
-docs/.vitepress/dist/
+/dist/
+/lib/
+/bin/
+/.doctopus/
+/shard.override.yml
 .DS_Store
+*.dwarf

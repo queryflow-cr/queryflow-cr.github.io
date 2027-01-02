@@ -1,12 +1,10 @@
 # NATS & JetStream (`queryflow-nats`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-nats</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/nats">queryflow-cr/nats</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-connectors</code>, <a href="https://github.com/jgaskins/nats"><code>jgaskins/nats</code></a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-nats/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-nats`
+- **Repo:** [queryflow-cr/nats](https://github.com/queryflow-cr/nats)
+- **Depends on:** `queryflow-connectors`, [`jgaskins/nats`](https://github.com/jgaskins/nats)
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-nats/)
 
 **What this adds:** Connects QueryFlow to Core NATS subjects and durable NATS JetStream consumers as streaming SQL tables (`NatsSourceTable`) and streaming output publishers (`NatsSink`).
 
@@ -25,7 +23,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-nats"
 ```
 
@@ -33,7 +31,7 @@ require "queryflow-nats"
 
 This program filters incoming messages on `events.clicks`, publishes matching rows to `events.clicks.filtered`, and stops cleanly once 10 matching purchases arrive:
 
-```crystal
+```crystal check
 require "queryflow-nats"
 
 nats = NATS::Client.new(URI.parse("nats://127.0.0.1:4222"))
@@ -59,7 +57,7 @@ ensure
 end
 ```
 
-::: note Stream termination
+:::note[Stream termination]
 Because `NatsSourceTable` is an unbounded source, `LIMIT 10` waits until 10 matching `"purchase"` messages arrive (and then automatically unsubscribes). Without a `LIMIT`, pass a `CancellationToken` to `session.execute_stream(plan, cancellation)` so the pipeline can shut down cleanly.
 :::
 

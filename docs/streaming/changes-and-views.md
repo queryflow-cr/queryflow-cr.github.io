@@ -67,15 +67,13 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 Active groups: 2
 {"region" => "east", "total" => 35.0, "orders" => 2}
 {"region" => "west", "total" => 15.0, "orders" => 1}
 ```
 
-::: warning Unbounded streams & `view.consume`
+:::warning[Unbounded streams & `view.consume`]
 `view.consume(stream)` loops until the stream emits `EndOfStream`. When reading from an endless source (like Kafka or an open `Channel`), run `spawn { view.consume(stream) }` in its own fiber so your application can read `view.rows` concurrently while updates arrive—and cancel the stream cleanly with a `CancellationToken` on shutdown.
 :::
 
@@ -83,7 +81,7 @@ Active groups: 2
 
 If you want to run custom logic (such as broadcasting UI deltas or logging updates) after each batch, pair `session.each_batch(plan)` with `view.apply_batch(batch.batch)`:
 
-```crystal
+```crystal skip
 session.each_batch(plan) do |lease|
   view.apply_batch(lease.batch)
   puts "View now has #{view.row_count} active group(s)"

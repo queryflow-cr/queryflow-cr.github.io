@@ -1,12 +1,10 @@
 # PostgreSQL Wire Server (`queryflow-pg`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-pg</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/pg">queryflow-cr/pg</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-metrics</code>, <a href="https://github.com/Qard/pgwire.cr"><code>Qard/pgwire.cr</code></a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-pg/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-pg`
+- **Repo:** [queryflow-cr/pg](https://github.com/queryflow-cr/pg)
+- **Depends on:** `queryflow-engine`, `queryflow-metrics`, [`Qard/pgwire.cr`](https://github.com/Qard/pgwire.cr)
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-pg/)
 
 **What this adds:** Exposes any `QueryFlow::Session` over **PostgreSQL Wire Protocol v3.0** so `psql`, `libpq`, JDBC, Python `psycopg`, Crystal `crystal-pg`, and BI tools can query your Crystal application directly.
 
@@ -23,7 +21,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-pg"
 ```
 
@@ -54,9 +52,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 Columns: ["region", "amount"]
 Rows: [["west", "25.0"], ["east", "10.0"]]
 ```
@@ -65,7 +61,7 @@ Rows: [["west", "25.0"], ["east", "10.0"]]
 
 To connect with `psql -h 127.0.0.1 -p 5433`, bind a fixed port and keep the server running until shutdown (for example, with `sleep` or a signal handler):
 
-```crystal
+```crystal skip
 server = QueryFlow::PG::Server.new(session, host: "127.0.0.1", port: 5433)
 server.start
 puts "Connect with: psql -h 127.0.0.1 -p #{server.port}"

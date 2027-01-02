@@ -1,12 +1,10 @@
 # Vector Search & HNSW (`queryflow-vector`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-vector</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/vector">queryflow-cr/vector</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>algo-cr/vector-distance</code>, <code>algo-cr/hnsw</code>, <code>algo-cr/ivf</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-vector/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-vector`
+- **Repo:** [queryflow-cr/vector](https://github.com/queryflow-cr/vector)
+- **Depends on:** `queryflow-engine`, `algo-cr/vector-distance`, `algo-cr/hnsw`, `algo-cr/ivf`
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-vector/)
 
 **What this adds:** Pure-Crystal exact and approximate nearest-neighbor (ANN) vector indexes (HNSW, Flat, SQ8, IVF-Flat, IVF-PQ), SQL-queryable `VectorSearchTable`, and 9 vectorized SQL distance/normalization UDFs.
 
@@ -21,7 +19,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-vector"
 ```
 

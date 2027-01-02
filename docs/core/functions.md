@@ -1,12 +1,10 @@
 # Built-in Functions & Sketches (`queryflow-functions`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-functions</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/functions">queryflow-cr/functions</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>arrow-variant</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-functions/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-functions`
+- **Repo:** [queryflow-cr/functions](https://github.com/queryflow-cr/functions)
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **Depends on:** `queryflow-engine`, `arrow-variant`
+- **API:** [Symbol Reference →](/api/queryflow-functions/)
 
 `queryflow-functions` adds QueryFlow's standard library of 170+ vectorized SQL functions—strings, math, dates and times, JSON, nested collections, hashing, binary Variant, observability/time-series helpers—plus streaming approximate sketches (`HyperLogLog` and `TDigest`).
 
@@ -37,9 +35,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +-----------+-----+-------+
 | name      | len | score |
 +-----------+-----+-------+

@@ -29,9 +29,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +--------------+------------+-------+
 | window_start | window_end | total |
 +--------------+------------+-------+

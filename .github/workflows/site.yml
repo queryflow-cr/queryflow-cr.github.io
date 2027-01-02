@@ -1,0 +1,146 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Publishes what changed in the shards.
+    - cron: "20 4 * * *"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    name: Versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      build: ${{ steps.update.outputs.build }}
+      changed: ${{ steps.update.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: crystal-lang/install-crystal@v1
+      - id: update
+        name: Look for new versions
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] || [ "$GITHUB_EVENT_NAME" = push ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            shards update --skip-postinstall
+            if git diff --quiet shard.lock; then changed=false; else changed=true; fi
+            git diff shard.lock
+            echo "changed=$changed" >> "$GITHUB_OUTPUT"
+            if [ $changed = true ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              echo "build=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: versions
+          path: shard.lock
+
+  build:
+    name: Build
+    needs: versions
+    if: needs.versions.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: versions
+      - uses: crystal-lang/install-crystal@v1
+      - uses: actions/cache@v6
+        with:
+          path: |
+            .doctopus
+            ~/.cache/tree-sitter.cr
+          key: build-${{ runner.os }}-${{ hashFiles('shard.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            build-${{ runner.os }}-${{ hashFiles('shard.lock') }}-
+            build-${{ runner.os }}-
+      - name: Install libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libzstd-dev libssl-dev libsqlite3-dev pkg-config
+      - run: shards install --frozen
+      - run: crystal tool format --check site.cr src spec
+      - run: crystal spec
+      # Fails if there are broken links.
+      - name: Build the site
+        run: crystal run site.cr -- build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  examples:
+    name: Examples (${{ matrix.part }}/4)
+    needs: versions
+    if: needs.versions.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: versions
+      - uses: crystal-lang/install-crystal@v1
+      # Remembers which programs passed, until they or the shards change.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            .doctopus
+            ~/.cache/tree-sitter.cr
+          key: examples-${{ matrix.part }}-${{ runner.os }}-${{ hashFiles('shard.lock') }}-${{ github.run_id }}
+          restore-keys: |
+            examples-${{ matrix.part }}-${{ runner.os }}-${{ hashFiles('shard.lock') }}-
+            examples-${{ matrix.part }}-${{ runner.os }}-
+      - name: Install libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libzstd-dev libssl-dev libsqlite3-dev pkg-config
+      - run: shards install --frozen
+      - name: Run the programs in the guides
+        run: crystal run site.cr -- check --part=${{ matrix.part }}/4
+
+  deploy:
+    name: Deploy
+    needs: [versions, build, examples]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # to commit new versions
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+      - if: needs.versions.outputs.changed == 'true'
+        uses: actions/checkout@v7
+      - if: needs.versions.outputs.changed == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: versions
+      - name: Remember the versions
+        if: needs.versions.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update shards" shard.lock
+          git push

@@ -1,12 +1,10 @@
 # SWIM Gossip Cluster (`queryflow-cluster`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-cluster</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/cluster">queryflow-cr/cluster</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-common</code>, <a href="https://github.com/Qard/swim.cr"><code>Qard/swim.cr</code></a>, <a href="https://github.com/algo-cr/consistent-hash"><code>algo-cr/consistent-hash</code></a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libssl</code> (HMAC-SHA256 gossip auth)</div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-cluster/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-cluster`
+- **Repo:** [queryflow-cr/cluster](https://github.com/queryflow-cr/cluster)
+- **Depends on:** `queryflow-common`, [`Qard/swim.cr`](https://github.com/Qard/swim.cr), [`algo-cr/consistent-hash`](https://github.com/algo-cr/consistent-hash)
+- **Native deps:** `libssl` (HMAC-SHA256 gossip auth)
+- **API:** [Symbol Reference →](/api/queryflow-cluster/)
 
 **What this adds:** Pure-Crystal **SWIM/Scuttlebutt gossip membership**, virtual-node consistent-hash shard routing, pluggable seed discovery, and split-brain-safe distributed leases—without requiring the full SQL engine (`queryflow-cluster` depends only on `queryflow-common`).
 
@@ -21,7 +19,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-cluster"
 ```
 

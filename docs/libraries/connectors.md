@@ -1,12 +1,10 @@
 # NDJSON, Globs & CDC (`queryflow-connectors`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-connectors</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/connectors">queryflow-cr/connectors</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>compress-cr/zstd</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-connectors/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-connectors`
+- **Repo:** [queryflow-cr/connectors](https://github.com/queryflow-cr/connectors)
+- **Depends on:** `queryflow-engine`, `compress-cr/zstd`
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-connectors/)
 
 **What this adds:** Compressed and tailing NDJSON ingestion, multi-file directory/glob scanning with Hive `key=value/` partition pruning (`ListingTable`), Debezium CDC changelog decoding, and HTTP SSE / WebSocket streaming sources.
 
@@ -21,7 +19,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-connectors"
 ```
 
@@ -51,9 +49,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +-------+-------+
 | kind  | total |
 +-------+-------+

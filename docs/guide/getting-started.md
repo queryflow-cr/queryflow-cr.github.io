@@ -7,13 +7,13 @@ This guide takes you from zero to a working Crystal program that queries in-memo
 - **Crystal `>= 1.22.0`**
 - **Native libraries for `queryflow-engine`:** `libzstd`, `libssl` (OpenSSL), and `pkg-config`
 
-::: tip macOS (Homebrew)
+:::tip[macOS (Homebrew)]
 ```bash
 brew install zstd openssl@3 pkg-config
 ```
 :::
 
-::: tip Ubuntu / Debian
+:::tip[Ubuntu / Debian]
 ```bash
 sudo apt-get install -y libzstd-dev libssl-dev pkg-config
 ```
@@ -41,7 +41,7 @@ Then install dependencies:
 shards install
 ```
 
-::: info Why these two shards?
+:::info[Why these two shards?]
 `queryflow-engine` provides SQL, DataFrames, file readers, and streaming execution. `queryflow-functions` adds standard SQL scalar functions such as `UPPER`, `LOWER`, `DATE_TRUNC`, `SHA256`, and JSON helpers. If you want to explore the entire ecosystem in one install instead, see [Choosing Shards](/guide/choosing-shards).
 :::
 
@@ -80,9 +80,7 @@ Run it:
 crystal run app.cr
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +--------+---------+--------+
 | region | revenue | orders |
 +--------+---------+--------+
@@ -98,10 +96,10 @@ What just happened:
 3. **`session.register`** turns named Crystal arrays into a columnar table named `"sales"`.
 4. **`sql_df(...).show`** plans, optimizes, and executes the SQL query, then formats the result as an ASCII table.
 
-::: tip Column names `name` or `schema`
+:::tip[Column names `name` or `schema`]
 Because `session.register` itself takes `name` and optional `schema` parameters, pass columns as an explicit `NamedTuple` whenever your table has a column named `name` or `schema`:
 
-```crystal
+```crystal skip
 session.register("users", {name: ["Alice", "Bob"], score: [95, 88]})
 ```
 :::
@@ -110,7 +108,7 @@ session.register("users", {name: ["Alice", "Bob"], score: [95, 88]})
 
 Now create a small `sales.csv` file in the same directory:
 
-```csv
+```text title="sales.csv"
 region,amount
 east,10.0
 west,25.0
@@ -176,9 +174,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 NORTH: $40.0 (1 orders)
 EAST: $25.0 (2 orders)
 WEST: $25.0 (1 orders)

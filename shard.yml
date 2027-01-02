@@ -1,0 +1,152 @@
+# The website documents and runs these shards. shard.lock says which commits; a
+# workflow updates it every day.
+name: queryflow-website
+version: 0.1.0
+
+crystal: '>= 1.22.0'
+
+dependencies:
+  doctopus:
+    github: Qard/doctopus
+    branch: main
+
+  queryflow-engine:
+    github: queryflow-cr/engine
+    branch: main
+  queryflow-functions:
+    github: queryflow-cr/functions
+    branch: main
+  queryflow-common:
+    github: queryflow-cr/common
+    branch: main
+  queryflow:
+    github: queryflow-cr/queryflow
+    branch: main
+  queryflow-lsm:
+    github: queryflow-cr/lsm
+    branch: main
+  queryflow-tiered-storage:
+    github: queryflow-cr/tiered-storage
+    branch: main
+  queryflow-bloom:
+    github: queryflow-cr/bloom
+    branch: main
+  queryflow-vector:
+    github: queryflow-cr/vector
+    branch: main
+  queryflow-search:
+    github: queryflow-cr/search
+    branch: main
+  queryflow-geo:
+    github: queryflow-cr/geo
+    branch: main
+  queryflow-connectors:
+    github: queryflow-cr/connectors
+    branch: main
+  queryflow-kafka:
+    github: queryflow-cr/kafka
+    branch: main
+  queryflow-nats:
+    github: queryflow-cr/nats
+    branch: main
+  queryflow-db-federation:
+    github: queryflow-cr/db-federation
+    branch: main
+  queryflow-otel:
+    github: queryflow-cr/otel
+    branch: main
+  queryflow-pg:
+    github: queryflow-cr/pg
+    branch: main
+  queryflow-http-api:
+    github: queryflow-cr/http-api
+    branch: main
+  queryflow-live-flight:
+    github: queryflow-cr/live-flight
+    branch: main
+  queryflow-promql:
+    github: queryflow-cr/promql
+    branch: main
+  queryflow-substrait:
+    github: queryflow-cr/substrait
+    branch: main
+  queryflow-cluster:
+    github: queryflow-cr/cluster
+    branch: main
+  queryflow-distributed:
+    github: queryflow-cr/distributed
+    branch: main
+  queryflow-metrics:
+    github: queryflow-cr/metrics
+    branch: main
+  queryflow-tracing:
+    github: queryflow-cr/tracing
+    branch: main
+  queryflow-cli:
+    github: queryflow-cr/cli
+    branch: main
+
+  arrow:
+    github: arrow-cr/arrow
+  arrow-buffer:
+    github: arrow-cr/arrow-buffer
+  arrow-schema:
+    github: arrow-cr/arrow-schema
+  arrow-array:
+    github: arrow-cr/arrow-array
+  arrow-arith:
+    github: arrow-cr/arrow-arith
+  arrow-cast:
+    github: arrow-cr/arrow-cast
+  arrow-ord:
+    github: arrow-cr/arrow-ord
+  arrow-select:
+    github: arrow-cr/arrow-select
+  arrow-predicate:
+    github: arrow-cr/arrow-predicate
+  arrow-row:
+    github: arrow-cr/arrow-row
+  arrow-stats:
+    github: arrow-cr/arrow-stats
+  arrow-ffi:
+    github: arrow-cr/arrow-ffi
+  arrow-ipc:
+    github: arrow-cr/arrow-ipc
+  arrow-file:
+    github: arrow-cr/arrow-file
+  arrow-dataset:
+    github: arrow-cr/arrow-dataset
+  arrow-parquet:
+    github: arrow-cr/arrow-parquet
+  arrow-vortex:
+    github: arrow-cr/arrow-vortex
+  arrow-avro:
+    github: arrow-cr/arrow-avro
+  arrow-orc:
+    github: arrow-cr/arrow-orc
+  arrow-variant:
+    github: arrow-cr/arrow-variant
+  arrow-delta:
+    github: arrow-cr/arrow-delta
+  arrow-iceberg:
+    github: arrow-cr/arrow-iceberg
+  arrow-ducklake:
+    github: arrow-cr/arrow-ducklake
+  arrow-flight:
+    github: arrow-cr/arrow-flight
+  arrow-flight-sql:
+    github: arrow-cr/arrow-flight-sql
+  arrow-adbc:
+    github: arrow-cr/arrow-adbc
+
+  object-store:
+    github: object-store-cr/object-store
+  object-store-s3:
+    github: object-store-cr/object-store-s3
+  object-store-gcs:
+    github: object-store-cr/object-store-gcs
+  object-store-azure:
+    github: object-store-cr/object-store-azure
+
+  sql-parser:
+    github: sql-parser-cr/sql-parser
