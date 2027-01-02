@@ -4,7 +4,7 @@
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-engine</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/engine">queryflow-cr/engine</a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-engine">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-engine/">Symbol Reference →</a></div>
 </div>
 
 `queryflow-engine` is the core shard of QueryFlow. It provides `QueryFlow::Session`, the SQL planner and optimizer, the fluent `DataFrame` API, native file and lakehouse readers, typed row decoding, and unified batch + streaming execution.

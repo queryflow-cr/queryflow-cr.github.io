@@ -4,7 +4,7 @@
   <div class="qf-meta-item"><strong>Provided by:</strong> <code>queryflow</code> (umbrella)</div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/queryflow">queryflow-cr/queryflow</a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Exposes any `QueryFlow::Session` through the standard **Arrow Database Connectivity (ADBC) 1.1.0** driver interface, and lets QueryFlow federate queries against external ADBC drivers with SQL predicate pushdown.

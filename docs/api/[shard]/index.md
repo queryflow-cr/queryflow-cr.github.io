@@ -10,4 +10,4 @@ import { useData } from 'vitepress'
 const { params } = useData()
 </script>
 
-<ApiBrowser :shard="params.shard" />
+<ApiShardIndex :shard-data="params.shardData" />

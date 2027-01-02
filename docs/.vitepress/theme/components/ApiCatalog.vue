@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
 
 interface ShardEntry {
@@ -15,14 +15,13 @@ interface ShardEntry {
 }
 
 interface Manifest {
-  generated_at: string
   ref: string
-  totals: { shards: number; types: number; methods: number; constants: number; bytes: number }
+  totals: { shards: number; types: number; methods: number; constants: number }
   shards: ShardEntry[]
 }
 
-const manifest = ref<Manifest | null>(null)
-const error = ref<string | null>(null)
+const props = defineProps<{ manifest: Manifest }>()
+
 const query = ref('')
 const activeGroup = ref('All')
 
@@ -35,20 +34,9 @@ const groups = [
   'Foundation: SQL Parser',
 ]
 
-onMounted(async () => {
-  try {
-    const res = await fetch(withBase('/api-data/manifest.json'))
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    manifest.value = await res.json()
-  } catch (err) {
-    error.value = err instanceof Error ? err.message : String(err)
-  }
-})
-
 const filtered = computed(() => {
-  if (!manifest.value) return []
   const q = query.value.trim().toLowerCase()
-  return manifest.value.shards.filter((s) => {
+  return props.manifest.shards.filter((s) => {
     if (activeGroup.value !== 'All' && s.group !== activeGroup.value) return false
     if (!q) return true
     return (
@@ -74,7 +62,7 @@ const grouped = computed(() => {
 
 <template>
   <div class="qf-api-catalog">
-    <div v-if="manifest" class="qf-api-hero-stats">
+    <div class="qf-api-hero-stats">
       <span><strong>{{ manifest.totals.shards }}</strong> shards</span>
       <span>·</span>
       <span><strong>{{ manifest.totals.types.toLocaleString() }}</strong> types</span>
@@ -106,13 +94,7 @@ const grouped = computed(() => {
       </div>
     </div>
 
-    <div v-if="error" class="qf-api-empty">
-      Failed to load API manifest: {{ error }}
-    </div>
-    <div v-else-if="!manifest" class="qf-api-empty">
-      Loading API catalog…
-    </div>
-    <div v-else-if="grouped.length === 0" class="qf-api-empty">
+    <div v-if="grouped.length === 0" class="qf-api-empty">
       No shards match <code>{{ query }}</code>.
     </div>
 
@@ -123,7 +105,7 @@ const grouped = computed(() => {
           v-for="s in items"
           :key="s.shard"
           class="qf-card qf-api-shard-card"
-          :href="withBase(`/api/${s.shard}`)"
+          :href="withBase(`/api/${s.shard}/`)"
         >
           <div class="qf-api-shard-head">
             <span class="qf-card-title">{{ s.shard }}</span>

@@ -4,7 +4,7 @@
   <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow</code></div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/queryflow">queryflow-cr/queryflow</a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow/">Symbol Reference →</a></div>
 </div>
 
 The `queryflow` umbrella shard bundles all 25 QueryFlow shards, Arrow formats, cloud object stores, and SQL parser behind a single `require "queryflow"`.

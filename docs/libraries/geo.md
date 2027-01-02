@@ -5,7 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/geo">queryflow-cr/geo</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <a href="https://github.com/algo-cr/geo"><code>algo-cr/geo</code></a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-geo">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-geo/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** OGC geospatial geometry primitives, WKT/WKB/GeoJSON codecs, Geohash encoding, a generic `RTree(T)` spatial index, and **33 vectorized `ST_*` SQL UDFs**.

@@ -4,7 +4,7 @@
   <div class="qf-meta-item"><strong>Provided by:</strong> <code>queryflow</code> (umbrella)</div>
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/queryflow">queryflow-cr/queryflow</a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Exposes a `QueryFlow::Session` over gRPC using Apache Arrow Flight and Arrow Flight SQL for zero-copy columnar streaming to Python (`pyarrow.flight`), DuckDB, JDBC/ODBC Flight SQL drivers, and BI tools.

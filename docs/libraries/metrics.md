@@ -5,7 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/metrics">queryflow-cr/metrics</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-metrics">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-metrics/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Three production operations toolkits in one shard:

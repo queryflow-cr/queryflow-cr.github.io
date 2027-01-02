@@ -5,7 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/cli">queryflow-cr/cli</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-functions</code>, <code>queryflow-connectors</code>, <code>queryflow-metrics</code>, <code>object-store-{s3,gcs,azure}</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-cli">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-cli/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** A standalone interactive SQL REPL (`queryflow` executable, Crystal's counterpart to `datafusion-cli`) and an embeddable multi-format `TableFormatter` (Unicode tables, Markdown, CSV, TSV, JSON/NDJSON, expanded records, and live `MaterializedView` rendering).

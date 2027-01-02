@@ -1,37 +1,90 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import { API_DATA_DIR, buildSlugMap, readManifest, readShardDoc } from './api-helpers'
 
-function buildApiSidebar(): DefaultTheme.SidebarItem[] {
-  const manifestPath = path.resolve(__dirname, '../public/api-data/manifest.json')
+function buildApiSidebars(): Record<string, DefaultTheme.SidebarItem[]> {
+  const manifestPath = path.join(API_DATA_DIR, 'manifest.json')
   if (!fs.existsSync(manifestPath)) {
-    return [{ text: 'API Reference', items: [{ text: 'All Shards', link: '/api/' }] }]
+    return {
+      '/api/': [{ text: 'API Reference', items: [{ text: 'All Shards', link: '/api/' }] }],
+    }
   }
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as {
-    shards: { shard: string; group: string }[]
-  }
+
+  const manifest = readManifest()
+  const result: Record<string, DefaultTheme.SidebarItem[]> = {}
+
+  // Catalog sidebar at /api/
   const groups = new Map<string, DefaultTheme.SidebarItem[]>()
   for (const s of manifest.shards) {
     const list = groups.get(s.group) ?? []
-    list.push({ text: s.shard, link: `/api/${s.shard}` })
+    list.push({ text: s.shard, link: `/api/${s.shard}/` })
     groups.set(s.group, list)
   }
 
-  const sidebar: DefaultTheme.SidebarItem[] = [
+  const catalogSidebar: DefaultTheme.SidebarItem[] = [
     {
       text: 'API Reference',
-      items: [{ text: 'All 56 Shards', link: '/api/' }],
+      items: [{ text: `All ${manifest.shards.length} Shards`, link: '/api/' }],
     },
   ]
-
   for (const [groupName, items] of groups.entries()) {
-    sidebar.push({
+    catalogSidebar.push({
       text: groupName,
       collapsed: groupName !== 'QueryFlow Core',
       items,
     })
   }
-  return sidebar
+  result['/api/'] = catalogSidebar
+
+  // Per-shard scoped sidebars at /api/<shard>/
+  for (const entry of manifest.shards) {
+    const doc = readShardDoc(entry.shard)
+    const slugMap = buildSlugMap(doc.types)
+
+    // Group types by top-level or 2-segment namespace when a shard is large
+    const useSubgroups = doc.types.length > 35
+    const byNs = new Map<string, DefaultTheme.SidebarItem[]>()
+
+    for (const t of doc.types) {
+      const slug = slugMap.get(t.id)!
+      const parts = t.id.split('::')
+      const nsKey = useSubgroups
+        ? parts.length >= 3
+          ? `${parts[0]}::${parts[1]}`
+          : parts[0]
+        : 'Types'
+      const label = useSubgroups && parts.length >= 3 ? parts.slice(2).join('::') : t.id
+      const list = byNs.get(nsKey) ?? []
+      list.push({ text: label, link: `/api/${doc.shard}/${slug}` })
+      byNs.set(nsKey, list)
+    }
+
+    const navItems: DefaultTheme.SidebarItem[] = [
+      { text: '← All Shards', link: '/api/' },
+      { text: `${doc.shard} Overview`, link: `/api/${doc.shard}/` },
+    ]
+    if (doc.guide) {
+      navItems.push({ text: 'Guide & Examples', link: doc.guide })
+    }
+
+    const shardSidebar: DefaultTheme.SidebarItem[] = [
+      { text: doc.shard, items: navItems },
+    ]
+
+    const nsEntries = Array.from(byNs.entries()).sort((a, b) => a[0].localeCompare(b[0]))
+    for (const [ns, items] of nsEntries) {
+      shardSidebar.push({
+        text: ns,
+        collapsed: useSubgroups && nsEntries.length > 3,
+        items,
+      })
+    }
+
+    result[`/api/${doc.shard}/`] = shardSidebar
+  }
+
+  return result
 }
 
 export default defineConfig({
@@ -208,7 +261,7 @@ export default defineConfig({
         },
       ],
 
-      '/api/': buildApiSidebar(),
+      ...buildApiSidebars(),
     },
 
     socialLinks: [
@@ -217,6 +270,20 @@ export default defineConfig({
 
     search: {
       provider: 'local',
+      options: {
+        miniSearch: {
+          searchOptions: {
+            boostDocument(documentId) {
+              if (documentId.startsWith('/guide/')) return 3.0
+              if (documentId.startsWith('/streaming/')) return 2.5
+              if (documentId.startsWith('/core/')) return 2.0
+              if (documentId.startsWith('/libraries/')) return 1.5
+              if (documentId.startsWith('/api/')) return 0.3
+              return 1.0
+            },
+          },
+        },
+      },
     },
 
     outline: {

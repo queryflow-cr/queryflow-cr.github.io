@@ -628,12 +628,14 @@
   gap: 0.6rem;
 }
 
-.qf-api-type-title-row h2 {
+.qf-api-type-title-row h2,
+.qf-api-type-h1 {
   margin: 0 !important;
   border-top: none !important;
   padding-top: 0 !important;
   font-family: var(--vp-font-family-mono);
-  font-size: 1.35rem !important;
+  font-size: 1.5rem !important;
+  line-height: 1.25 !important;
   word-break: break-word;
 }
 

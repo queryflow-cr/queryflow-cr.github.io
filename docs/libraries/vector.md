@@ -5,7 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/vector">queryflow-cr/vector</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>algo-cr/vector-distance</code>, <code>algo-cr/hnsw</code>, <code>algo-cr/ivf</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-vector">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-vector/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Pure-Crystal exact and approximate nearest-neighbor (ANN) vector indexes (HNSW, Flat, SQ8, IVF-Flat, IVF-PQ), SQL-queryable `VectorSearchTable`, and 9 vectorized SQL distance/normalization UDFs.

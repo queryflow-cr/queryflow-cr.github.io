@@ -5,7 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/kafka">queryflow-cr/kafka</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-connectors</code>, <a href="https://github.com/Qard/kafka.cr"><code>Qard/kafka.cr</code></a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code> (no <code>librdkafka</code>)</div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-kafka">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-kafka/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** Pure-Crystal Apache Kafka / Redpanda source tables (`KafkaSourceTable`) and streaming sinks (`KafkaSink`) with no `librdkafka` C library dependency.

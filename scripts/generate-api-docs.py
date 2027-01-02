@@ -264,7 +264,7 @@ def build_crystal_path(roots: list[str], extra_libs: list[str], env: dict) -> st
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate per-shard Crystal API JSON docs.")
-    parser.add_argument("--out", default="docs/public/api-data", help="Output directory")
+    parser.add_argument("--out", default="docs/.api-data", help="Output directory")
     parser.add_argument(
         "--roots",
         nargs="+",

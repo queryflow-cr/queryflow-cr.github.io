@@ -5,7 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/promql">queryflow-cr/promql</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-functions</code>, <a href="https://github.com/Qard/promql.cr"><code>Qard/promql.cr</code></a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-promql">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-promql/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** A complete **PromQL** parser, relational `LogicalPlanner` / `ExecutionPlan`, vectorized O(S + T) sliding-window evaluator, and drop-in Prometheus/Grafana HTTP API handler over any QueryFlow metrics table.

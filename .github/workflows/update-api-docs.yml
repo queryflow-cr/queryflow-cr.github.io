@@ -50,10 +50,12 @@ jobs:
           python3 scripts/generate-api-docs.py \
             --roots /tmp/qf-api-src/lib \
             --extra-lib /tmp/qf-api-src/lib \
-            --out docs/public/api-data \
+            --out docs/.api-data \
             --workers 4
 
       - name: Verify VitePress build and internal links
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
         run: |
           npm ci
           npm run docs:build
@@ -63,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/public/api-data
+          git add docs/.api-data
           if ! git diff --cached --quiet; then
             git commit -m "Refresh generated Crystal API reference data"
             git push

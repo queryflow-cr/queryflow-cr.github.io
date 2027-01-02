@@ -5,7 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/functions">queryflow-cr/functions</a></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>arrow-variant</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-functions">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-functions/">Symbol Reference →</a></div>
 </div>
 
 `queryflow-functions` adds QueryFlow's standard library of 170+ vectorized SQL functions—strings, math, dates and times, JSON, nested collections, hashing, binary Variant, observability/time-series helpers—plus streaming approximate sketches (`HyperLogLog` and `TDigest`).

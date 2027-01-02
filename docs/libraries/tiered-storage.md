@@ -5,7 +5,7 @@
   <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/tiered-storage">queryflow-cr/tiered-storage</a></div>
   <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-bloom</code>, <code>queryflow-search</code>, <code>arrow-parquet</code>, <code>arrow-vortex</code>, <code>lru-cache</code></div>
   <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-tiered-storage">Symbol Reference →</a></div>
+  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-tiered-storage/">Symbol Reference →</a></div>
 </div>
 
 **What this adds:** A hot/cold columnar storage engine that keeps recent rows queryable in memory while flushing older batches to immutable cold Parquet or Vortex files on local disk or cloud object storage—with co-located Bloom, trigram, and full-text skip indexes.
