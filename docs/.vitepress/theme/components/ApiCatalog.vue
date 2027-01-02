@@ -82,7 +82,6 @@ const grouped = computed(() => {
       <span><strong>{{ manifest.totals.methods.toLocaleString() }}</strong> methods &amp; macros</span>
       <span>·</span>
       <span><strong>{{ manifest.totals.constants.toLocaleString() }}</strong> constants</span>
-      <span class="qf-api-gen-note">Generated from <code>crystal docs --format=json</code> ({{ manifest.ref }})</span>
     </div>
 
     <div class="qf-api-controls">

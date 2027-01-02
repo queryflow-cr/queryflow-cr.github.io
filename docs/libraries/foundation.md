@@ -2,7 +2,7 @@
 
 Ordinary QueryFlow applications receive the required foundation shards transitively through `queryflow-engine`—you do not need to install them manually unless you are configuring a specific cloud object-storage backend (`object-store-s3`, `object-store-gcs`, `object-store-azure`) or using the Arrow / SQL parser APIs directly.
 
-You can browse complete generated Crystal API docs for every foundation shard in the [API Reference](/api/).
+You can browse the complete Crystal API reference for every foundation shard in the [API Reference](/api/).
 
 ## Apache Arrow Columnar Stack (`arrow-cr`)
 

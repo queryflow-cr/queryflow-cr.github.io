@@ -134,7 +134,7 @@ export default defineConfig({
           ],
         },
         {
-          text: 'Generated Crystal API',
+          text: 'API Reference',
           items: [
             { text: 'Browse All 56 Shards →', link: '/api/' },
           ],
