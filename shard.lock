@@ -254,7 +254,7 @@ shards:
 
   queryflow-engine:
     git: https://github.com/queryflow-cr/engine.git
-    version: 0.1.0+git.commit.e99fcae78ce5adec57b9dedbc658fcba0075a4af
+    version: 0.1.0+git.commit.ab7b6707b26953516780c28e1da6ccff50ab7c6a
 
   queryflow-functions:
     git: https://github.com/queryflow-cr/functions.git

@@ -107,12 +107,10 @@ jobs:
           restore-keys: |
             examples-${{ matrix.part }}-${{ runner.os }}-${{ hashFiles('shard.lock') }}-
             examples-${{ matrix.part }}-${{ runner.os }}-
-      # Crystal uses mold if there is one. GNU's linker makes versions of the "@" in
-      # the names of Crystal's methods, and large programs then don't start.
-      - name: Install libraries and a linker
+      - name: Install libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libzstd-dev libssl-dev libsqlite3-dev pkg-config mold
+          sudo apt-get install -y --no-install-recommends libzstd-dev libssl-dev libsqlite3-dev pkg-config
       - run: shards install --frozen
       - name: Run the programs in the guides
         run: |
