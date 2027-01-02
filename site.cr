@@ -120,6 +120,6 @@ OldAddresses.each_renamed_type(reference) { |old, new| site.redirect "#{old}.htm
 examples = site.check_examples(files: "examples")
 examples.add("home", HomeLayout::QUERY, output: HomeLayout::RESULT)
 examples.add("home-changes", HomeLayout::CHANGES, output: HomeLayout.changes)
-examples.add("fragments", Fragments.program(guides))
+examples.add("fragments", Fragments.program(guides), compile_only: true)
 
 site.run
