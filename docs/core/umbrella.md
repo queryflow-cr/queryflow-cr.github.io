@@ -1,17 +1,15 @@
 # Full Distribution (`queryflow`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/queryflow">queryflow-cr/queryflow</a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>libsqlite3</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow`
+- **Repo:** [queryflow-cr/queryflow](https://github.com/queryflow-cr/queryflow)
+- **Native deps:** `libzstd`, `libssl`, `libsqlite3`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow/)
 
-The `queryflow` umbrella shard bundles all 25 QueryFlow shards, Arrow formats, cloud object stores, and SQL parser behind a single `require "queryflow"`.
+The `queryflow` umbrella shard bundles all other QueryFlow shards, Arrow formats, cloud object stores, and SQL parser behind a single `require "queryflow"`.
 
 ## When to Use the Umbrella vs. Individual Shards
 
-- **Start with [`queryflow-engine`](/guide/getting-started) (+ `queryflow-functions`)** for most applications—it compiles ~40% faster, produces a smaller binary, and avoids pulling in `libsqlite3` and unused protocol/connector shards.
+- **Start with [`queryflow-engine`](/guide/getting-started) (+ `queryflow-functions`)** for most applications—it compiles faster, produces a smaller binary, and avoids pulling in `libsqlite3` and unused protocol/connector shards.
 - **Choose the `queryflow` umbrella** when you want:
   1. **Automatic SQL external format & `COPY TO` registration** (`CREATE EXTERNAL TABLE ... STORED AS PARQUET|VORTEX|AVRO|ORC` and `COPY ... TO ... STORED AS ...`) on every `Session`.
   2. **Embedded [ADBC 1.1.0 driver & federation](/core/adbc)** (`QueryFlow::ADBC::*`).
@@ -27,7 +25,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow"
 ```
 

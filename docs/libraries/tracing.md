@@ -1,12 +1,10 @@
 # Execution Plan Tracing & Profiling (`queryflow-tracing`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-tracing</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/tracing">queryflow-cr/tracing</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-common</code>, <code>queryflow-engine</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-tracing/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-tracing`
+- **Repo:** [queryflow-cr/tracing](https://github.com/queryflow-cr/tracing)
+- **Depends on:** `queryflow-common`, `queryflow-engine`
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-tracing/)
 
 **What this adds:** Per-operator and per-partition `ExecutionPlan` instrumentation that emits OpenTelemetry spans and exports visual query profiles—`EXPLAIN ANALYZE`, Graphviz DOT, Mermaid flowcharts, Chrome Trace / Perfetto JSON, and folded flamegraphs.
 
@@ -23,7 +21,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-tracing"
 ```
 

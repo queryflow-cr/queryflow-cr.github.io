@@ -1,12 +1,10 @@
 # Bloom Filters & Secondary Indexes (`queryflow-bloom`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-bloom</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/bloom">queryflow-cr/bloom</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>arrow-parquet</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-bloom/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-bloom`
+- **Repo:** [queryflow-cr/bloom](https://github.com/queryflow-cr/bloom)
+- **Depends on:** `queryflow-engine`, `arrow-parquet`
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-bloom/)
 
 **What this adds:** Parquet-compatible **Split-Block Bloom Filters (SBBF)**, dynamic runtime join predicate pushdown (`BloomPushdownRule`), and pluggable secondary indexes (`ZoneMapIndex`, `BloomIndex`, `BitmapIndex`) that skip non-matching batches before decoding or hashing.
 
@@ -21,7 +19,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-bloom"
 ```
 
@@ -52,9 +50,7 @@ QueryFlow::Bloom::IndexedTableProvider.open(batch.schema, [batch]) do |indexed|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +----+---------+
 | id | region  |
 +----+---------+

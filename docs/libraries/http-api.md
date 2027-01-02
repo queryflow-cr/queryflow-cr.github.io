@@ -1,12 +1,10 @@
 # HTTP, SSE & WebSocket API (`queryflow-http-api`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-http-api</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/http-api">queryflow-cr/http-api</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-metrics</code>, <code>queryflow-connectors</code>, <code>queryflow-otel</code>, <code>arrow-ipc</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-http-api/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-http-api`
+- **Repo:** [queryflow-cr/http-api](https://github.com/queryflow-cr/http-api)
+- **Depends on:** `queryflow-engine`, `queryflow-metrics`, `queryflow-connectors`, `queryflow-otel`, `arrow-ipc`
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-http-api/)
 
 **What this adds:** Exposes a `QueryFlow::Session` over HTTP, Server-Sent Events (SSE), and WebSockets with content negotiation for JSON, NDJSON, CSV, and Arrow IPC—plus `/metrics` and PromQL endpoints.
 
@@ -23,7 +21,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-http-api"
 ```
 
@@ -70,9 +68,9 @@ For a long-running service you query with `curl`, bind a fixed port (e.g. `port:
 | `GET /health` & `GET /metrics` | Health checks and Prometheus metrics via `QueryFlow::Metrics::QueryRegistry`. |
 | `/api/v1/{query,query_range,labels,series,write}` | PromQL query endpoints and Prometheus Remote-Write ingestion. |
 
-::: note Optional Remote-Write prerequisite
+<Note title="Optional Remote-Write prerequisite">
 `POST /api/v1/write` returns **HTTP 503** unless the server is constructed with an `OtelIngestHub` (from [`queryflow-otel`](/libraries/otel)).
-:::
+</Note>
 
 ## Security & Governance
 

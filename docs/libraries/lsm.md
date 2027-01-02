@@ -1,12 +1,10 @@
 # LSM Storage (`queryflow-lsm`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-lsm</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/lsm">queryflow-cr/lsm</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <a href="https://github.com/algo-cr/lsm"><code>algo-cr/lsm</code></a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-lsm/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-lsm`
+- **Repo:** [queryflow-cr/lsm](https://github.com/queryflow-cr/lsm)
+- **Depends on:** `queryflow-engine`, [`algo-cr/lsm`](https://github.com/algo-cr/lsm)
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-lsm/)
 
 **What this adds:** An embedded pure-Crystal Write-Ahead Log (WAL) and Log-Structured Merge-Tree (LSM) storage engine integrated with QueryFlow SQL (`LsmTable`) and durable streaming operator checkpoints (`LsmStateStore`).
 
@@ -23,7 +21,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-lsm"
 ```
 
@@ -52,9 +50,7 @@ QueryFlow::LSM::LsmTable.open("/tmp/queryflow-lsm-table", schema, primary_key: "
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +----+-------+
 | id | name  |
 +----+-------+

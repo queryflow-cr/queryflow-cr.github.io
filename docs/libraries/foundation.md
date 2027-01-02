@@ -27,7 +27,7 @@ You can browse the complete Crystal API reference for every foundation shard in 
 
 ## Cloud Object Storage (`object-store-cr`)
 
-All QueryFlow file readers, lakehouses, and [`queryflow-tiered-storage`](/libraries/tiered-storage) read and write through `ObjectStore::ObjectStore` (also aliased as `QueryFlow::IOStore`):
+All QueryFlow file readers, lakehouses, and [`queryflow-tiered-storage`](/libraries/tiered-storage) read and write through the `ObjectStore` interface (also available as `QueryFlow::IOStore::ObjectStore`):
 
 - [`object-store-cr/object-store`](https://github.com/object-store-cr/object-store) ([API →](/api/object-store/)) — Core trait + local filesystem, in-memory, and HTTP stores (included with `queryflow-engine`)
 - [`object-store-cr/object-store-s3`](https://github.com/object-store-cr/object-store-s3) ([API →](/api/object-store-s3/)) — Amazon S3 & S3-compatible stores (MinIO, R2, Tigris)
@@ -46,7 +46,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-engine"
 require "object-store-s3"
 
@@ -59,10 +59,10 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-::: note Bucket-specific store vs. multi-bucket URI routing
+<Note title="Bucket-specific store vs. multi-bucket URI routing">
 - A single `ObjectStore::S3ObjectStore.new(bucket: "my-lakehouse", ...)` already targets that bucket; the registry forwards everything after `s3://` as the object key. Passing `s3://my-lakehouse/events/2026.parquet` to a bucket-bound store would double the bucket prefix.
 - If you want conventional multi-bucket `s3://<bucket>/<key>` URIs routed dynamically across buckets, see [`queryflow-cli`](/libraries/cli)'s S3 URI router or register a separate scheme per bucket.
-:::
+</Note>
 
 ## SQL Parser (`sql-parser-cr`)
 

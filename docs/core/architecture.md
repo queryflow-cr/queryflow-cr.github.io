@@ -54,7 +54,9 @@ The physical optimizer validates streaming invariants and inserts data movement 
 
 Every `ExecutionPlan#execute(partition, context)` returns a `RecordBatchStream` emitting `StreamMessage`:
 
-```crystal
+```crystal check
+require "queryflow-engine"
+
 alias StreamMessage =
   Arrow::RecordBatch |
   QueryFlow::Watermark |

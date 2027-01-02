@@ -34,163 +34,45 @@ Only add an extension shard when your application needs a specific storage engin
 
 ## Ecosystem Map
 
-<div class="qf-arch">
-  <div class="qf-layer">
-    <div class="qf-layer-label">Servers, Protocols &amp; Languages</div>
-    <div class="qf-chips">
-      <a class="qf-chip" href="/libraries/pg">PostgreSQL Wire v3</a>
-      <a class="qf-chip" href="/core/flight-sql">Arrow Flight &amp; Flight SQL</a>
-      <a class="qf-chip" href="/core/adbc">ADBC 1.1.0</a>
-      <a class="qf-chip" href="/libraries/http-api">HTTP / SSE / WebSocket</a>
-      <a class="qf-chip" href="/libraries/live-flight">Live Flight</a>
-      <a class="qf-chip" href="/libraries/promql">PromQL Engine</a>
-      <a class="qf-chip" href="/libraries/substrait">Substrait Plans</a>
-    </div>
-  </div>
-  <div class="qf-layer">
-    <div class="qf-layer-label">Connectors &amp; Federation</div>
-    <div class="qf-chips">
-      <a class="qf-chip" href="/libraries/connectors">NDJSON, Globs &amp; Debezium CDC</a>
-      <a class="qf-chip" href="/libraries/kafka">Kafka &amp; Redpanda</a>
-      <a class="qf-chip" href="/libraries/nats">NATS &amp; JetStream</a>
-      <a class="qf-chip" href="/libraries/db-federation">SQLite &amp; Postgres Federation</a>
-      <a class="qf-chip" href="/libraries/otel">OpenTelemetry OTLP</a>
-    </div>
-  </div>
-  <div class="qf-layer">
-    <div class="qf-layer-label">Storage &amp; Indexing</div>
-    <div class="qf-chips">
-      <a class="qf-chip" href="/libraries/lsm">LSM Storage</a>
-      <a class="qf-chip" href="/libraries/tiered-storage">Tiered Storage</a>
-      <a class="qf-chip" href="/libraries/bloom">Bloom Filters</a>
-      <a class="qf-chip" href="/libraries/vector">Vector Search &amp; HNSW</a>
-      <a class="qf-chip" href="/libraries/search">Full-Text Search &amp; BM25</a>
-      <a class="qf-chip" href="/libraries/geo">Geospatial &amp; R-Tree</a>
-    </div>
-  </div>
-  <div class="qf-layer">
-    <div class="qf-layer-label">Clustering, Observability &amp; Tooling</div>
-    <div class="qf-chips">
-      <a class="qf-chip" href="/libraries/cluster">SWIM Cluster</a>
-      <a class="qf-chip" href="/libraries/distributed">Distributed Execution</a>
-      <a class="qf-chip" href="/libraries/metrics">Metrics, Catalog &amp; Governance</a>
-      <a class="qf-chip" href="/libraries/tracing">Plan Tracing</a>
-      <a class="qf-chip" href="/libraries/cli">SQL CLI &amp; REPL</a>
-    </div>
-  </div>
-  <div class="qf-layer">
-    <div class="qf-layer-label">Foundation</div>
-    <div class="qf-chips">
-      <a class="qf-chip" href="/core/engine">queryflow-engine</a>
-      <a class="qf-chip" href="/core/functions">queryflow-functions</a>
-      <a class="qf-chip" href="/core/common">queryflow-common</a>
-      <a class="qf-chip" href="/libraries/foundation">Arrow / ObjectStore / SQL Parser</a>
-    </div>
-  </div>
-</div>
+| Layer | Shards |
+|---|---|
+| **Servers, Protocols & Languages** | [PostgreSQL Wire v3](/libraries/pg), [Arrow Flight & Flight SQL](/core/flight-sql), [ADBC 1.1.0](/core/adbc), [HTTP / SSE / WebSocket](/libraries/http-api), [Live Flight](/libraries/live-flight), [PromQL Engine](/libraries/promql), [Substrait Plans](/libraries/substrait) |
+| **Connectors & Federation** | [NDJSON, Globs & Debezium CDC](/libraries/connectors), [Kafka & Redpanda](/libraries/kafka), [NATS & JetStream](/libraries/nats), [SQLite & Postgres Federation](/libraries/db-federation), [OpenTelemetry OTLP](/libraries/otel) |
+| **Storage & Indexing** | [LSM Storage](/libraries/lsm), [Tiered Storage](/libraries/tiered-storage), [Bloom Filters](/libraries/bloom), [Vector Search & HNSW](/libraries/vector), [Full-Text Search & BM25](/libraries/search), [Geospatial & R-Tree](/libraries/geo) |
+| **Clustering, Observability & Tooling** | [SWIM Cluster](/libraries/cluster), [Distributed Execution](/libraries/distributed), [Metrics, Catalog & Governance](/libraries/metrics), [Plan Tracing](/libraries/tracing), [SQL CLI & REPL](/libraries/cli) |
+| **Foundation** | [queryflow-engine](/core/engine), [queryflow-functions](/core/functions), [queryflow-common](/core/common), [Arrow / ObjectStore / SQL Parser](/libraries/foundation) |
 
 ## Storage & Indexing
 
-<div class="qf-grid">
-  <a class="qf-card" href="/libraries/lsm">
-    <div class="qf-card-title">LSM Storage</div>
-    <p class="qf-card-desc">Persist rows durably on local disk with primary-key lookups and streaming checkpoints (<code>queryflow-lsm</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/tiered-storage">
-    <div class="qf-card-title">Tiered Storage</div>
-    <p class="qf-card-desc">Keep recent rows in memory and flush older data to cold Parquet or Vortex files with skip indexes (<code>queryflow-tiered-storage</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/bloom">
-    <div class="qf-card-title">Bloom Filters</div>
-    <p class="qf-card-desc">Skip non-matching batches and speed up joins using Split-Block Bloom, zone-map, and bitmap indexes (<code>queryflow-bloom</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/vector">
-    <div class="qf-card-title">Vector Search</div>
-    <p class="qf-card-desc">Run exact or approximate (HNSW, SQ8, IVF) nearest-neighbor search and vector distance UDFs (<code>queryflow-vector</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/search">
-    <div class="qf-card-title">Full-Text Search</div>
-    <p class="qf-card-desc">Index text collections with BM25 ranking, Lucene queries, and SQL full-text predicates (<code>queryflow-search</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/geo">
-    <div class="qf-card-title">Geospatial &amp; R-Tree</div>
-    <p class="qf-card-desc">Compute distances, containment, geohashes, and R-Tree spatial lookups with 33 <code>ST_*</code> UDFs (<code>queryflow-geo</code>).</p>
-  </a>
-</div>
+- **[LSM Storage](/libraries/lsm)**: Persist rows durably on local disk with primary-key lookups and streaming checkpoints (`queryflow-lsm`).
+- **[Tiered Storage](/libraries/tiered-storage)**: Keep recent rows in memory and flush older data to cold Parquet or Vortex files with skip indexes (`queryflow-tiered-storage`).
+- **[Bloom Filters](/libraries/bloom)**: Skip non-matching batches and speed up joins using Split-Block Bloom, zone-map, and bitmap indexes (`queryflow-bloom`).
+- **[Vector Search](/libraries/vector)**: Run exact or approximate (HNSW, SQ8, IVF) nearest-neighbor search and vector distance UDFs (`queryflow-vector`).
+- **[Full-Text Search](/libraries/search)**: Index text collections with BM25 ranking, Lucene queries, and SQL full-text predicates (`queryflow-search`).
+- **[Geospatial & R-Tree](/libraries/geo)**: Compute distances, containment, geohashes, and R-Tree spatial lookups with 33 `ST_*` UDFs (`queryflow-geo`).
 
 ## Connectors & Federation
 
-<div class="qf-grid">
-  <a class="qf-card" href="/libraries/connectors">
-    <div class="qf-card-title">NDJSON, Globs &amp; CDC</div>
-    <p class="qf-card-desc">Scan directories and Hive partitions, tail compressed NDJSON, decode Debezium CDC, and ingest SSE/WebSockets (<code>queryflow-connectors</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/kafka">
-    <div class="qf-card-title">Kafka &amp; Redpanda</div>
-    <p class="qf-card-desc">Read Kafka topics as bounded or live SQL tables and write query outputs back without <code>librdkafka</code> (<code>queryflow-kafka</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/nats">
-    <div class="qf-card-title">NATS &amp; JetStream</div>
-    <p class="qf-card-desc">Subscribe to Core NATS or JetStream subjects and publish streaming SQL outputs back (<code>queryflow-nats</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/db-federation">
-    <div class="qf-card-title">SQLite &amp; Postgres Federation</div>
-    <p class="qf-card-desc">Query existing SQLite and PostgreSQL databases with automatic SQL pushdown and join them with local data (<code>queryflow-db-federation</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/otel">
-    <div class="qf-card-title">OpenTelemetry OTLP</div>
-    <p class="qf-card-desc">Receive OTLP logs, metrics, traces, and profiles over HTTP directly into live SQL tables (<code>queryflow-otel</code>).</p>
-  </a>
-</div>
+- **[NDJSON, Globs & CDC](/libraries/connectors)**: Scan directories and Hive partitions, tail compressed NDJSON, decode Debezium CDC, and ingest SSE/WebSockets (`queryflow-connectors`).
+- **[Kafka & Redpanda](/libraries/kafka)**: Read Kafka topics as bounded or live SQL tables and write query outputs back without `librdkafka` (`queryflow-kafka`).
+- **[NATS & JetStream](/libraries/nats)**: Subscribe to Core NATS or JetStream subjects and publish streaming SQL outputs back (`queryflow-nats`).
+- **[SQLite & Postgres Federation](/libraries/db-federation)**: Query existing SQLite and PostgreSQL databases with automatic SQL pushdown and join them with local data (`queryflow-db-federation`).
+- **[OpenTelemetry OTLP](/libraries/otel)**: Receive OTLP logs, metrics, traces, and profiles over HTTP directly into live SQL tables (`queryflow-otel`).
 
 ## Servers, Protocols & Languages
 
-<div class="qf-grid">
-  <a class="qf-card" href="/libraries/pg">
-    <div class="qf-card-title">PostgreSQL Wire Server</div>
-    <p class="qf-card-desc">Let <code>psql</code>, BI tools, and standard Postgres drivers query your Crystal app over Postgres Wire v3 (<code>queryflow-pg</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/http-api">
-    <div class="qf-card-title">HTTP / SSE / WebSocket API</div>
-    <p class="qf-card-desc">Serve SQL and PromQL over HTTP with JSON, CSV, NDJSON, Arrow IPC, SSE, and WebSocket streaming (<code>queryflow-http-api</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/live-flight">
-    <div class="qf-card-title">Live Flight</div>
-    <p class="qf-card-desc">Push typed incremental updates and resumable cursors to real-time dashboards over Arrow Flight (<code>queryflow-live-flight</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/promql">
-    <div class="qf-card-title">PromQL Engine</div>
-    <p class="qf-card-desc">Parse and evaluate PromQL instant/range queries over any metrics table or expose a Grafana API (<code>queryflow-promql</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/substrait">
-    <div class="qf-card-title">Substrait Plans</div>
-    <p class="qf-card-desc">Serialize and deserialize logical query plans in the standard Substrait Protobuf format (<code>queryflow-substrait</code>).</p>
-  </a>
-</div>
+- **[PostgreSQL Wire Server](/libraries/pg)**: Let `psql`, BI tools, and standard Postgres drivers query your Crystal app over Postgres Wire v3 (`queryflow-pg`).
+- **[HTTP / SSE / WebSocket API](/libraries/http-api)**: Serve SQL and PromQL over HTTP with JSON, CSV, NDJSON, Arrow IPC, SSE, and WebSocket streaming (`queryflow-http-api`).
+- **[Live Flight](/libraries/live-flight)**: Push typed incremental updates and resumable cursors to real-time dashboards over Arrow Flight (`queryflow-live-flight`).
+- **[PromQL Engine](/libraries/promql)**: Parse and evaluate PromQL instant/range queries over any metrics table or expose a Grafana API (`queryflow-promql`).
+- **[Substrait Plans](/libraries/substrait)**: Serialize and deserialize logical query plans in the standard Substrait Protobuf format (`queryflow-substrait`).
 
 ## Clustering, Distribution & Observability
 
-<div class="qf-grid">
-  <a class="qf-card" href="/libraries/cluster">
-    <div class="qf-card-title">SWIM Cluster</div>
-    <p class="qf-card-desc">Discover peers, route shards via consistent hashing, and coordinate fencing leases over gossip (<code>queryflow-cluster</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/distributed">
-    <div class="qf-card-title">Distributed Execution</div>
-    <p class="qf-card-desc">Fan out multi-stage SQL queries across worker nodes over Arrow Flight and Substrait (<code>queryflow-distributed</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/metrics">
-    <div class="qf-card-title">Metrics, Catalog &amp; Governance</div>
-    <p class="qf-card-desc">Run <code>EXPLAIN ANALYZE</code>, inspect <code>system.*</code> tables, enforce auth/quotas, and run alert rules (<code>queryflow-metrics</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/tracing">
-    <div class="qf-card-title">Plan Tracing</div>
-    <p class="qf-card-desc">Export per-operator query profiles as Graphviz DOT, Mermaid, Perfetto/Chrome Trace, and flamegraphs (<code>queryflow-tracing</code>).</p>
-  </a>
-  <a class="qf-card" href="/libraries/cli">
-    <div class="qf-card-title">SQL CLI &amp; REPL</div>
-    <p class="qf-card-desc">Run an interactive multiline SQL shell or embed multi-format table formatting in your app (<code>queryflow-cli</code>).</p>
-  </a>
-</div>
+- **[SWIM Cluster](/libraries/cluster)**: Discover peers, route shards via consistent hashing, and coordinate fencing leases over gossip (`queryflow-cluster`).
+- **[Distributed Execution](/libraries/distributed)**: Fan out multi-stage SQL queries across worker nodes over Arrow Flight and Substrait (`queryflow-distributed`).
+- **[Metrics, Catalog & Governance](/libraries/metrics)**: Run `EXPLAIN ANALYZE`, inspect `system.*` tables, enforce auth/quotas, and run alert rules (`queryflow-metrics`).
+- **[Plan Tracing](/libraries/tracing)**: Export per-operator query profiles as Graphviz DOT, Mermaid, Perfetto/Chrome Trace, and flamegraphs (`queryflow-tracing`).
+- **[SQL CLI & REPL](/libraries/cli)**: Run an interactive multiline SQL shell or embed multi-format table formatting in your app (`queryflow-cli`).
 
 Also see [Foundation Shards](/libraries/foundation) if you need to configure cloud object-storage backends (`s3://`, `gs://`, `az://`) or use the underlying Arrow or SQL parser shards directly.

@@ -11,9 +11,9 @@ QueryFlow builds on Arrow, `sql-parser`, and `object-store`. Because each founda
 | `Arrow::Error` | Columnar type, schema, cast, arithmetic, or memory-limit errors occur | `Arrow::MemoryLimitError`, `Arrow::TypeError`, `Arrow::SchemaError`, `Arrow::CastError` |
 | `ObjectStore::Error` | Reading/writing local or cloud files fails | `ObjectStore::NotFoundError`, permission or network errors |
 
-::: warning Do not assume `rescue QueryFlow::Error` catches everything
+<Warning title="Do not assume `rescue QueryFlow::Error` catches everything">
 Although `queryflow-common` aliases `Arrow::MemoryLimitError`, `Arrow::TypeError`, `Arrow::SchemaError`, and others under `QueryFlow::*`, those aliases preserve their `Arrow::Error` inheritance. Likewise, `SqlParser::Error` and `ObjectStore::Error` do not inherit from `QueryFlow::Error`.
-:::
+</Warning>
 
 To handle all query-related failures in an API or CLI boundary, rescue all four roots explicitly:
 
@@ -43,7 +43,7 @@ end
 **Cause:** `Session#register(name, **columns)` uses `name` (and `schema`) as its own parameter names.
 **Fix:** Pass the columns as a positional `NamedTuple`:
 
-```crystal
+```crystal skip
 session.register("metrics", {name: ["cpu", "mem"], value: [0.42, 0.71]})
 ```
 

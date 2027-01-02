@@ -35,9 +35,7 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 +--------+--------+
 | region | amount |
 +--------+--------+
@@ -127,7 +125,7 @@ Execution starts only when you call an action:
 
 To inspect how QueryFlow optimizes your query before or alongside running it, print `df.explain`:
 
-```crystal
+```crystal skip
 puts session.dataframe("sales")
   .filter(QueryFlow.col("amount") > 10.0)
   .select_columns(:region, :amount)

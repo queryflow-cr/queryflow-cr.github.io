@@ -1,12 +1,10 @@
 # Tiered Storage (`queryflow-tiered-storage`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-tiered-storage</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/tiered-storage">queryflow-cr/tiered-storage</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <code>queryflow-bloom</code>, <code>queryflow-search</code>, <code>arrow-parquet</code>, <code>arrow-vortex</code>, <code>lru-cache</code></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-tiered-storage/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-tiered-storage`
+- **Repo:** [queryflow-cr/tiered-storage](https://github.com/queryflow-cr/tiered-storage)
+- **Depends on:** `queryflow-engine`, `queryflow-bloom`, `queryflow-search`, `arrow-parquet`, `arrow-vortex`, `lru-cache`
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-tiered-storage/)
 
 **What this adds:** A hot/cold columnar storage engine that keeps recent rows queryable in memory while flushing older batches to immutable cold Parquet or Vortex files on local disk or cloud object storage—with co-located Bloom, trigram, and full-text skip indexes.
 
@@ -23,7 +21,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-tiered-storage"
 ```
 
@@ -70,9 +68,7 @@ Arrow::MemoryPool.open do |pool|
 end
 ```
 
-Expected output:
-
-```text
+```text title="Output"
 Flushed 1 row(s) to cold storage
 +---------+------+
 | service | hits |
@@ -81,9 +77,9 @@ Flushed 1 row(s) to cold storage
 +---------+------+
 ```
 
-::: note Durability in production
+<Note title="Durability in production">
 The example above uses `ObjectStore::MemoryObjectStore` without a WAL for fast, clean execution. For crash durability in production, pass a persistent store (`ObjectStore::LocalObjectStore` or `ObjectStore::S3ObjectStore`) and attach an `ObjectWal` so unflushed hot-tier batches replay automatically on restart.
-:::
+</Note>
 
 ## Architecture & Advanced Capabilities
 

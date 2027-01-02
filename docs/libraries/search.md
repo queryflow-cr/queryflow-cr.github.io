@@ -1,12 +1,10 @@
 # Full-Text Search & BM25 (`queryflow-search`)
 
-<div class="qf-meta">
-  <div class="qf-meta-item"><strong>Shard:</strong> <code>queryflow-search</code></div>
-  <div class="qf-meta-item"><strong>Repo:</strong> <a href="https://github.com/queryflow-cr/search">queryflow-cr/search</a></div>
-  <div class="qf-meta-item"><strong>Depends on:</strong> <code>queryflow-engine</code>, <a href="https://github.com/algo-cr/fulltext"><code>algo-cr/fulltext</code></a></div>
-  <div class="qf-meta-item"><strong>Native deps:</strong> <code>libzstd</code>, <code>libssl</code>, <code>pkg-config</code></div>
-  <div class="qf-meta-item"><strong>API:</strong> <a href="/api/queryflow-search/">Symbol Reference →</a></div>
-</div>
+- **Shard:** `queryflow-search`
+- **Repo:** [queryflow-cr/search](https://github.com/queryflow-cr/search)
+- **Depends on:** `queryflow-engine`, [`algo-cr/fulltext`](https://github.com/algo-cr/fulltext)
+- **Native deps:** `libzstd`, `libssl`, `pkg-config`
+- **API:** [Symbol Reference →](/api/queryflow-search/)
 
 **What this adds:** Pure-Crystal inverted-index full-text search with BM25 ranking, Lucene-style queries (`+required -excluded "exact phrase" prefix*`), highlighting, and four vectorized SQL full-text UDFs.
 
@@ -21,7 +19,7 @@ dependencies:
     branch: main
 ```
 
-```crystal
+```crystal check
 require "queryflow-search"
 ```
 

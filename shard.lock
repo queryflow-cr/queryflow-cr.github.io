@@ -1,0 +1,370 @@
+version: 2.0
+shards:
+  arrow:
+    git: https://github.com/arrow-cr/arrow.git
+    version: 1.0.2
+
+  arrow-adbc:
+    git: https://github.com/arrow-cr/arrow-adbc.git
+    version: 1.0.2
+
+  arrow-arith:
+    git: https://github.com/arrow-cr/arrow-arith.git
+    version: 1.0.2
+
+  arrow-array:
+    git: https://github.com/arrow-cr/arrow-array.git
+    version: 1.0.5
+
+  arrow-avro:
+    git: https://github.com/arrow-cr/arrow-avro.git
+    version: 1.0.2
+
+  arrow-buffer:
+    git: https://github.com/arrow-cr/arrow-buffer.git
+    version: 1.0.3
+
+  arrow-cast:
+    git: https://github.com/arrow-cr/arrow-cast.git
+    version: 1.0.3
+
+  arrow-dataset:
+    git: https://github.com/arrow-cr/arrow-dataset.git
+    version: 1.0.2
+
+  arrow-delta:
+    git: https://github.com/arrow-cr/arrow-delta.git
+    version: 1.0.2
+
+  arrow-ducklake:
+    git: https://github.com/arrow-cr/arrow-ducklake.git
+    version: 1.0.6
+
+  arrow-ffi:
+    git: https://github.com/arrow-cr/arrow-ffi.git
+    version: 1.0.3
+
+  arrow-file:
+    git: https://github.com/arrow-cr/arrow-file.git
+    version: 1.0.3
+
+  arrow-flight:
+    git: https://github.com/arrow-cr/arrow-flight.git
+    version: 1.0.3
+
+  arrow-flight-sql:
+    git: https://github.com/arrow-cr/arrow-flight-sql.git
+    version: 1.0.2
+
+  arrow-iceberg:
+    git: https://github.com/arrow-cr/arrow-iceberg.git
+    version: 1.0.9
+
+  arrow-ipc:
+    git: https://github.com/arrow-cr/arrow-ipc.git
+    version: 1.0.2
+
+  arrow-orc:
+    git: https://github.com/arrow-cr/arrow-orc.git
+    version: 1.0.4
+
+  arrow-ord:
+    git: https://github.com/arrow-cr/arrow-ord.git
+    version: 1.0.2
+
+  arrow-parquet:
+    git: https://github.com/arrow-cr/arrow-parquet.git
+    version: 1.0.2
+
+  arrow-predicate:
+    git: https://github.com/arrow-cr/arrow-predicate.git
+    version: 1.0.2
+
+  arrow-row:
+    git: https://github.com/arrow-cr/arrow-row.git
+    version: 1.0.2
+
+  arrow-schema:
+    git: https://github.com/arrow-cr/arrow-schema.git
+    version: 1.0.3
+
+  arrow-select:
+    git: https://github.com/arrow-cr/arrow-select.git
+    version: 1.0.2
+
+  arrow-stats:
+    git: https://github.com/arrow-cr/arrow-stats.git
+    version: 1.0.2
+
+  arrow-variant:
+    git: https://github.com/arrow-cr/arrow-variant.git
+    version: 1.0.2
+
+  arrow-vortex:
+    git: https://github.com/arrow-cr/arrow-vortex.git
+    version: 1.0.2
+
+  base32:
+    git: https://github.com/jgaskins/base32.git
+    version: 0.1.1+git.commit.18f5647c42dae4de654e3003825fab43dc95b029
+
+  bloom-filter:
+    git: https://github.com/algo-cr/bloom-filter.git
+    version: 1.0.0
+
+  consistent-hash:
+    git: https://github.com/algo-cr/consistent-hash.git
+    version: 1.0.0
+
+  db:
+    git: https://github.com/crystal-lang/crystal-db.git
+    version: 0.15.0
+
+  divvy:
+    git: https://github.com/qard/divvy.git
+    version: 0.1.0+git.commit.8c92abcccc5a56d594d14a891a7a1307d6a09602
+
+  doctopus:
+    git: https://github.com/qard/doctopus.git
+    version: 0.1.0+git.commit.92a83300edfb771c032bca8ce6da974287c6940d
+
+  flatbuffers:
+    git: https://github.com/qard/flatbuffers.cr.git
+    version: 0.1.0+git.commit.529284aa5126c09d4575b04fd1734e48a8a88596
+
+  flint:
+    git: https://github.com/paddor/flint.cr.git
+    version: 0.1.1+git.commit.d887b2a49ca15e64ddc189d07e0fd95cb7a2ff5b
+
+  fulltext:
+    git: https://github.com/algo-cr/fulltext.git
+    version: 1.0.0
+
+  geo:
+    git: https://github.com/algo-cr/geo.git
+    version: 1.0.0
+
+  geohash:
+    git: https://github.com/algo-cr/geohash.git
+    version: 1.0.0
+
+  hnsw:
+    git: https://github.com/algo-cr/hnsw.git
+    version: 1.0.0
+
+  hyperloglog:
+    git: https://github.com/algo-cr/hyperloglog.git
+    version: 1.0.0
+
+  ivf:
+    git: https://github.com/algo-cr/ivf.git
+    version: 1.0.0
+
+  kafka:
+    git: https://github.com/qard/kafka.cr.git
+    version: 0.1.0+git.commit.a9c253bd76208cc524b81efefdd5ce779cb5438f
+
+  lru-cache:
+    git: https://github.com/algo-cr/lru-cache.git
+    version: 1.0.0
+
+  lsm:
+    git: https://github.com/algo-cr/lsm.git
+    version: 1.0.0
+
+  markd:
+    git: https://github.com/icyleaf/markd.git
+    version: 0.6.0+git.commit.e7534bde2aa3a0e27c931410aa3e14109f99c996
+
+  nats:
+    git: https://github.com/jgaskins/nats.git
+    version: 1.8.0
+
+  object-store:
+    git: https://github.com/object-store-cr/object-store.git
+    version: 1.0.0
+
+  object-store-azure:
+    git: https://github.com/object-store-cr/object-store-azure.git
+    version: 1.0.0
+
+  object-store-gcs:
+    git: https://github.com/object-store-cr/object-store-gcs.git
+    version: 1.0.0
+
+  object-store-s3:
+    git: https://github.com/object-store-cr/object-store-s3.git
+    version: 1.0.0
+
+  openssl_ext:
+    git: https://github.com/spider-gazelle/openssl_ext.git
+    version: 2.11.0
+
+  otlp:
+    git: https://github.com/qard/otlp.cr.git
+    version: 0.1.0+git.commit.45c97ad37ed473e6a9925df2f217c8cdeecaa959
+
+  pg:
+    git: https://github.com/will/crystal-pg.git
+    version: 0.32.0
+
+  pgwire:
+    git: https://github.com/qard/pgwire.cr.git
+    version: 0.1.0+git.commit.916ede388e90afaccda76fdbc94739743160303f
+
+  promql:
+    git: https://github.com/qard/promql.cr.git
+    version: 0.1.0+git.commit.71961e4ff8e98a1142de3bc54db068ea85ee29a4
+
+  protobuf:
+    git: https://github.com/qard/protobuf.cr.git
+    version: 0.1.0+git.commit.ee2297459737ec2ae11a1a24452975336feef35d
+
+  queryflow:
+    git: https://github.com/queryflow-cr/queryflow.git
+    version: 0.1.0+git.commit.1793f6c15c45a4d390ba000558d702dd425cf5e3
+
+  queryflow-bloom:
+    git: https://github.com/queryflow-cr/bloom.git
+    version: 0.1.0+git.commit.0417d9e07f78c798fb0dc816111ddea58446eb3e
+
+  queryflow-cli:
+    git: https://github.com/queryflow-cr/cli.git
+    version: 0.1.0+git.commit.f97bada34537116b8f47cbcab25f55630d4f3cb1
+
+  queryflow-cluster:
+    git: https://github.com/queryflow-cr/cluster.git
+    version: 0.1.0+git.commit.4aa7f7c20f9b6e573ea3be4bc2907f282c7e0e63
+
+  queryflow-common:
+    git: https://github.com/queryflow-cr/common.git
+    version: 0.1.0+git.commit.c523ecbece7a0ed26a882127e7565077fdbffc1d
+
+  queryflow-connectors:
+    git: https://github.com/queryflow-cr/connectors.git
+    version: 0.1.0+git.commit.29f6dd770f934c05a38f8b40cdee0f9c10b88f75
+
+  queryflow-db-federation:
+    git: https://github.com/queryflow-cr/db-federation.git
+    version: 0.1.0+git.commit.c90396e8130f608cc2776e1f6451ab8ce21c87bc
+
+  queryflow-distributed:
+    git: https://github.com/queryflow-cr/distributed.git
+    version: 0.1.0+git.commit.64d39cf59bda74365066dcfcda1506ef00f81d32
+
+  queryflow-engine:
+    git: https://github.com/queryflow-cr/engine.git
+    version: 0.1.0+git.commit.e99fcae78ce5adec57b9dedbc658fcba0075a4af
+
+  queryflow-functions:
+    git: https://github.com/queryflow-cr/functions.git
+    version: 0.1.0+git.commit.bdc1340b825b078f598460a6a7bae41a66ff5ca1
+
+  queryflow-geo:
+    git: https://github.com/queryflow-cr/geo.git
+    version: 0.1.0+git.commit.6b16515000330cda3a3d2b98cf15c28a2bb3c394
+
+  queryflow-http-api:
+    git: https://github.com/queryflow-cr/http-api.git
+    version: 0.1.0+git.commit.26789e2291df76dad039ddb8dd06f457fefdddbd
+
+  queryflow-kafka:
+    git: https://github.com/queryflow-cr/kafka.git
+    version: 0.1.0+git.commit.6f4dc177e439e39991e1982d47d1035bdfafbbb7
+
+  queryflow-live-flight:
+    git: https://github.com/queryflow-cr/live-flight.git
+    version: 0.1.0+git.commit.fb5f276396865267d9b4aa09aee425afb5d76acf
+
+  queryflow-lsm:
+    git: https://github.com/queryflow-cr/lsm.git
+    version: 0.1.0+git.commit.7bd3e943dcb6e6670a2e5d4a9581254c549ffe70
+
+  queryflow-metrics:
+    git: https://github.com/queryflow-cr/metrics.git
+    version: 0.1.0+git.commit.8ad53843426da7c950699f2bb2e3e05641d56adb
+
+  queryflow-nats:
+    git: https://github.com/queryflow-cr/nats.git
+    version: 0.1.0+git.commit.7f5a83a1a3881b106191b0851a1e1c079ebefe2e
+
+  queryflow-otel:
+    git: https://github.com/queryflow-cr/otel.git
+    version: 0.1.0+git.commit.b8537b7c4d2d17ac38d0509d9df5e2b5d2f715e6
+
+  queryflow-pg:
+    git: https://github.com/queryflow-cr/pg.git
+    version: 0.1.0+git.commit.195db93ed9f2607c33533b4dd64e13ba64f5a8bc
+
+  queryflow-promql:
+    git: https://github.com/queryflow-cr/promql.git
+    version: 0.1.0+git.commit.efecf219272d7ba3b1a368897c770b09a3043dbc
+
+  queryflow-search:
+    git: https://github.com/queryflow-cr/search.git
+    version: 0.1.0+git.commit.68088872432de077c3315db73d7d408b372a7568
+
+  queryflow-substrait:
+    git: https://github.com/queryflow-cr/substrait.git
+    version: 0.1.0+git.commit.238d583ab4b52dc51d8c411dcde65ad4eb90e75b
+
+  queryflow-tiered-storage:
+    git: https://github.com/queryflow-cr/tiered-storage.git
+    version: 0.1.0+git.commit.ec37b76571f6008fdd7b429836573d194a273306
+
+  queryflow-tracing:
+    git: https://github.com/queryflow-cr/tracing.git
+    version: 0.1.0+git.commit.b378b317e8d91fb39abdd3be0e710bc3c8c5fe05
+
+  queryflow-vector:
+    git: https://github.com/queryflow-cr/vector.git
+    version: 0.1.0+git.commit.fd8fa463f36d8a2889a21bf93383ad11b1280fcc
+
+  reply:
+    git: https://github.com/i3oris/reply.git
+    version: 0.4.0
+
+  rtree:
+    git: https://github.com/algo-cr/rtree.git
+    version: 1.0.0
+
+  snappy:
+    git: https://github.com/compress-cr/snappy.git
+    version: 1.0.2
+
+  sql-parser:
+    git: https://github.com/sql-parser-cr/sql-parser.git
+    version: 1.0.0
+
+  sqlite3:
+    git: https://github.com/crystal-lang/crystal-sqlite3.git
+    version: 0.24.0
+
+  swim:
+    git: https://github.com/qard/swim.cr.git
+    version: 0.1.0+git.commit.f75c8262c40c9419743b5aa587b9b9d76271846d
+
+  tdigest:
+    git: https://github.com/algo-cr/tdigest.git
+    version: 1.0.0
+
+  tree-sitter:
+    git: https://github.com/qard/tree-sitter.cr.git
+    version: 0.1.0+git.commit.253a004d9e7c035d33003a594103e076021b45e8
+
+  trigram:
+    git: https://github.com/algo-cr/trigram.git
+    version: 1.0.0
+
+  vector-distance:
+    git: https://github.com/algo-cr/vector-distance.git
+    version: 1.0.0
+
+  xxhash:
+    git: https://github.com/algo-cr/xxhash.git
+    version: 1.0.0
+
+  zstd:
+    git: https://github.com/compress-cr/zstd.git
+    version: 1.0.0
+
