@@ -57,9 +57,9 @@ ensure
 end
 ```
 
-:::note[Stream termination]
+<Note title="Stream termination">
 Because `NatsSourceTable` is an unbounded source, `LIMIT 10` waits until 10 matching `"purchase"` messages arrive (and then automatically unsubscribes). Without a `LIMIT`, pass a `CancellationToken` to `session.execute_stream(plan, cancellation)` so the pipeline can shut down cleanly.
-:::
+</Note>
 
 ## Capabilities
 

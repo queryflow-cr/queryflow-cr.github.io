@@ -21,9 +21,9 @@ dependencies:
     branch: main
 ```
 
-:::tip[Why not always install the umbrella shard?]
+<Tip title="Why not always install the umbrella shard?">
 The `queryflow` umbrella shard imports all other QueryFlow shards plus ADBC, Arrow Flight SQL, and SQLite federation. On a cold build, `queryflow-engine` + `queryflow-functions` compiles faster and produces a smaller binary than the full umbrella, and doesn't require `libsqlite3`.
-:::
+</Tip>
 
 ## When to Add Optional Extensions
 

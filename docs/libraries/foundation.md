@@ -59,10 +59,10 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-:::note[Bucket-specific store vs. multi-bucket URI routing]
+<Note title="Bucket-specific store vs. multi-bucket URI routing">
 - A single `ObjectStore::S3ObjectStore.new(bucket: "my-lakehouse", ...)` already targets that bucket; the registry forwards everything after `s3://` as the object key. Passing `s3://my-lakehouse/events/2026.parquet` to a bucket-bound store would double the bucket prefix.
 - If you want conventional multi-bucket `s3://<bucket>/<key>` URIs routed dynamically across buckets, see [`queryflow-cli`](/libraries/cli)'s S3 URI router or register a separate scheme per bucket.
-:::
+</Note>
 
 ## SQL Parser (`sql-parser-cr`)
 

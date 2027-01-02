@@ -47,9 +47,9 @@ west: $25.0 (1 orders)
 
 Use nilable Crystal types (such as `String?` or `Float64?`) for columns that can contain SQL `NULL` values.
 
-:::tip[Why `define_schema` must be at top level]
+<Tip title="Why `define_schema` must be at top level">
 `QueryFlow.define_schema` expands into a Crystal `module` and `struct` declaration. Crystal only allows type definitions at file or module scope, never inside a method or `Session.open do ... end` block.
-:::
+</Tip>
 
 ## 3. Streaming Columnar Batches (`each_batch` & `with_batches`)
 
@@ -81,9 +81,9 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-:::warning[Borrowed batch leases]
+<Warning title="Borrowed batch leases">
 Each batch yielded by `each_batch` (or pulled from `with_batches`) is valid only until the next iteration. Copy any values you need to keep after the loop, or call `batch.take` / `batch.retain` if you intentionally want an owned handle (see [Memory & Resource Lifetimes](/guide/memory-and-lifetimes)).
-:::
+</Warning>
 
 ## 4. Scoped Collection (`collect { |batches| ... }`)
 

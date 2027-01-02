@@ -7,7 +7,8 @@ site = Doctopus::Site.new("QueryFlow", url: "https://queryflow.io",
 # As with VitePress, which made the site before.
 site.trailing_slash = false
 site.heading_id { |text| OldAddresses.heading_id(text) }
-site.pages "docs"
+guides = Doctopus.markdown("docs")
+site.pages guides
 site.files "public"
 site.theme = Theme.new
 site.stylesheets << "/fonts/fonts.css"
@@ -119,6 +120,6 @@ OldAddresses.each_renamed_type(reference) { |old, new| site.redirect "#{old}.htm
 examples = site.check_examples(files: "examples")
 examples.add("home", HomeLayout::QUERY, output: HomeLayout::RESULT)
 examples.add("home-changes", HomeLayout::CHANGES, output: HomeLayout.changes)
-examples.add("fragments", Fragments.program("docs"))
+examples.add("fragments", Fragments.program(guides))
 
 site.run

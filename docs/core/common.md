@@ -39,9 +39,9 @@ require "queryflow-common"
 | `QueryFlow::IndexOutOfBoundsError` | `Arrow::Error` | Alias for `Arrow::IndexOutOfBoundsError` |
 | `QueryFlow::UnsupportedError` | `Arrow::Error` | Alias for `Arrow::UnsupportedError` |
 
-:::warning[Arrow aliases keep `Arrow::Error` inheritance]
+<Warning title="Arrow aliases keep `Arrow::Error` inheritance">
 Because aliases like `QueryFlow::MemoryLimitError` inherit from `Arrow::Error` (not `QueryFlow::Error`), rescuing `QueryFlow::Error` alone does not catch them. See [Errors & Troubleshooting](/guide/errors) for rescuing all four error roots (`QueryFlow::Error | SqlParser::Error | Arrow::Error | ObjectStore::Error`).
-:::
+</Warning>
 
 ## Operators & Table References
 

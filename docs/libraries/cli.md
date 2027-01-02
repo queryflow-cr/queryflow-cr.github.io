@@ -30,9 +30,9 @@ queryflow> \timing on
 
 Queries run across all CPU cores by default when compiled with `-Dexecution_context`. Limit parallelism with `--threads N` or `\set threads N` inside the REPL.
 
-:::note[Pre-wired CLI conveniences]
+<Note title="Pre-wired CLI conveniences">
 The standalone CLI automatically registers Parquet, Vortex, Delta Lake, CSV, NDJSON, Hive-partitioned `ListingTable`, built-in functions, `EXPLAIN ANALYZE`, `system.*` tables, and multi-bucket URI routers for `s3://`, `gs://`, `az://` / `abfs://` / `abfss://`, and `http[s]://`. Plain `queryflow-engine` sessions do not wire those cloud routers automatically unless you register them yourself.
-:::
+</Note>
 
 ## Embedding `TableFormatter` in Your App
 

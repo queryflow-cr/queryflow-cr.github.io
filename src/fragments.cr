@@ -13,11 +13,11 @@ module Fragments
     "external_conn" => "Arrow::ADBC::Connection",
   }
 
-  # The program with the fragments of every page in *directory*.
-  def self.program(directory : String) : String
+  # The program with the fragments of every page in *guides*.
+  def self.program(guides : Doctopus::Markdown::Folder) : String
     fragments = [] of String
-    Dir.glob("#{directory}/**/*.md").sort!.each do |file|
-      page = Doctopus::Page.parse(File.read(file), "/", file)
+    Dir.glob("#{guides.directory}/**/*.md").sort!.each do |file|
+      page = Doctopus::Page.parse(File.read(file), "/", file, tags: guides.tags)
       page.content.each_node do |node|
         next unless node.is_a?(Doctopus::Markdown::CodeBlock)
         fragments << "# #{file}\n#{node.source}" if node.language == "crystal" && node.attributes.has_key?("skip")

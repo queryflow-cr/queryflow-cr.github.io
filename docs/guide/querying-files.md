@@ -81,9 +81,9 @@ end
 
 Because `register_parquet` pushes projections and `WHERE` predicates into the reader, QueryFlow only decodes the referenced columns and skips row groups whose min/max statistics cannot match `status >= 400`.
 
-:::info[SQL `CREATE EXTERNAL TABLE ... STORED AS PARQUET`]
+<Info title="SQL `CREATE EXTERNAL TABLE ... STORED AS PARQUET`">
 Direct Crystal registration (`session.register_parquet`, `register_vortex`, `register_orc`, `register_avro`) works in `queryflow-engine` alone. Automatic SQL `CREATE EXTERNAL TABLE ... STORED AS PARQUET` / `COPY ... STORED AS PARQUET` handlers are wired up automatically by the [`queryflow` umbrella](/core/umbrella), or can be registered manually via `session.register_external_format`.
-:::
+</Info>
 
 ## Writing Query Results to Files
 
@@ -140,10 +140,10 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-:::warning[Scheme registration & bucket paths]
+<Warning title="Scheme registration &amp; bucket paths">
 - Always pass the scheme **without** `://`—for example `"s3"` or `"mem"`, not `"s3://"` or `"mem://"`.
 - A bucket-specific `ObjectStore::S3ObjectStore` already knows its bucket, so pass `"s3://events/2026.parquet"` (do not repeat the bucket name in the URI, or the store will request `/my-lakehouse/my-lakehouse/events/2026.parquet`).
-:::
+</Warning>
 
 ## Multi-File Directories, Globs & Hive Partitions
 

@@ -46,9 +46,9 @@ QueryFlow::Session.open do |session|
 end
 ```
 
-:::note[Service construction vs. network listener]
+<Note title="Service construction vs. network listener">
 `FlightSqlService.new` constructs the Flight SQL request handler backed by `session`. Attach it to an `Arrow::Flight::FlightServer` (from `arrow-flight`) and keep the server running in a long-lived process when accepting remote gRPC clients.
-:::
+</Note>
 
 ## Related Documentation
 

@@ -43,9 +43,9 @@ end
 - **A traditional OLTP transactional database** with multi-row ACID row-level locking and foreign-key constraints—use PostgreSQL or SQLite instead (you can still federate queries against them later if needed).
 - **A turnkey hosted database cluster out of the box**—QueryFlow is a modular framework and library ecosystem you embed in Crystal programs.
 
-:::details[Coming from other data engines?]
+<Details title="Coming from other data engines?">
 If you have used other analytical or streaming engines, QueryFlow sits in the same design space as **[Apache DataFusion](https://datafusion.apache.org/)** (extensible columnar SQL & DataFrame engine built on Apache Arrow), combined with continuous streaming queries (`EMIT CHANGES`, event-time windows, and live materialized views) inspired by **Arroyo** and **Materialize**.
-:::
+</Details>
 
 ## Start Small, Extend Only If Needed
 

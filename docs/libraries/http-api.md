@@ -68,9 +68,9 @@ For a long-running service you query with `curl`, bind a fixed port (e.g. `port:
 | `GET /health` & `GET /metrics` | Health checks and Prometheus metrics via `QueryFlow::Metrics::QueryRegistry`. |
 | `/api/v1/{query,query_range,labels,series,write}` | PromQL query endpoints and Prometheus Remote-Write ingestion. |
 
-:::note[Optional Remote-Write prerequisite]
+<Note title="Optional Remote-Write prerequisite">
 `POST /api/v1/write` returns **HTTP 503** unless the server is constructed with an `OtelIngestHub` (from [`queryflow-otel`](/libraries/otel)).
-:::
+</Note>
 
 ## Security & Governance
 

@@ -77,9 +77,9 @@ Flushed 1 row(s) to cold storage
 +---------+------+
 ```
 
-:::note[Durability in production]
+<Note title="Durability in production">
 The example above uses `ObjectStore::MemoryObjectStore` without a WAL for fast, clean execution. For crash durability in production, pass a persistent store (`ObjectStore::LocalObjectStore` or `ObjectStore::S3ObjectStore`) and attach an `ObjectWal` so unflushed hot-tier batches replay automatically on restart.
-:::
+</Note>
 
 ## Architecture & Advanced Capabilities
 

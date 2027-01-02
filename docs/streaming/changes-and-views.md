@@ -73,9 +73,9 @@ Active groups: 2
 {"region" => "west", "total" => 15.0, "orders" => 1}
 ```
 
-:::warning[Unbounded streams & `view.consume`]
+<Warning title="Unbounded streams &amp; `view.consume`">
 `view.consume(stream)` loops until the stream emits `EndOfStream`. When reading from an endless source (like Kafka or an open `Channel`), run `spawn { view.consume(stream) }` in its own fiber so your application can read `view.rows` concurrently while updates arrive—and cancel the stream cleanly with a `CancellationToken` on shutdown.
-:::
+</Warning>
 
 ## Applying Batches Incrementally
 
