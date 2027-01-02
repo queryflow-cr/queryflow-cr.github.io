@@ -126,7 +126,7 @@ shards:
 
   doctopus:
     git: https://github.com/qard/doctopus.git
-    version: 0.1.0+git.commit.92a83300edfb771c032bca8ce6da974287c6940d
+    version: 0.1.0+git.commit.5044d58b0b0880ddcd275eb9ad96f158fb7a52fd
 
   flatbuffers:
     git: https://github.com/qard/flatbuffers.cr.git
