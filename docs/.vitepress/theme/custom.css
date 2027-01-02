@@ -182,12 +182,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.65rem;
-  padding: 0.8rem 1.1rem;
-  margin: 1rem 0 1.25rem;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
+  gap: 0.45rem 0.65rem;
+  margin: 0.5rem 0 1.25rem;
   font-size: 0.9rem;
   color: var(--vp-c-text-2);
 }
@@ -658,25 +654,18 @@
 }
 
 .qf-api-alias-box {
-  padding: 0.7rem 0.95rem;
-  margin-bottom: 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-size: 0.88rem;
+  padding: 0.35rem 0;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
   overflow-x: auto;
 }
 
 .qf-api-relations {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.75rem 0.95rem;
-  margin-bottom: 1rem;
-  border-radius: 10px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-size: 0.82rem;
+  gap: 0.4rem;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.84rem;
 }
 
 .qf-api-rel-row {
@@ -740,11 +729,11 @@
 }
 
 .qf-api-member {
-  padding: 0.9rem 0;
+  margin: 1.5rem 0;
 }
 
-.qf-api-member + .qf-api-member {
-  border-top: 1px solid var(--vp-c-divider);
+.qf-api-member:first-of-type {
+  margin-top: 0.75rem;
 }
 
 .qf-api-sig-row {
